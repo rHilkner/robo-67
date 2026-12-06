@@ -173,6 +173,8 @@ button{font:inherit;color:inherit}
 .stars svg{width:36px;height:36px;transition:transform .15s}.stars button:hover svg{transform:scale(1.12)}
 .rate textarea{width:100%;box-sizing:border-box;border:2px solid var(--line);border-radius:12px;padding:8px;font:500 14px Rubik,system-ui,sans-serif;resize:vertical}
 .rate .mbtn{min-height:42px;font-size:15px;margin-top:6px}.rate .thx{text-align:center;font:700 14px Rubik,system-ui,sans-serif;color:var(--teal-dd);padding:6px}
+.flink{display:block;margin:8px 0;font:700 15px Rubik,system-ui,sans-serif;color:var(--teal-dd);word-break:break-all;user-select:all;-webkit-user-select:all}
+#mtext{width:100%;box-sizing:border-box;border:2px solid var(--line);border-radius:12px;padding:8px;font:500 13px Rubik,system-ui,sans-serif;resize:none}
 .fbinfo{display:block;color:var(--muted);font-size:12px;margin:6px 0 4px;text-align:left}
 .endic{width:64px;height:64px;margin:0 auto;border-radius:20px;background:var(--red);display:grid;place-items:center}.endic svg{width:42px;height:42px}
 #again{display:block;margin:12px auto 0}
@@ -216,10 +218,13 @@ button{font:inherit;color:inherit}
 </style>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 <div class="opts" id="opts" role="dialog" aria-label="Ajustes"><label class="vrow"><span>Volume</span><b id="volV">70%</b></label><input type="range" id="vol" min="0" max="100" step="5" value="70" aria-label="Volume"><div class="orow"><button type="button" id="muteT" class="obtn">Silenciar</button><button type="button" id="fbOpt" class="obtn">Feedback</button></div></div>
+<div class="modal" id="mfm"><div class="mbox"><h2 style="margin:0 0 6px">Quase lá!</h2><p>Por segurança, esta página não pode enviar sozinha. Copie o texto e cole no formulário:</p>
+<textarea id="mtext" rows="4" readonly></textarea><a class="flink" href="https://forms.gle/pEosh6MrCnKqyb8ZA" target="_blank" rel="noopener">forms.gle/pEosh6MrCnKqyb8ZA</a>
+<button class="mbtn" id="mcopy" type="button">Copiar texto</button><button class="mbtn alt" id="mclose" type="button">Fechar</button></div></div>
 <div class="modal" id="fbm"><div class="mbox"><h2 style="margin:0 0 6px">Seu feedback</h2><p>Conte o que achou: bugs, dificuldade, gráficos, ideias. Tudo ajuda!</p>
 <div class="fbchips" id="fbchips"><button type="button">Bug</button><button type="button">Muito fácil</button><button type="button">Muito difícil</button><button type="button">Gráficos</button><button type="button">Ideia</button></div>
 <textarea id="fbT" rows="5" maxlength="1500" placeholder="Escreva aqui..."></textarea><small id="fbInfo" class="fbinfo"></small>
-<button class="mbtn" id="fbSend" type="button">Copiar feedback</button><button class="mbtn alt" id="fbClose" type="button">Fechar</button></div></div>
+<button class="mbtn" id="fbSend" type="button">Enviar feedback</button><button class="mbtn alt" id="fbClose" type="button">Fechar</button></div></div>
 <div class="modal" id="modal"><div class="mbox">
   <svg viewBox="0 0 24 24" width="60" height="60" fill="none" stroke="#E8463A" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2c3.5 2.2 5 5.6 5 9.5L15 17H9l-2-5.5C7 7.6 8.5 4.2 12 2z" fill="#FFD15C"/><circle cx="12" cy="9.5" r="1.8" fill="#fff"/><path d="M9 17l-1.5 4L10 20M15 17l1.5 4L14 20"/></svg>
   <h2>Fase 1 concluída!</h2><p>Do quarto para o mundo. Hora de abrir a sua startup.</p>
@@ -2900,22 +2905,29 @@ function mountRate(el,lvl){const R=loadRatings(),prev=R[lvl];let n=prev?prev.s:0
   const sb=el.querySelector('.stars'),ta=el.querySelector('textarea'),btn=el.querySelector('.mbtn');if(prev)ta.value=prev.t||'';
   const draw=()=>{sb.innerHTML=[1,2,3,4,5].map(i=>`<button type="button" role="radio" aria-checked="${i===n}" aria-label="${i} estrela${i>1?'s':''}">${STAR(i<=n)}</button>`).join('');sb.querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>{n=i+1;draw();beep(500+n*90,.08,'triangle',.05)}))};draw();
   btn.addEventListener('click',async()=>{if(!n){toast('Escolha de 1 a 5 estrelas.');return}const txt=ta.value.trim();const R2=loadRatings();R2[lvl]={s:n,t:txt,at:Date.now()};try{localStorage.setItem('dq-ratings',JSON.stringify(R2))}catch(e){}
-    const full=`[Robô 67] Fase ${lvl}: ${'★'.repeat(n)}${'☆'.repeat(5-n)} (${n}/5)${txt?' · '+txt:''}\n(${fbContext()})`;let ok=false;try{await navigator.clipboard.writeText(full);ok=true}catch(e){}
-    el.innerHTML=`<div class="rq">Sua nota: ${'★'.repeat(n)}</div><div class="thx">Obrigado pela avaliação!</div>`;
-    let opened=false;if(cmts){try{const r=await cmts.openComposer({element:el});opened=!!(r&&r.opened)}catch(e){}}
-    toast(opened?'Avaliação copiada. Cole no comentário que abriu e envie!':ok?'Avaliação copiada! Mande para quem te passou o jogo.':'Obrigado pela avaliação!')})}
-let cmts=null;(function hook(n){try{if(window.claude&&typeof window.claude.use==='function'){window.claude.use('comments').then(c=>{cmts=c}).catch(()=>{});return}}catch(e){}if(n<20)setTimeout(()=>hook(n+1),500)})(0);
+    btn.disabled=true;btn.textContent='Enviando...';
+    const r=await sendForm(`Fase ${lvl} · ${LEVELS[lvl-1]||''}`,n,`${txt||'(sem comentário)'}\n(${fbContext()})`);
+    el.innerHTML=`<div class="rq">Sua nota: ${'★'.repeat(n)}</div><div class="thx">${r==='sent'?'Obrigado pela avaliação!':r==='opened'?'Toque em Enviar no formulário que abriu.':'Obrigado!'}</div>`;if(r!=='manual')toast(sentMsg(r))})}
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLSeItgxUHq9ejAXZJK3zy7Jvj5i-Trb--MI-HcOXN2_2-QsIwg',FF={fase:'entry.171478855',nota:'entry.2097699932',txt:'entry.2063376228'};
+async function sendForm(fase,nota,txt){const q=new URLSearchParams();q.set(FF.fase,fase);if(nota)q.set(FF.nota,String(nota));q.set(FF.txt,txt);
+  // fora do artifact (ex.: hospedado num site próprio) o envio é direto; dentro do artifact a política de segurança bloqueia e caímos no envio manual
+  try{await Promise.race([fetch(FORM+'/formResponse',{method:'POST',mode:'no-cors',body:q}),new Promise((_,rj)=>setTimeout(()=>rj(new Error('tempo')),3000))]);return 'sent'}catch(e){}
+  q.set('usp','pp_url');try{const w=window.open(FORM+'/viewform?'+q.toString(),'_blank');if(w)return 'opened'}catch(e){}
+  manualSend(`${fase} · ${nota?nota+'/5 · ':''}${txt}`);return 'manual'}
+function manualSend(text){$('fbm').classList.remove('on');$('mtext').value=text;$('mfm').classList.add('on')}
+const sentMsg=r=>r==='sent'?'Feedback enviado. Muito obrigado!':r==='opened'?'Abrimos o formulário já preenchido: é só tocar em Enviar.':'Falta só um passo: copie e cole no formulário.';
 const fbContext=()=>`Nível ${LV()} · dia ${Math.floor(st.h/24)+1} · ${Math.floor(st.real/60)} min jogados · tela ${innerWidth}x${innerHeight}`;
-async function openFeedback(src){optsEl.classList.remove('on');
-  if(cmts){try{const r=await cmts.openComposer({element:$('fbBtn')});if(r&&r.opened){toast('Escreva seu feedback no comentário que abriu. Obrigado!');return}}catch(e){}}
-  $('fbInfo').textContent=fbContext();$('fbm').classList.add('on');setTimeout(()=>$('fbT').focus(),50)}
+function openFeedback(){optsEl.classList.remove('on');$('fbInfo').textContent=fbContext();$('fbm').classList.add('on');setTimeout(()=>$('fbT').focus(),50)}
 $('fbBtn').addEventListener('click',()=>openFeedback());$('fbOpt').addEventListener('click',()=>openFeedback());
 $('fbchips').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>b.classList.toggle('on')));
 $('fbClose').addEventListener('click',()=>$('fbm').classList.remove('on'));
+$('mclose').addEventListener('click',()=>$('mfm').classList.remove('on'));
+$('mcopy').addEventListener('click',async()=>{const ta=$('mtext');let ok=false;try{await navigator.clipboard.writeText(ta.value);ok=true}catch(e){}if(!ok){ta.focus();ta.select();try{ok=document.execCommand('copy')}catch(e){}}$('mcopy').textContent=ok?'Copiado!':'Selecione e copie o texto';setTimeout(()=>$('mcopy').textContent='Copiar texto',2000)});
 $('fbSend').addEventListener('click',async()=>{const tags=[...$('fbchips').querySelectorAll('button.on')].map(b=>b.textContent),txt=$('fbT').value.trim();if(!txt&&!tags.length){$('fbT').focus();return}
-  const full=`[Robô 67] ${tags.length?'['+tags.join(', ')+'] ':''}${txt}\n(${fbContext()})`;let ok=false;try{await navigator.clipboard.writeText(full);ok=true}catch(e){}
-  if(!ok){$('fbT').value=full;$('fbT').select();try{ok=document.execCommand('copy')}catch(e){}}
-  $('fbm').classList.remove('on');toast(ok?'Feedback copiado! Mande para quem te passou o jogo. Valeu!':'Selecione o texto e copie para enviar.')});
+  const btn=$('fbSend');btn.disabled=true;btn.textContent='Enviando...';
+  const r=await sendForm(`Geral (nível ${LV()})`,0,`${tags.length?'['+tags.join(', ')+'] ':''}${txt}\n(${fbContext()})`);
+  btn.disabled=false;btn.textContent='Enviar feedback';if(r==='sent'||r==='opened'){$('fbT').value='';$('fbchips').querySelectorAll('button.on').forEach(b=>b.classList.remove('on'))}
+  if(r!=='manual'){$('fbm').classList.remove('on');toast(sentMsg(r))}});
 if(L6())docked6=st.mods.length;applyLevel();if(L2())popAll();if(L3()){focusFloor(Math.min(2,floorList().length-1));camY=camGoal}requestAnimationFrame(frame);
 if(location.hash==='#dqtest')window.__dq={P:(x,y,z)=>{const p=P(x,y,z),r=cv.getBoundingClientRect();return{x:p.x+r.left,y:p.y+r.top}},st:()=>st,bugs:()=>bugs,fd:()=>fd,cam:v=>{camGoal=v},camMax:()=>camMax()};
 }

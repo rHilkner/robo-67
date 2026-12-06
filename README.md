@@ -97,8 +97,8 @@ Segredos do nível 7: gato marciano, Rover 67, Fobos e Deimos, o marciano da cra
 
 ### Ajustes e feedback
 - O botão de som abre **Ajustes**: volume de 0 a 100%, silenciar e enviar feedback.
-- **Enviar feedback** (abaixo da loja) abre o comentário do artifact no claude.ai quando disponível; senão, o jogador escreve, o texto é copiado e ele manda para quem passou o jogo.
-- No fim de cada fase há uma **avaliação de 1 a 5 estrelas** com campo de texto (guardada no aparelho e enviada pelo mesmo caminho).
+- **Feedback** (botão abaixo da loja) e **avaliação de 1 a 5 estrelas** no fim de cada fase vão para o Google Forms (campos Fase, Nota e Comentário).
+- Hospedado num site comum, o envio é direto. Dentro do artifact do claude.ai a política de segurança bloqueia envios para outros sites, então o jogo mostra o texto pronto para copiar e o link do formulário.
 
 ## Estrutura do código (`index.html`)
 
