@@ -20,7 +20,7 @@ O jogo inteiro é um único arquivo: `index.html` (HTML + CSS + JavaScript em ca
 | 1 | O Quarto | pronto | Juntar $5 milhões e abrir a startup |
 | 2 | A Startup | pronto | Valuation de $3 bilhões (IPO), passando por Seed, Série A e Série B |
 | 3 | A Sede | pronto | 1 bilhão de usuários (marcos de 10 mi e 100 mi no caminho) |
-| 4 | Big Tech | ideia | — |
+| 4 | Big Tech | pronto | Valor de mercado de $1 trilhão (marcos de $250 bi e $500 bi) |
 | 5 | Cidade Inteligente | ideia | — |
 | 6 | Estação Orbital | ideia | — |
 | 7 | Colônia em Marte | ideia | — |
@@ -50,6 +50,18 @@ Prédio em corte que cresce andar por andar (subsolo com data center, térreo co
 
 Segredos do nível 3: gongo de vendas, o gato na recepção, as fotos da história no térreo, a visita do futuro, música de elevador, voo de helicóptero, maratona na esteira e fogos no topo à noite.
 
+### Nível 4 · Big Tech
+Campus a céu aberto com a torre-sede no centro, lago com chafariz, praça com a estátua do Robô 67, Museu do Quarto, pessoas, ciclistas e drones.
+
+- **Prédios do campus** (até o nível 3, com manutenção diária): engenharia, data center, marketing, atendimento, comunicação, laboratório de IA e parque.
+- **Aquisições**: 8 startups com bônus permanentes, reveladas em sequência; viram casinhas com nome no campus.
+- **Reputação** (0 a 100%): multiplica o crescimento e o valor de mercado e reduz a perda de usuários. Sobe com comunicação, parque e aquisições.
+- **Crises** a cada ~1 minuto, com duas escolhas e 22 s para responder: vazamento de dados, multa antitruste, meme viral, apagão global, convite para podcast.
+- O mundo tem 8 bilhões de pessoas: perto disso o crescimento desacelera.
+- **Valor de mercado** = receita anual × 4 × (0,5 + reputação).
+
+Segredos do nível 4: patinho gigante no lago, o gato no topo da sede, a estátua do Robô 67, o Museu do Quarto, pegar um drone, arco-íris no chafariz, o ciclista e fogos na sede à noite.
+
 ## Estrutura do código (`index.html`)
 
 - **Dados e fórmulas do nível 1**: `ITEMS1`, `perDay`, `lps`, `rent`...
@@ -58,6 +70,7 @@ Segredos do nível 3: gongo de vendas, o gato na recepção, as fotos da histór
 - **Nível 2**: `ITEMS2`, `perDay2`, `lps2`, `drawStatic2`, `drawables2` (móveis e pessoas ordenados por profundidade), `tap2`, `dayEnd2`, segredos.
 - **Nível 3**: `ITEMS3`, `perDay3`, `lps3`, `acq3`, `churn3`, `cap3`, `drawStatic3`/`drawFloor` (andares), `render3`, `tap3`, câmera (`camY`, `camMax`, `focusFloor`).
 - **Despacho por nível**: `pick(n1, n2, n3)` e o objeto `G` escolhem as funções do nível atual (`G.perDay`, `G.render`, `G.tap`...). Para criar um nível novo, defina os itens e as funções dele e acrescente um ramo em `pick` e em `G`.
+- **Nível 4**: `ITEMS4`, `perDay4`, `mcap`, `acq4`, `churn4`, `repTarget`, crises (`CRISES`, `openCrisis`), `drawStatic4`, `drawables4`, `tap4`.
 - **Tela de fim de fase**: `showEnd({...})`, reutilizada por todos os níveis.
 - **Save**: `localStorage`, chave `devquarto3`.
 - **Teste**: abra com `#dqtest` no fim do endereço para expor `window.__dq` (projeção e estado), usado nos testes automatizados.
@@ -70,6 +83,7 @@ Scripts Python usados para ajustar preços e duração dos níveis. Uma tick = 1
 python3 sim/nivel1.py 2.5 5000000      # toques por segundo, meta em $
 python3 sim/nivel2.py 2.5 15           # toques por segundo, nível de Estudar herdado
 python3 sim/nivel3.py 2.5 20           # idem, para a sede
+python3 sim/nivel4.py 2.5               # campus da Big Tech
 ```
 
 O jogador simulado compra de forma gulosa; jogadores reais tendem a ser mais rápidos que ele.

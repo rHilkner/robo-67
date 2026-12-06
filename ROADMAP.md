@@ -7,7 +7,7 @@ Cada nível tem cenário próprio, compráveis próprios, um desafio novo e uma 
 | 1 | **O Quarto** | Quarto do programador, gato na cama | Programador levanta se você para de tocar; bugs | $5 milhões para abrir a startup |
 | 2 | **A Startup** | Escritório com áreas em obra | Mesas limitadas, moral, salários, servidor caindo | IPO com valuation de $3 bilhões |
 | 3 | **A Sede** | Prédio em corte que cresce andar por andar, com elevador e heliponto | Usuários, perda diária, capacidade dos servidores, VIPs e quedas do servidor | 1 bilhão de usuários |
-| 4 | **Big Tech** | Campus com data centers | Aquisições de startups, escândalos de imprensa | — |
+| 4 | **Big Tech** | Campus com torre-sede, lago e prédios que crescem | Aquisições, reputação e crises com escolhas | $1 trilhão de valor de mercado |
 | 5 | **Cidade Inteligente** | Cidade com carros autônomos e drones | IA governando trânsito e energia | — |
 | 6 | **Estação Orbital** | Data center em órbita | Lixo espacial e chuva de meteoros no lugar dos bugs | — |
 | 7 | **Colônia em Marte** | Base marciana | Oxigênio como recurso, robôs mineradores, terraformar com código | — |
