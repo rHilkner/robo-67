@@ -19,7 +19,7 @@ O jogo inteiro é um único arquivo: `index.html` (HTML + CSS + JavaScript em ca
 |---|-------|--------|--------------------|
 | 1 | O Quarto | pronto | Juntar $5 milhões e abrir a startup |
 | 2 | A Startup | pronto | Valuation de $3 bilhões (IPO), passando por Seed, Série A e Série B |
-| 3 | A Sede | ideia | — |
+| 3 | A Sede | pronto | 1 bilhão de usuários (marcos de 10 mi e 100 mi no caminho) |
 | 4 | Big Tech | ideia | — |
 | 5 | Cidade Inteligente | ideia | — |
 | 6 | Estação Orbital | ideia | — |
@@ -38,13 +38,27 @@ Escritório com zonas em obra que se abrem (sala ao lado, área de convivência)
 
 Segredos do nível 2: patinho de borracha, o gato, a foto do quarto, café em excesso, estrela cadente, carinho no cachorro, interromper o pingue-pongue, programar de madrugada e ouvir as frases da equipe.
 
+### Nível 3 · A Sede
+Prédio em corte que cresce andar por andar (subsolo com data center, térreo com recepção, departamentos, refeitório, academia, diretoria e telhado com o nome da empresa e heliponto). A câmera é arrastável na vertical. Entra um terceiro recurso, **usuários**:
+
+- Receita por dia = usuários × receita por usuário (subida pelos produtos de monetização e pelos squads de vendas).
+- Todo dia uma parte dos usuários vai embora (3% na base); squads de suporte e chatbot seguram essa perda.
+- Crescimento vem de squads de marketing, produtos de crescimento e campanhas pagas.
+- Os **racks** do data center limitam a capacidade: acima dela, a receita cai 30% e a perda triplica.
+- Squads ocupam andares (4 por andar, até 2 andares por departamento). Salários no fim do dia.
+- Eventos: o elevador trava (toque para destravar) e visitantes VIP chegam na recepção (toque para levar ao elevador e ganhar bônus).
+
+Segredos do nível 3: gongo de vendas, o gato na recepção, as fotos da história no térreo, a visita do futuro, música de elevador, voo de helicóptero, maratona na esteira e fogos no topo à noite.
+
 ## Estrutura do código (`index.html`)
 
 - **Dados e fórmulas do nível 1**: `ITEMS1`, `perDay`, `lps`, `rent`...
 - **Motor isométrico**: `P(x,y,z)` projeta o mundo na tela; `box`, `cyl`, `qX/qY/qZ`, `onX/onY` desenham sólidos e planos.
 - **Personagens**: `drawStanding`, `drawSeatedAt`, `head`, `setLook` (aparência por pessoa), poses `walk/drink/read/stretch/phone/game/paddle`.
 - **Nível 2**: `ITEMS2`, `perDay2`, `lps2`, `drawStatic2`, `drawables2` (móveis e pessoas ordenados por profundidade), `tap2`, `dayEnd2`, segredos.
-- **Despacho por nível**: o objeto `G` escolhe as funções do nível atual (`G.perDay`, `G.render`, `G.tap`...). Para criar um nível novo, defina os itens e as funções dele e acrescente um ramo em `G`.
+- **Nível 3**: `ITEMS3`, `perDay3`, `lps3`, `acq3`, `churn3`, `cap3`, `drawStatic3`/`drawFloor` (andares), `render3`, `tap3`, câmera (`camY`, `camMax`, `focusFloor`).
+- **Despacho por nível**: `pick(n1, n2, n3)` e o objeto `G` escolhem as funções do nível atual (`G.perDay`, `G.render`, `G.tap`...). Para criar um nível novo, defina os itens e as funções dele e acrescente um ramo em `pick` e em `G`.
+- **Tela de fim de fase**: `showEnd({...})`, reutilizada por todos os níveis.
 - **Save**: `localStorage`, chave `devquarto3`.
 - **Teste**: abra com `#dqtest` no fim do endereço para expor `window.__dq` (projeção e estado), usado nos testes automatizados.
 
@@ -55,6 +69,7 @@ Scripts Python usados para ajustar preços e duração dos níveis. Uma tick = 1
 ```bash
 python3 sim/nivel1.py 2.5 5000000      # toques por segundo, meta em $
 python3 sim/nivel2.py 2.5 15           # toques por segundo, nível de Estudar herdado
+python3 sim/nivel3.py 2.5 20           # idem, para a sede
 ```
 
 O jogador simulado compra de forma gulosa; jogadores reais tendem a ser mais rápidos que ele.
