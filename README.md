@@ -46,7 +46,7 @@ Prédio em corte que cresce andar por andar (subsolo com data center, térreo co
 - Crescimento vem de squads de marketing, produtos de crescimento e campanhas pagas.
 - Os **racks** do data center limitam a capacidade: acima dela, a receita cai 30% e a perda triplica.
 - Squads ocupam andares (4 por andar, até 2 andares por departamento). Salários no fim do dia.
-- Eventos: o elevador trava (toque para destravar) e visitantes VIP chegam na recepção (toque para levar ao elevador e ganhar bônus).
+- Eventos: o servidor do subsolo cai (toque no data center para reiniciar; fora do ar a receita cai 40%) e visitantes VIP chegam na recepção (toque para levar ao elevador e ganhar bônus).
 
 Segredos do nível 3: gongo de vendas, o gato na recepção, as fotos da história no térreo, a visita do futuro, música de elevador, voo de helicóptero, maratona na esteira e fogos no topo à noite.
 
