@@ -24,7 +24,7 @@ O jogo inteiro é um único arquivo: `index.html` (HTML + CSS + JavaScript em ca
 | 5 | Cidade Inteligente | pronto | Conectar os 16 bairros com felicidade de 85% (marcos em 4, 8 e 12 bairros) |
 | 6 | Estação Orbital | pronto | 800 PFLOPS e o laser de dados para Marte ($200 tri) |
 | 7 | Colônia em Marte | pronto | 5.000 colonos e a sonda Ícaro rumo ao Sol ($3 quatri) |
-| 8 | Esfera de Dyson | ideia | — |
+| 8 | Esfera de Dyson | pronto | 100% do Sol coberto (208 coletores) e acender a esfera ($2 qui) |
 | 9 | Laboratório do Tempo | ideia | — |
 | 10 | O Multiverso | ideia | — |
 
@@ -95,6 +95,16 @@ Base marciana com domos de vidro, estufas, geradores de oxigênio, painéis sola
 
 Segredos do nível 7: gato marciano, Rover 67, Fobos e Deimos, o marciano da cratera, batatas na estufa, caçar um redemoinho, a bandeira e o pato perto da cratera.
 
+### Nível 8 · Esfera de Dyson
+O Sol no centro, com até 8 anéis de coletores dourados girando em volta (os da frente passam na frente do Sol). Mercúrio manda cápsulas de material, o cérebro estelar brilha em roxo e a estação de controle leva o nome da empresa.
+
+- **Coletores** custam dinheiro e 250 t de material, minerado em **Mercúrio**. Cada anel novo abre mais vagas.
+- **Montadores autônomos** instalam coletores sozinhos, um por dia.
+- **Cérebro estelar**: a energia só vira dinheiro se houver núcleos suficientes para processá-la.
+- **Erupções solares**: o Sol avisa e começa uma contagem; toque no Sol para erguer os escudos, senão parte dos coletores queima. A previsão de erupções dá mais tempo e escudo automático.
+
+Segredos do nível 8: gato de chapéu, pato em órbita, o pálido ponto azul, a sonda Ícaro, o cometa, a mancha solar 67, as IAs que sonham e o trânsito de Mercúrio.
+
 ### Ajustes e feedback
 - O botão de som abre **Ajustes**: volume de 0 a 100%, silenciar e enviar feedback.
 - **Feedback** (botão abaixo da loja) e **avaliação de 1 a 5 estrelas** no fim de cada fase vão para o Google Forms (campos Fase, Nota e Comentário).
@@ -130,6 +140,7 @@ python3 sim/nivel4.py 2.5               # campus da Big Tech
 python3 sim/nivel5.py 2.5               # cidade inteligente
 python3 sim/nivel6.py 2.5               # estação orbital
 python3 sim/nivel7.py 2.5               # colônia em Marte
+python3 sim/nivel8.py 2.5               # esfera de Dyson
 ```
 
 O jogador simulado compra de forma gulosa; jogadores reais tendem a ser mais rápidos que ele.
