@@ -21,7 +21,7 @@ O jogo inteiro é um único arquivo: `index.html` (HTML + CSS + JavaScript em ca
 | 2 | A Startup | pronto | Valuation de $3 bilhões (IPO), passando por Seed, Série A e Série B |
 | 3 | A Sede | pronto | 1 bilhão de usuários (marcos de 10 mi e 100 mi no caminho) |
 | 4 | Big Tech | pronto | Valor de mercado de $1 trilhão (marcos de $250 bi e $500 bi) |
-| 5 | Cidade Inteligente | ideia | — |
+| 5 | Cidade Inteligente | pronto | Conectar os 16 bairros com felicidade de 85% (marcos em 4, 8 e 12 bairros) |
 | 6 | Estação Orbital | ideia | — |
 | 7 | Colônia em Marte | ideia | — |
 | 8 | Esfera de Dyson | ideia | — |
@@ -62,6 +62,17 @@ Campus a céu aberto com a torre-sede no centro, lago com chafariz, praça com a
 
 Segredos do nível 4: patinho gigante no lago, o gato no topo da sede, a estátua do Robô 67, o Museu do Quarto, pegar um drone, arco-íris no chafariz, o ciclista e fogos na sede à noite.
 
+### Nível 5 · Cidade Inteligente
+Mapa isométrico de uma cidade com 16 bairros. Bairros desconectados ficam cinza e "offline"; os conectados ganham cor e acendem as janelas à noite. Carros autônomos rodam nas ruas, drones voam entre a sede e os bairros, e um ônibus amarelo da Linha 67 faz a volta da cidade.
+
+- **Bairros**: cada um aumenta a receita e comporta 4 frotas de carros e 4 de drones.
+- **Energia**: fazendas solares só geram de dia; turbinas e usinas de fusão geram sempre; baterias guardam energia para a noite. Se faltar, há **apagão**: a cidade escurece, a receita cai pela metade e a felicidade despenca.
+- **Trânsito**: carros além da capacidade das ruas (4 por bairro + 3 por IA de trânsito) engarrafam e derrubam a felicidade.
+- **Felicidade** (0 a 100%): multiplica a receita. Sobe com o app do cidadão, parques e o festival.
+- Software da cidade custa linhas: IA de trânsito, app do cidadão, rede inteligente (−8% de consumo) e pagamentos (+10% de receita).
+
+Segredos do nível 5: o gato no topo da sede, o ônibus da Linha 67, a ventania (toque rápido nas turbinas), o semáforo disco, o balão, o foguete na beira do mapa, o patinho na fonte e o cometa à noite.
+
 ## Estrutura do código (`index.html`)
 
 - **Dados e fórmulas do nível 1**: `ITEMS1`, `perDay`, `lps`, `rent`...
@@ -69,7 +80,8 @@ Segredos do nível 4: patinho gigante no lago, o gato no topo da sede, a estátu
 - **Personagens**: `drawStanding`, `drawSeatedAt`, `head`, `setLook` (aparência por pessoa), poses `walk/drink/read/stretch/phone/game/paddle`.
 - **Nível 2**: `ITEMS2`, `perDay2`, `lps2`, `drawStatic2`, `drawables2` (móveis e pessoas ordenados por profundidade), `tap2`, `dayEnd2`, segredos.
 - **Nível 3**: `ITEMS3`, `perDay3`, `lps3`, `acq3`, `churn3`, `cap3`, `drawStatic3`/`drawFloor` (andares), `render3`, `tap3`, câmera (`camY`, `camMax`, `focusFloor`).
-- **Despacho por nível**: `pick(n1, n2, n3)` e o objeto `G` escolhem as funções do nível atual (`G.perDay`, `G.render`, `G.tap`...). Para criar um nível novo, defina os itens e as funções dele e acrescente um ramo em `pick` e em `G`.
+- **Nível 5**: `ITEMS5`, `perDay5`, `supply5`/`demand5`/`batCap` (energia), `jam5` (trânsito), `hapTarget`, `drawStatic5`, `drawBlock`, `drawEnergy`, `render5`, `update5`, `tap5`.
+- **Despacho por nível**: `pick(n1, n2, n3, n4, n5)` e o objeto `G` escolhem as funções do nível atual (`G.perDay`, `G.render`, `G.tap`...). Para criar um nível novo, defina os itens e as funções dele e acrescente um ramo em `pick` e em `G`.
 - **Nível 4**: `ITEMS4`, `perDay4`, `mcap`, `acq4`, `churn4`, `repTarget`, crises (`CRISES`, `openCrisis`), `drawStatic4`, `drawables4`, `tap4`.
 - **Tela de fim de fase**: `showEnd({...})`, reutilizada por todos os níveis.
 - **Save**: `localStorage`, chave `devquarto3`.
@@ -84,6 +96,7 @@ python3 sim/nivel1.py 2.5 5000000      # toques por segundo, meta em $
 python3 sim/nivel2.py 2.5 15           # toques por segundo, nível de Estudar herdado
 python3 sim/nivel3.py 2.5 20           # idem, para a sede
 python3 sim/nivel4.py 2.5               # campus da Big Tech
+python3 sim/nivel5.py 2.5               # cidade inteligente
 ```
 
 O jogador simulado compra de forma gulosa; jogadores reais tendem a ser mais rápidos que ele.
