@@ -9,7 +9,7 @@ Cada nível tem cenário próprio, compráveis próprios, um desafio novo e uma 
 | 3 | **A Sede** | Prédio em corte que cresce andar por andar, com elevador e heliponto | Usuários, perda diária, capacidade dos servidores, VIPs e quedas do servidor | 1 bilhão de usuários |
 | 4 | **Big Tech** | Campus com torre-sede, lago e prédios que crescem | Aquisições, reputação e crises com escolhas | $1 trilhão de valor de mercado |
 | 5 | **Cidade Inteligente** | Mapa de 16 bairros com carros autônomos, drones e ônibus | Energia dia/noite com baterias, apagões, trânsito e felicidade | 16 bairros conectados e felicidade 85% |
-| 6 | **Estação Orbital** | Data center em órbita | Lixo espacial e chuva de meteoros no lugar dos bugs | — |
+| 6 | **Estação Orbital** | Estação modular sobre a Terra, foguetes e asas solares | Vagas na treliça, energia, astronautas, destroços e chuva de meteoros | 800 PFLOPS e laser para Marte |
 | 7 | **Colônia em Marte** | Base marciana | Oxigênio como recurso, robôs mineradores, terraformar com código | — |
 | 8 | **Esfera de Dyson** | Computador do tamanho do Sol | Energia estelar, IAs que sonham | — |
 | 9 | **Laboratório do Tempo** | Laboratório temporal | Commits no passado, paradoxos viram bugs, encontrar o você do quarto | — |
