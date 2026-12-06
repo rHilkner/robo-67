@@ -77,6 +77,7 @@ Segredos do nível 5: o gato no topo da sede, o ônibus da Linha 67, a ventania 
 Uma estação no espaço, com a Terra embaixo, a Lua no canto e um céu estrelado. Cada módulo comprado sobe num foguete e se encaixa na treliça.
 
 - **Módulos** (ocupam vagas na treliça): data center (+10 PFLOPS, gasta 2 MW), laboratório (linhas), habitação (astronautas) e torre laser (derruba destroços).
+- **Desmontar**: cada card de módulo tem "Desmontar 1" (toque duas vezes); tira primeiro um módulo quebrado, devolve 30% do preço e libera a vaga.
 - **Treliça** abre +4 vagas e espaço para 2 asas solares; **asas solares** dão energia.
 - **Astronautas**: cada 2 data centers precisam de 1; sem gente suficiente o processamento cai. Eles consertam módulos quebrados.
 - **Destroços e chuva de meteoros**: pedras voam até a estação. Toque nelas para destruir; se acertarem, o módulo para até ser consertado (toque nele para acelerar). Navegação e escudo reduzem o perigo.

@@ -2418,6 +2418,15 @@ function onBuy6(it){
   if(it.id==='wing6'){dirty=true;toast('Nova asa solar aberta.');return}
   if(it.id==='eva'){st.dmg={};dirty=true;toast('Os astronautas consertaram tudo!')}
   if(it.id==='estudo')toast(`Você estudou e subiu para o <b>nível ${st.n.estudo}</b>!`)}
+function demolish6(it){const type=it.mod;let idx=-1;for(let i=st.mods.length-1;i>=0;i--)if(st.mods[i]===type&&dmgd(i)){idx=i;break}
+  if(idx<0)idx=st.mods.lastIndexOf(type);if(idx<0||!st.n[it.id])return;
+  const refund=Math.round(it.base*Math.pow(it.g,st.n[it.id]-1)*.3);st.n[it.id]--;st.M+=refund;bump('pM');
+  const p=modScr(idx);for(let j=0;j<12;j++)parts.push({x:p.x,y:p.y,vx:(Math.random()-.5)*S*22,vy:(Math.random()-.5)*S*22,life:.7,txt:'•',c:['#B8C2C8','#FFD15C','#fff'][j%3]});beep(300,.25,'sawtooth',.04,120);
+  st.mods.splice(idx,1);const nd={};for(const k in st.dmg){const i=+k;if(i<idx)nd[i]=st.dmg[k];else if(i>idx)nd[i-1]=st.dmg[k]}st.dmg=nd;
+  rockets6=rockets6.filter(r=>r.i!==idx);rockets6.forEach(r=>{if(r.i>idx)r.i--});
+  debris6.forEach(d=>{if(d.i===idx)d.i=Math.floor(Math.random()*Math.max(1,st.mods.length));else if(d.i>idx)d.i--});if(!st.mods.length)debris6=[];
+  turCD={};if(idx<docked6)docked6--;dirty=true;save();updateCards();
+  toast(`Módulo de ${MODS6[type].toLowerCase()} desmontado: <b>+${money(refund)}</b> e uma vaga livre.`)}
 function afterOnce6(it){if(it.id==='marte')win6()}
 function status6(){if(debris6.some(d=>d.k>.5))return'Destroço chegando!';if(Object.keys(st.dmg).some(i=>dmgd(+i)))return'Consertando a estação';if(typing>0)return'Programando em órbita';return'Flutuando na órbita'}
 function chips6(){let c='';const pw=power6(),use=st.n.dc6*2,nd=Object.keys(st.dmg).filter(i=>dmgd(+i)).length;
@@ -2431,7 +2440,7 @@ function goal6(){const it=ITEMS6.filter(i=>i.pf).find(i=>!has(i.id));if(it)retur
   return{title:'Meta: laser de dados para Marte',txt:`${fmt(pf6())}/800 PFLOPS · ${money(st.M)} / $200 tri`,pct:Math.min(pf6()/800,st.M/2e14)}}
 function fx6(){if(pf6()>0&&docked6){const dcs=st.mods.map((m,i)=>m==='dc'&&i<docked6&&!dmgd(i)?i:-1).filter(i=>i>=0);if(dcs.length){const p=modScr(dcs[Math.floor(Math.random()*dcs.length)]);addF('+'+money(perDay6()/24/dcs.length),p.x,p.y-8,'#D9831A',.9,1.4)}}
   const labs=st.mods.map((m,i)=>m==='lab'&&i<docked6&&!dmgd(i)?i:-1).filter(i=>i>=0);if(labs.length){const p=modScr(labs[0]);addF('+'+fmt(lps6()),p.x,p.y-8,K.teal,.9,1.4)}}
-function tips6(){return{prod:'Software custa linhas. O compilador quântico multiplica o processamento; a navegação e o escudo protegem a estação.',station:`Cada data center gasta 2 MW e precisa de astronautas. Vagas: ${st.mods.length}/${slots6()}. Energia: usa ${st.n.dc6*2} de ${power6()} MW.`,boost:'A caminhada espacial conserta tudo na hora.',goal:'Chegue a 800 PFLOPS e junte $200 trilhões para ligar o laser até Marte.'}}
+function tips6(){return{prod:'Software custa linhas. O compilador quântico multiplica o processamento; a navegação e o escudo protegem a estação.',station:`Cada data center gasta 2 MW e precisa de astronautas. Vagas: ${st.mods.length}/${slots6()}. Energia: usa ${st.n.dc6*2} de ${power6()} MW. Sem vaga? Desmonte um módulo para trocar por outro.`,boost:'A caminhada espacial conserta tudo na hora.',goal:'Chegue a 800 PFLOPS e junte $200 trilhões para ligar o laser até Marte.'}}
 function dayEnd6(day){toast(`Fim do dia ${day}: <b>+${money(st.dayRev)}</b> · ${fmt(pf6())} PFLOPS`)}
 function enterLevel6(){st=fresh6();bugs.length=0;docked6=1;rockets6=[];debris6=[];beams6=[];showerT=60;applyLevel();save();$('modal2').classList.remove('on');
   setTimeout(()=>toast(`A <b>${st.name}</b> chegou à órbita! Um data center já está funcionando.`),300);
@@ -2763,9 +2772,10 @@ function buildCards(){
   for(const it of visibleFor(tab)){
     if(it.sec){const h=document.createElement('div');h.className='sec';h.textContent=it.sec;box.appendChild(h)}
     const el=document.createElement('div');el.className='card';el.dataset.id=it.id;
-    el.innerHTML=`<div class="ic" style="--c:${it.c}">${ICON[it.id]||''}<span class="own"></span></div><div class="tx"><div class="nm"></div><div class="ds"></div><div class="sub"></div>${it.id==='startup'||it.round?'<div class="meter"><i></i></div>':''}${it.tab==='team'?'<div class="tot"></div>':''}${it.hire?'<button class="fire" type="button">Desligar 1</button>':''}</div><button class="buy ${it.cur}"><b></b><small></small></button>`;
+    el.innerHTML=`<div class="ic" style="--c:${it.c}">${ICON[it.id]||''}<span class="own"></span></div><div class="tx"><div class="nm"></div><div class="ds"></div><div class="sub"></div>${it.id==='startup'||it.round?'<div class="meter"><i></i></div>':''}${it.tab==='team'?'<div class="tot"></div>':''}${it.hire?'<button class="fire" type="button">Desligar 1</button>':''}${it.mod?'<button class="fire" type="button">Desmontar 1 (devolve 30%)</button>':''}</div><button class="buy ${it.cur}"><b></b><small></small></button>`;
     el.querySelector('.buy').addEventListener('click',ev=>buy(it,el,ev.currentTarget));
     if(it.hire){const fb=el.querySelector('.fire');fb.addEventListener('click',()=>{if(!fb.classList.contains('warn')){fb.classList.add('warn');fb.textContent='Toque de novo para confirmar';setTimeout(()=>{fb.classList.remove('warn');fb.textContent='Desligar 1'},2500);return}const p=[...st.staff].reverse().find(x=>x.role===it.id);if(p)fireStaff(p,false)})}
+    if(it.mod){const fb=el.querySelector('.fire'),lbl='Desmontar 1 (devolve 30%)';fb.addEventListener('click',()=>{if(!fb.classList.contains('warn')){fb.classList.add('warn');fb.textContent='Toque de novo para desmontar';setTimeout(()=>{fb.classList.remove('warn');fb.textContent=lbl},2500);return}fb.classList.remove('warn');fb.textContent=lbl;demolish6(it)})}
     box.appendChild(el);cardEls[it.id]=el;
   }
   if(hiddenLeft(tab)>0){const m=document.createElement('div');m.className='card locked';m.innerHTML=`<div class="ic">${ICON.gpu}</div><div class="tx"><div class="nm">???</div><div class="ds">${tab==='acq'?'Compre mais startups':'Compre mais melhorias'} para revelar (${hiddenLeft(tab)})</div></div><span></span>`;box.appendChild(m)}
