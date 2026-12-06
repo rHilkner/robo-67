@@ -1,0 +1,60 @@
+# Robô 67
+
+Jogo idle/clicker sobre um programador que começa codando no quarto e vai crescendo até... bem, até onde a tecnologia deixar. Visual isométrico vetorial, pensado primeiro para celular.
+
+O jogo inteiro é um único arquivo: `index.html` (HTML + CSS + JavaScript em canvas, sem dependências além da fonte Rubik do Google Fonts). Para jogar, abra o arquivo no navegador.
+
+## Como funciona
+
+- **Linhas de código**: tocar no PC gera linhas. IAs e pessoas da equipe geram linhas sozinhas.
+- **Dinheiro**: produtos custam linhas e rendem dinheiro por dia.
+- **Tempo**: 1 hora do jogo = 1 segundo. Um dia dura 24 segundos. Aluguéis e salários são cobrados no fim do dia.
+- **Bugs**: com 3+ produtos, bugs andam pelo cenário e cortam a receita. Toque para esmagar.
+- **Boosts**: compras temporárias com recarga, com preço proporcional à receita.
+- **Segredos**: easter eggs escondidos no cenário dão bônus de produção.
+
+## Níveis
+
+| # | Nível | Status | Meta para concluir |
+|---|-------|--------|--------------------|
+| 1 | O Quarto | pronto | Juntar $5 milhões e abrir a startup |
+| 2 | A Startup | pronto | Valuation de $3 bilhões (IPO), passando por Seed, Série A e Série B |
+| 3 | A Sede | ideia | — |
+| 4 | Big Tech | ideia | — |
+| 5 | Cidade Inteligente | ideia | — |
+| 6 | Estação Orbital | ideia | — |
+| 7 | Colônia em Marte | ideia | — |
+| 8 | Esfera de Dyson | ideia | — |
+| 9 | Laboratório do Tempo | ideia | — |
+| 10 | O Multiverso | ideia | — |
+
+O roteiro completo está em [`ROADMAP.md`](ROADMAP.md).
+
+### Nível 1 · O Quarto
+Quarto isométrico com o programador, o gato, a cafeteira e o mural de apps. Produtos: App, Jogo mobile, Plataforma SaaS, Rede social. Equipe: Estudar (nível do programador), Claudinho, Claudão, Claudinho QA, Claudinho Marketing. Setup com 10 melhorias reveladas em sequência. O programador levanta quando você para de tocar (café, livro, cochilo, alongamento) e só produz e orienta as IAs enquanto está na mesa.
+
+### Nível 2 · A Startup
+Escritório com zonas em obra que se abrem (sala ao lado, área de convivência). Pessoas ocupam mesas (limite de 3 → 7 → +3 remotas), recebem salário e rendem conforme a **moral**, que sobe com mimos (café, plantas, sofá, geladeira, pingue-pongue, videogame, cachorro) e RH. O **servidor cai** de vez em quando (toque no rack ou contrate SRE). A meta é o **valuation** (receita anual × 5): rodadas Seed, Série A, Série B (unicórnio) e IPO. O nível de Estudar continua do nível 1.
+
+Segredos do nível 2: patinho de borracha, o gato, a foto do quarto, café em excesso, estrela cadente, carinho no cachorro, interromper o pingue-pongue, programar de madrugada e ouvir as frases da equipe.
+
+## Estrutura do código (`index.html`)
+
+- **Dados e fórmulas do nível 1**: `ITEMS1`, `perDay`, `lps`, `rent`...
+- **Motor isométrico**: `P(x,y,z)` projeta o mundo na tela; `box`, `cyl`, `qX/qY/qZ`, `onX/onY` desenham sólidos e planos.
+- **Personagens**: `drawStanding`, `drawSeatedAt`, `head`, `setLook` (aparência por pessoa), poses `walk/drink/read/stretch/phone/game/paddle`.
+- **Nível 2**: `ITEMS2`, `perDay2`, `lps2`, `drawStatic2`, `drawables2` (móveis e pessoas ordenados por profundidade), `tap2`, `dayEnd2`, segredos.
+- **Despacho por nível**: o objeto `G` escolhe as funções do nível atual (`G.perDay`, `G.render`, `G.tap`...). Para criar um nível novo, defina os itens e as funções dele e acrescente um ramo em `G`.
+- **Save**: `localStorage`, chave `devquarto3`.
+- **Teste**: abra com `#dqtest` no fim do endereço para expor `window.__dq` (projeção e estado), usado nos testes automatizados.
+
+## Simulações de economia (`sim/`)
+
+Scripts Python usados para ajustar preços e duração dos níveis. Uma tick = 1 hora de jogo = 1 segundo real.
+
+```bash
+python3 sim/nivel1.py 2.5 5000000      # toques por segundo, meta em $
+python3 sim/nivel2.py 2.5 15           # toques por segundo, nível de Estudar herdado
+```
+
+O jogador simulado compra de forma gulosa; jogadores reais tendem a ser mais rápidos que ele.

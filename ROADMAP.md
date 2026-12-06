@@ -1,0 +1,22 @@
+# Roteiro dos 10 níveis
+
+Cada nível tem cenário próprio, compráveis próprios, um desafio novo e uma meta. Os primeiros são realistas; a partir do meio o jogo vai ficando futurista e sem noção, sempre ligado a tecnologia.
+
+| # | Nível | Cenário | Desafio novo | Meta |
+|---|-------|---------|--------------|------|
+| 1 | **O Quarto** | Quarto do programador, gato na cama | Programador levanta se você para de tocar; bugs | $5 milhões para abrir a startup |
+| 2 | **A Startup** | Escritório com áreas em obra | Mesas limitadas, moral, salários, servidor caindo | IPO com valuation de $3 bilhões |
+| 3 | **A Sede** | Prédio comercial, andar por andar, com elevador | Cada andar é um time; gestão entre andares | — |
+| 4 | **Big Tech** | Campus com data centers | Aquisições de startups, escândalos de imprensa | — |
+| 5 | **Cidade Inteligente** | Cidade com carros autônomos e drones | IA governando trânsito e energia | — |
+| 6 | **Estação Orbital** | Data center em órbita | Lixo espacial e chuva de meteoros no lugar dos bugs | — |
+| 7 | **Colônia em Marte** | Base marciana | Oxigênio como recurso, robôs mineradores, terraformar com código | — |
+| 8 | **Esfera de Dyson** | Computador do tamanho do Sol | Energia estelar, IAs que sonham | — |
+| 9 | **Laboratório do Tempo** | Laboratório temporal | Commits no passado, paradoxos viram bugs, encontrar o você do quarto | — |
+| 10 | **O Multiverso** | Tudo e nada | Você descobre que o jogo é código; o final abre o próprio Robô 67 e você reescreve o nível 1 | — |
+
+## Ideias soltas
+
+- Itens que atravessam níveis (Estudar já faz isso do 1 para o 2).
+- O gato aparece em todos os níveis, cada vez num lugar mais improvável.
+- Cada nível com 8 a 10 segredos e uma lista de dicas na aba de metas.
