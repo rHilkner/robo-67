@@ -23,7 +23,7 @@ O jogo inteiro é um único arquivo: `index.html` (HTML + CSS + JavaScript em ca
 | 4 | Big Tech | pronto | Valor de mercado de $1 trilhão (marcos de $250 bi e $500 bi) |
 | 5 | Cidade Inteligente | pronto | Conectar os 16 bairros com felicidade de 85% (marcos em 4, 8 e 12 bairros) |
 | 6 | Estação Orbital | pronto | 800 PFLOPS e o laser de dados para Marte ($200 tri) |
-| 7 | Colônia em Marte | ideia | — |
+| 7 | Colônia em Marte | pronto | 5.000 colonos e a sonda Ícaro rumo ao Sol ($3 quatri) |
 | 8 | Esfera de Dyson | ideia | — |
 | 9 | Laboratório do Tempo | ideia | — |
 | 10 | O Multiverso | ideia | — |
@@ -84,6 +84,21 @@ Uma estação no espaço, com a Terra embaixo, a Lua no canto e um céu estrelad
 
 Segredos do nível 6: gato astronauta, pato espacial, satélite 67, OVNI, a Lua, três toques na antena, aurora na Terra e pegar carona num foguete.
 
+### Nível 7 · Colônia em Marte
+Base marciana com domos de vidro, estufas, geradores de oxigênio, painéis solares, reatores, minas de cristal e robôs mineradores. Foguetes pousam trazendo colonos, que andam de traje entre os domos.
+
+- **Corrente de sobrevivência**: energia → oxigênio → colonos → receita. Sem energia, o oxigênio cai; sem oxigênio, o tanque esvazia e colonos voltam para a Terra.
+- **Tempestades de areia** a cada 4 sóis: o solar rende 20% (painéis autolimpantes ajudam). Reatores nucleares não são afetados.
+- **Redemoinhos de poeira** andam até os painéis e os sujam: toque neles para desfazer, e toque nos painéis para limpar.
+- **Robôs mineradores** levam minério das minas até a base.
+
+Segredos do nível 7: gato marciano, Rover 67, Fobos e Deimos, o marciano da cratera, batatas na estufa, caçar um redemoinho, a bandeira e o pato perto da cratera.
+
+### Ajustes e feedback
+- O botão de som abre **Ajustes**: volume de 0 a 100%, silenciar e enviar feedback.
+- **Enviar feedback** (abaixo da loja) abre o comentário do artifact no claude.ai quando disponível; senão, o jogador escreve, o texto é copiado e ele manda para quem passou o jogo.
+- No fim de cada fase há uma **avaliação de 1 a 5 estrelas** com campo de texto (guardada no aparelho e enviada pelo mesmo caminho).
+
 ## Estrutura do código (`index.html`)
 
 - **Dados e fórmulas do nível 1**: `ITEMS1`, `perDay`, `lps`, `rent`...
@@ -94,7 +109,9 @@ Segredos do nível 6: gato astronauta, pato espacial, satélite 67, OVNI, a Lua,
 - **Nível 5**: `ITEMS5`, `perDay5`, `supply5`/`demand5`/`batCap` (energia), `jam5` (trânsito), `hapTarget`, `drawStatic5`, `drawBlock`, `drawEnergy`, `render5`, `update5`, `tap5`.
 - **Nível 6**: `ITEMS6`, `st.mods` (módulos por vaga), `st.dmg` (consertos), `pf6`, `perDay6`, `drawSpace`, `drawStatic6`, `render6`, `update6` (foguetes, destroços, torres), `tap6`.
 - **Visual geral**: `drawBackdrop` (céu com nuvens, estrelas e lua conforme a hora) e sombras projetadas automáticas em `box`.
-- **Despacho por nível**: `pick(n1, n2, n3, n4, n5, n6)` e o objeto `G` escolhem as funções do nível atual (`G.perDay`, `G.render`, `G.tap`...). Para criar um nível novo, defina os itens e as funções dele e acrescente um ramo em `pick` e em `G`.
+- **Nível 7**: `ITEMS7`, `supply7`/`demand7`/`ef7` (energia), `o2sup7`, tanque `st.T`, colonos `st.P`, tempestade `st.storm`, `drawStatic7`, `render7`, `update7`, `tap7`.
+- **Feedback**: `openFeedback`, `mountRate` (estrelas no fim da fase), `VOL` (volume).
+- **Despacho por nível**: `pick(n1, …, n7)` e o objeto `G` escolhem as funções do nível atual (`G.perDay`, `G.render`, `G.tap`...). Para criar um nível novo, defina os itens e as funções dele e acrescente um ramo em `pick` e em `G`.
 - **Nível 4**: `ITEMS4`, `perDay4`, `mcap`, `acq4`, `churn4`, `repTarget`, crises (`CRISES`, `openCrisis`), `drawStatic4`, `drawables4`, `tap4`.
 - **Tela de fim de fase**: `showEnd({...})`, reutilizada por todos os níveis.
 - **Save**: `localStorage`, chave `devquarto3`.
@@ -111,6 +128,7 @@ python3 sim/nivel3.py 2.5 20           # idem, para a sede
 python3 sim/nivel4.py 2.5               # campus da Big Tech
 python3 sim/nivel5.py 2.5               # cidade inteligente
 python3 sim/nivel6.py 2.5               # estação orbital
+python3 sim/nivel7.py 2.5               # colônia em Marte
 ```
 
 O jogador simulado compra de forma gulosa; jogadores reais tendem a ser mais rápidos que ele.
