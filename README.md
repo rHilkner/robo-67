@@ -26,7 +26,7 @@ O jogo inteiro é um único arquivo: `index.html` (HTML + CSS + JavaScript em ca
 | 7 | Colônia em Marte | pronto | 5.000 colonos e a sonda Ícaro rumo ao Sol ($3 quatri) |
 | 8 | Esfera de Dyson | pronto | 100% do Sol coberto (208 coletores) e acender a esfera ($2 qui) |
 | 9 | Laboratório do Tempo | pronto | 36 commits no passado e voltar ao quarto ($5.000 qui) |
-| 10 | O Multiverso | ideia | — |
+| 10 | O Multiverso | pronto | Universo v10 e reescrever o nível 1 ($200 sep); final e Nova jornada+ |
 
 O roteiro completo está em [`ROADMAP.md`](ROADMAP.md).
 
@@ -114,6 +114,17 @@ Um laboratório com um portal temporal girando, você de jaleco no console e a l
 
 Segredos do nível 9: gato de Schrödinger, relógio ao contrário, pato de todas as eras, loop temporal, Robô 67, o primeiro bug, um dinossauro na era errada e a caneca de café.
 
+### Nível 10 · O Multiverso (final)
+Universos em bolhas sobre um fundo com o código-fonte real do jogo rolando. Cada versão de universo repete uma era da jornada: v1 é o Quarto, v2 a Startup... até v10, o Multiverso.
+
+- **Fork** cria um universo v1. **Toque num universo e depois em outro da mesma versão** para juntá-los (estilo 2048): cada versão rende 3x a anterior.
+- **Conflitos de merge** (20% das fusões): o universo para de render até ser resolvido; toque nele ou espere o resolvedor.
+- Expandir o multiverso (9 → 25 espaços), forkador automático e merge automático.
+- **Final**: ao reescrever o nível 1, a tela vira um editor que mostra o próprio código do jogo, seguido dos créditos e da avaliação.
+- **Nova jornada+**: recomeça do quarto com tudo rendendo 2x (acumula a cada jornada; guardado em `dq-ngp`).
+
+Segredos do nível 10: gato de todos os universos, pato multiversal, ler o código, fusão em cadeia, você no cantinho, Robô 67, buraco negro e o quarto dentro do menor universo.
+
 ### Ajustes e feedback
 - O botão de som abre **Ajustes**: volume de 0 a 100%, silenciar e enviar feedback.
 - **Feedback** (botão abaixo da loja) e **avaliação de 1 a 5 estrelas** no fim de cada fase vão para o Google Forms (campos Fase, Nota e Comentário).
@@ -151,6 +162,7 @@ python3 sim/nivel6.py 2.5               # estação orbital
 python3 sim/nivel7.py 2.5               # colônia em Marte
 python3 sim/nivel8.py 2.5               # esfera de Dyson
 python3 sim/nivel9.py 2.5               # laboratório do tempo
+python3 sim/nivel10.py 2.5              # o multiverso
 ```
 
 O jogador simulado compra de forma gulosa; jogadores reais tendem a ser mais rápidos que ele.
