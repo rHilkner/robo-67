@@ -25,7 +25,7 @@ O jogo inteiro é um único arquivo: `index.html` (HTML + CSS + JavaScript em ca
 | 6 | Estação Orbital | pronto | 800 PFLOPS e o laser de dados para Marte ($200 tri) |
 | 7 | Colônia em Marte | pronto | 5.000 colonos e a sonda Ícaro rumo ao Sol ($3 quatri) |
 | 8 | Esfera de Dyson | pronto | 100% do Sol coberto (208 coletores) e acender a esfera ($2 qui) |
-| 9 | Laboratório do Tempo | ideia | — |
+| 9 | Laboratório do Tempo | pronto | 36 commits no passado e voltar ao quarto ($5.000 qui) |
 | 10 | O Multiverso | ideia | — |
 
 O roteiro completo está em [`ROADMAP.md`](ROADMAP.md).
@@ -105,6 +105,15 @@ O Sol no centro, com até 8 anéis de coletores dourados girando em volta (os da
 
 Segredos do nível 8: gato de chapéu, pato em órbita, o pálido ponto azul, a sonda Ícaro, o cometa, a mancha solar 67, as IAs que sonham e o trânsito de Mercúrio.
 
+### Nível 9 · Laboratório do Tempo
+Um laboratório com um portal temporal girando, você de jaleco no console e a linha do tempo com as 8 eras já vividas (do Quarto ao Sol).
+
+- **Commits no passado**: cada commit numa era multiplica toda a receita (efeito borboleta). Eras antigas rendem mais (+48% no Quarto, +6% no Sol) e custam mais. Custam linhas e **cronitons** (dos reatores de táquions).
+- **Paradoxos**: commits aumentam a pressão temporal, e paradoxos saem do portal em direção à linha do tempo. Toque neles; os que caem sobem a **instabilidade**. Em 100%, um **colapso temporal** desfaz 2 commits. Estabilizadores destroem paradoxos sozinhos.
+- **Meta**: 36 commits e $5.000 qui para voltar ao quarto e encontrar você mesmo.
+
+Segredos do nível 9: gato de Schrödinger, relógio ao contrário, pato de todas as eras, loop temporal, Robô 67, o primeiro bug, um dinossauro na era errada e a caneca de café.
+
 ### Ajustes e feedback
 - O botão de som abre **Ajustes**: volume de 0 a 100%, silenciar e enviar feedback.
 - **Feedback** (botão abaixo da loja) e **avaliação de 1 a 5 estrelas** no fim de cada fase vão para o Google Forms (campos Fase, Nota e Comentário).
@@ -141,6 +150,7 @@ python3 sim/nivel5.py 2.5               # cidade inteligente
 python3 sim/nivel6.py 2.5               # estação orbital
 python3 sim/nivel7.py 2.5               # colônia em Marte
 python3 sim/nivel8.py 2.5               # esfera de Dyson
+python3 sim/nivel9.py 2.5               # laboratório do tempo
 ```
 
 O jogador simulado compra de forma gulosa; jogadores reais tendem a ser mais rápidos que ele.
