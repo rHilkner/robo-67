@@ -2559,6 +2559,7 @@ function update7(dt){
   // energia -> oxigênio -> colonos
   const o2=o2sup7(),cap=cap7();
   if(st.P<cap&&o2>st.P)st.P=Math.min(cap,st.P+arr7()/24*dt);
+  const why=st.P>=cap-.5?'cap':o2<=st.P?'o2':'';if(why&&why!==st.stopWhy){toast(why==='o2'?'<b>Os colonos pararam de chegar:</b> o oxigênio não dá para mais ninguém. Compre geradores de oxigênio ou estufas (e energia para eles).':'<b>Os domos lotaram:</b> construa mais domos para receber novos colonos.')}st.stopWhy=why;
   st.T=Math.min(tankCap7(),st.T+(o2-st.P)*dt);
   if(st.T<=0){st.T=0;const lv=(st.P-o2)*.1*dt;st.P=Math.max(0,st.P-lv);if(!st.o2warn){st.o2warn=1;sfx.alarm();toast('<b>O oxigênio acabou!</b> Colonos estão voltando para a Terra. Mais geradores, estufas ou energia!')}}
   else if(st.T>tankCap7()*.3)st.o2warn=0;
@@ -2674,9 +2675,9 @@ function onBuy7(it){const k=it.id;dirty=true;
   const msg={domo:'Novo domo inflado!',pad:'Plataforma de pouso pronta.',mina:'Mina aberta.',rover:'Robô minerador a caminho da mina.',bunker:'Data center enterrado.',o2:'Gerador de oxigênio ligado.',estufa:'Estufa plantada.',solar7:'Mais painéis solares.',reator:'Reator nuclear ligado!'}[k];if(msg)toast(msg);
   if(k==='estudo')toast(`Você estudou e subiu para o <b>nível ${st.n.estudo}</b>!`)}
 function afterOnce7(it){if(it.id==='sonda')win7()}
-function status7(){if(st.T<=0)return'Sem oxigênio!';if(storm7())return'Tempestade de areia';if(devils7.length)return'Redemoinho à vista';if(typing>0)return'Programando em Marte';return'Cuidando da colônia'}
+function status7(){if(st.T<=0)return'Sem oxigênio!';if(st.P<cap7()-.5&&o2sup7()<=st.P)return'Chegadas paradas: falta oxigênio';if(st.P>=cap7()-.5)return'Domos lotados';if(storm7())return'Tempestade de areia';if(devils7.length)return'Redemoinho à vista';if(typing>0)return'Programando em Marte';return'Cuidando da colônia'}
 function chips7(){let c='';const o2=o2sup7(),tk=Math.round(st.T/tankCap7()*100),sup=supply7(),dem=demand7();
-  if(st.T<=0)c+='<span class="chip bug">Sem oxigênio · colonos indo embora</span>';if(storm7())c+=`<span class="chip bug">Tempestade · ${Math.ceil(st.storm)}h</span>`;
+  if(st.T<=0)c+='<span class="chip bug">Sem oxigênio · colonos indo embora</span>';else if(st.P>=cap7()-.5)c+='<span class="chip bug">Domos lotados: ninguém novo chega · construa domos</span>';else if(o2sup7()<=st.P)c+='<span class="chip bug">Chegadas paradas: falta oxigênio · geradores, estufas ou energia</span>';if(storm7())c+=`<span class="chip bug">Tempestade · ${Math.ceil(st.storm)}h</span>`;
   c+=`<span class="chip"><span class="ci" style="--c:${o2>=st.P?'#3FA9B0':'#E8463A'}">${ICON.o2}</span>O₂ ${fmt(o2)}/${fmt(st.P)} · tanque ${tk}%</span>`;
   c+=`<span class="chip"><span class="ci" style="--c:${sup>=dem?'#5BB85D':'#E8463A'}">${ICON.solar}</span>${sup.toFixed(0)}/${dem.toFixed(0)} MW${st.dirty>.05?' · painéis sujos':''}</span>`;
   c+=`<span class="chip"><span class="ci" style="--c:#F7A12B">${ICON.domo}</span>${fmt(st.P)}/${fmt(cap7())} colonos</span>`;return c}
