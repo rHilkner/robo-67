@@ -819,6 +819,7 @@ function statusTxt(){if(dev.st==='sit'){if(bActive('energetico'))return'Ligadão
 
 /* =================== EFEITOS =================== */
 let fx=[],parts=[],typing=0,flash=0,shake=0;
+const isLight=c=>{const m=/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(c||'');if(!m)return false;let s=m[1];if(s.length===3)s=s.split('').map(x=>x+x).join('');const r=parseInt(s.slice(0,2),16),gg=parseInt(s.slice(2,4),16),b=parseInt(s.slice(4,6),16);return .299*r+.587*gg+.114*b>170};
 function addF(txt,x,y,c,life,size){fx.push({txt,x,y,c,life:life||1,max:life||1,size:size||2.6})}
 function burstCode(m){m=m||P(37,4,27);const gl=['{','}',';','</>','=>','()','[]'];for(let i=0;i<3;i++)parts.push({x:m.x+(Math.random()-.5)*S*8,y:m.y,vx:(Math.random()-.5)*S*12,vy:-S*(10+Math.random()*10),life:.8,txt:gl[Math.floor(Math.random()*gl.length)],c:['#3FA9B0','#E8463A','#F7A12B'][i%3]})}
 function burstCoins(x,y,n){for(let i=0;i<n;i++)parts.push({x,y,vx:(Math.random()-.5)*S*18,vy:-S*(8+Math.random()*12),life:1,coin:1})}
@@ -828,7 +829,7 @@ function drawFx(dt){
     if(p.coin){g.fillStyle=K.yellow;g.beginPath();g.ellipse(p.x,p.y,S*1.1,S*1.1*Math.abs(Math.cos(p.life*12)),0,0,7);g.fill();g.strokeStyle='#D9931A';g.lineWidth=S*.3;g.stroke()}
     else{g.font=`800 ${2.4*S}px Rubik,system-ui,sans-serif`;g.fillStyle=p.c;g.fillText(p.txt,p.x,p.y)}}
   fx=fx.filter(f=>(f.life-=dt)>0);for(const f of fx){f.y-=S*6*dt;const k=f.life/f.max;g.globalAlpha=Math.min(1,k*2);const sc=1+Math.max(0,(k-.8))*2;
-    g.font=`800 ${f.size*S*sc}px Rubik,system-ui,sans-serif`;g.lineWidth=S*.7;g.strokeStyle='#fff';g.lineJoin='round';g.strokeText(f.txt,f.x,f.y);g.fillStyle=f.c;g.fillText(f.txt,f.x,f.y)}
+    const fsz=Math.max(12,f.size*S)*sc;g.font=`800 ${fsz}px Rubik,system-ui,sans-serif`;g.lineWidth=Math.max(3,fsz*.22);g.strokeStyle=isLight(f.c)?'rgba(20,24,48,.9)':'#fff';g.lineJoin='round';g.strokeText(f.txt,f.x,f.y);g.fillStyle=f.c;g.fillText(f.txt,f.x,f.y)}
   g.globalAlpha=1;g.textAlign='start';
 }
 function drawHint(){
@@ -2730,7 +2731,7 @@ const ITEMS8=[
   {id:'mine8',tab:'base',sec:'Mercúrio',name:'Mina em Mercúrio',ds:'+120 t de material por dia',cur:'M',base:1e15,g:1.18,c:'#9AA5AD'},
   {id:'node',tab:'base',sec:'Cérebro estelar',name:'Núcleo do cérebro estelar',ds:'Processa +60 EW de energia (energia sem processar não rende)',cur:'M',base:3e15,g:1.2,c:'#B79CFF'},
   {id:'lab8',tab:'base',name:'Núcleo de pesquisa',ds:'+5 trilhões de linhas/s',cur:'M',base:2e15,g:1.22,c:'#5BB85D'},
-  {id:'alinha',tab:'boost',boost:1,name:'Alinhamento perfeito',ds:'Energia 2x por 1 dia',cur:'M',dyn:p=>Math.max(1e15,p*.5),dur:24,cd:96,c:'#FFD15C'},
+  {id:'alinha',tab:'boost',boost:1,name:'Cérebro turbinado',ds:'Processamento de energia 2x por 1 dia',cur:'M',dyn:p=>Math.max(1e15,p*.5),dur:24,cd:96,c:'#FFD15C'},
   {id:'turno',tab:'boost',boost:1,name:'Turno extra em Mercúrio',ds:'Material 3x por 1 dia',cur:'M',dyn:p=>Math.max(1e15,p*.3),dur:24,cd:96,c:'#9AA5AD'},
   {id:'hack8',tab:'boost',boost:1,name:'Hackathon estelar',ds:'Linhas 2x por 1 dia',cur:'M',dyn:p=>Math.max(1e15,p*.3),dur:24,cd:96,c:'#24323B'},
   {id:'leilao8',tab:'boost',boost:1,name:'Leilão de energia',ds:'Receita 2x por 1 dia',cur:'M',dyn:p=>Math.max(1e15,p*.6),dur:24,cd:120,c:'#F7A12B'},
@@ -2745,8 +2746,8 @@ const secretMul8=()=>1+.02*Object.keys(st.secrets||{}).length;
 const rings8=()=>1+st.n.ring;
 const cap8=()=>RINGCAP.slice(0,rings8()).reduce((a,b)=>a+b,0);
 const cov8=()=>st.n.col/TOTCOL;
-const energy8=()=>st.n.col*10*Math.pow(1.15,st.n.term)*(bActive('alinha')?2:1);
-const brain8=()=>st.n.node*60;
+const energy8=()=>st.n.col*10*Math.pow(1.15,st.n.term);
+const brain8=()=>st.n.node*60*(bActive('alinha')?2:1);
 const perDay8=raw=>Math.min(energy8(),brain8())*2e14*Math.pow(1.15,st.n.mkt8)*secretMul8()*(raw?1:(bActive('leilao8')?2:1));
 const matDay8=()=>st.n.mine8*120*(bActive('turno')?3:1);
 const lps8=()=>st.n.lab8*5e12*(bActive('hack8')?2:1)*secretMul8();
@@ -2841,7 +2842,7 @@ function render8(dt){
 function tap8(q){const near=(x,y,r)=>Math.hypot(q.x-x,q.y-y)<r;const{cx,cy,R}=L8g;
   if(near(cx,cy,R*1.25)){
     if(flare8&&!st.shield){st.shield=1;beep(700,.15,'triangle',.06,1400);addF('escudos!',cx,cy-R*1.2,'#6EE7DF',1.4,2.2);const v=Math.round(rate8()*5);st.L+=v;st.totL+=v;addF('+'+fmt(v),cx,cy+R*1.3,K.teal,1,2);return}
-    if(!flare8){sunTaps=sunTaps.filter(v=>t-v<3);sunTaps.push(t);beep(300+sunTaps.length*60,.05,'sine',.03);if(sunTaps.length>=6){sunTaps=[];secret('mancha67');addF('uma mancha em forma de 67!',cx,cy-R*1.4,'#fff',1.6,2.4)}}return}
+    if(!flare8){sunTaps=sunTaps.filter(v=>t-v<3);sunTaps.push(t);beep(300+sunTaps.length*60,.05,'sine',.03);if(sunTaps.length>=6){sunTaps=[];secret('mancha67');addF('uma mancha em forma de 67!',cx,cy+R*1.7,'#FFD15C',2.2,3.2)}}return}
   if(comet8){const x=CW*(1.05-comet8.k*1.2),y=CH*(.05+comet8.k*.35);if(near(x,y,22)){secret('cometa8');comet8=null;const v=Math.round(rate8()*30);st.L+=v;st.totL+=v;addF('+'+fmt(v),x,y+16,K.teal,1.2,2);return}}
   const ia=t*.25+2,ix=cx+Math.cos(ia)*R*1.45,iy=cy+Math.sin(ia)*R*.55;if(near(ix,iy,14)){secret('icaro');addF('Ícaro: tudo bem por aqui!',ix,iy-12,'#fff',1.6,2);return}
   const pa=t*.4,prx=L8g.rx(0)*1.06,px=cx+Math.cos(pa)*prx,py=cy+Math.sin(pa)*ry8(prx);if(near(px,py,14)){sfx.quack();secret('pato8');addF('quack solar',px,py-12,K.yellow,1.2,2);return}
