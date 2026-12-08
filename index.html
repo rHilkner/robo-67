@@ -3328,7 +3328,7 @@ function tap10(q){const near=(x,y,r)=>Math.hypot(q.x-x,q.y-y)<r;
     st.sel=i;beep(520,.05,'sine',.03);if(u.v===1){v1Taps=v1Taps.filter(x=>t-x<4);v1Taps.push(t)}return}
   if(q.y>CH*.1){codeTaps=codeTaps.filter(x=>t-x<3);codeTaps.push(t);st.sel=-1;if(codeTaps.length>=5){codeTaps=[];secret('codigo');addF('você está lendo o código deste jogo',q.x,q.y-12,'#6EE7DF',1.8,2.4)}}
 }
-function blocked10(it){if(it.max&&st.n[it.id]>=it.max)return'limite';if(it.id==='fork'&&freeSlot10()<0)return'multiverso cheio';
+function blocked10(it){if(it.max&&st.n[it.id]>=it.max)return'limite';if((it.id==='fork'||it.id==='massa')&&freeSlot10()<0)return'multiverso cheio';
   if(it.id==='reescrever'&&!has('reescrever')&&unlocked(it)&&top10()<10)return`maior universo: v${top10()}/v10`;return null}
 function card10(it){if(it.id==='reescrever'&&has('reescrever'))return{b:'Ver o final',small:'nível 10',can:1,act:win10,meter:1};if(!it.ver)return null;const done=has(it.id);
   if(done)return{b:'Resgatado',small:'',disabled:true,done:1,meter:1};if(!unlocked(it))return{b:'Marco',small:'bloqueado',disabled:true,meter:0};
@@ -3506,6 +3506,7 @@ function updateCards(){if(inEra)return;
 }
 function particlesAt(btn,colors){if(inEra)return;const r=btn.getBoundingClientRect();for(let i=0;i<12;i++){const p=document.createElement('i');p.className='pt';const a=Math.random()*Math.PI*2,d=40+Math.random()*50;
   p.style.cssText=`left:${r.left+r.width/2-5}px;top:${r.top+r.height/2-5}px;background:${colors[i%colors.length]};--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d-20}px;--r:${Math.random()*360}deg`;document.body.appendChild(p);setTimeout(()=>p.remove(),750)}}
+const INSTANT_BOOSTS=new Set(['leilao','eva','sobrecarga','calmaria','massa','refator']);
 function buy(it,el,btn){
   const ov=G.card(it);if(ov){if(ov.act&&!ov.disabled){el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit');particlesAt(btn,[K.yellow,K.red,K.teal,K.orange]);ov.act()}return}
   if(G.blocked(it)){sfx.no();if(L5()||L6()||L7()||L8()||L9()||L10()){toast('Bloqueado: '+G.blocked(it));return}toast('Sem mesa livre. Expanda o escritório na aba <b>Escritório</b> ou desligue alguém.');return}
@@ -3520,6 +3521,7 @@ function buy(it,el,btn){
     if(it.id==='lancamento'){const u=st.U*.05;st.U+=u;toast(`Evento lotado! <b>+${fmt(u)} usuários</b>.`)}
     if(it.id==='mutirao'||it.id==='mutirao2'){bugs.slice().forEach(b=>squash(b,false));st.bugImm=st.h+it.dur}
     if(it.id==='energetico'&&dev.st!=='sit')callBack(true);
+    if(INSTANT_BOOSTS.has(it.id)){G.onBuy(it,0);dirty=true;save();updateCards();return}
     toast(`<b>${it.name}</b> ativado! ${it.ds}.`);save();updateCards();return}
   if(it.once){st.up[it.id]=1;
     if(it.id==='startup'){win();return}
