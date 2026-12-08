@@ -32,7 +32,7 @@ JS=r"""
   for(const id of ['claudao','claudinho']){const it=byId[id];if(!unlocked(it))continue;const c=cost(it),r=id==='claudao'?50:4,rent=id==='claudao'?250:8,gain=r*aiMul2()*24*lv-rent;if(gain>0&&st.M>=c*1.15&&c/gain<60)tryBuy(it)}
   if(st.seen.bug&&st.n.qa<2&&st.M>cost(byId.qa)*3)tryBuy(byId.qa);
   // dinheiro: melhorias únicas quando sobra 1.5x
-  const PRI={sala:1,terraco:1,remoto:1,convivencia:1};const once=ITEMS2.filter(it=>it.once&&!it.round&&!has(it.id)&&unlocked(it)&&it.cur==='M').sort((a,b)=>(PRI[b.id]&&freeSlot()===undefined?1:0)-(PRI[a.id]&&freeSlot()===undefined?1:0)||cost(a)-cost(b));
+  const PRI={sala:1,mezanino:1,remoto:1,convivencia:1};const once=ITEMS2.filter(it=>it.once&&!it.round&&!has(it.id)&&unlocked(it)&&it.cur==='M').sort((a,b)=>(PRI[b.id]&&freeSlot()===undefined?1:0)-(PRI[a.id]&&freeSlot()===undefined?1:0)||cost(a)-cost(b));
   for(const it of once){if(st.M>=cost(it)*1.3){if(tryBuy(it))mark(it.id)}}
   if(st.M>cost(byId.estudo)*4)tryBuy(byId.estudo);
   for(const id of ['marketing','hackathon2','pizza']){const it=byId[id];if(unlocked(it)&&!bState(it)&&st.M>cost(it)*3)tryBuy(it)}
