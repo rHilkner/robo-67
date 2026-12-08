@@ -33,7 +33,7 @@ button{font:inherit;color:inherit}
 .daybar{height:4px;border-radius:4px;background:var(--line);margin-top:3px;overflow:hidden}
 .daybar i{display:block;height:100%;background:var(--orange);width:0}
 .mute{width:44px;border:0;border-radius:16px;background:#fff;box-shadow:0 3px 0 rgba(36,50,59,.12);cursor:pointer;display:grid;place-items:center}
-.mute svg{width:20px;height:20px}
+.mute{position:relative}.mute svg{width:22px;height:22px}.mute .mdot{position:absolute;top:7px;right:7px;width:9px;height:9px;border-radius:50%;background:var(--red);border:2px solid #fff}
 @media(max-width:420px){.pill{padding:6px 7px 6px 6px;gap:5px}.pill .ic{width:24px;height:24px;border-radius:8px}.pill .ic svg{width:15px;height:15px}.pill b{font-size:15px}.pill small{font-size:11px}.mute{width:38px}}
 </style>
 <header class="hud">
@@ -41,7 +41,7 @@ button{font:inherit;color:inherit}
     <div class="pill" id="pL"><span class="ic" style="background:#E3F5F6"><svg viewBox="0 0 24 24" fill="none" stroke="#2E8C93" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span><span><b id="vL">0</b><small id="sL">0 /s</small></span></div>
     <div class="pill" id="pM"><span class="ic" style="background:#FFF1D6"><svg viewBox="0 0 24 24" fill="none" stroke="#D9831A" stroke-width="2.6" stroke-linecap="round"><path d="M12 3v18M16.5 7.5c-.8-1.4-2.5-2-4.5-2-2.6 0-4.4 1.3-4.4 3.2 0 4.4 9 2.4 9 6.8 0 2-1.9 3.3-4.6 3.3-2.1 0-3.9-.8-4.7-2.3"/></svg></span><span><b id="vM">$0</b><small id="sM">$0 /dia</small></span></div>
     <div class="pill" id="pD"><span class="ic" id="dIc" style="background:#FFF4D1"></span><span style="flex:1"><b id="vD">Dia 1</b><small id="sD">08:00</small><div class="daybar"><i id="dBar"></i></div></span></div>
-    <button class="mute" id="mute" aria-label="Som ligado"></button>
+    <button class="mute" id="mute" aria-label="Ajustes"></button>
   </div>
 </header>
 
@@ -394,7 +394,7 @@ function beep(f,d,type,vol,slide){if(muted||VOL<=0||inEra)return;vol=(vol||.04)*
 const sfx={tap:()=>beep(520+Math.random()*160,.05,'square',.025),buy:()=>{beep(660,.09,'triangle',.07);setTimeout(()=>beep(990,.14,'triangle',.07),70)},coin:()=>beep(1200,.12,'sine',.05,1800),no:()=>beep(160,.12,'sawtooth',.04),meow:()=>beep(700,.35,'sine',.06,420),squish:()=>beep(240,.12,'square',.05,70),quack:()=>{beep(620,.09,'square',.05,420);setTimeout(()=>beep(560,.12,'square',.05,380),110)},woof:()=>{beep(300,.1,'sawtooth',.05,180);setTimeout(()=>beep(280,.12,'sawtooth',.05,170),140)},alarm:()=>{beep(880,.2,'square',.04,500);setTimeout(()=>beep(880,.2,'square',.04,500),260)},bugIn:()=>beep(900,.08,'sawtooth',.02,1400)};
 const muteBtn=document.getElementById('mute');
 const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="#24323B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/>';
-const drawMute=()=>{const off=muted||VOL<=0;muteBtn.innerHTML=SPK+(off?'<path d="M17 9l5 6M22 9l-5 6"/>':(VOL>.05?'<path d="M17 8.5a5 5 0 010 7"/>':'')+(VOL>.5?'<path d="M19.5 6a8.5 8.5 0 010 12"/>':''))+'</svg>';muteBtn.setAttribute('aria-label',off?'Som desligado · ajustes':'Volume '+Math.round(VOL*100)+'% · ajustes');
+const drawMute=()=>{const off=muted||VOL<=0;muteBtn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="#24323B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>'+(off?'<i class="mdot"></i>':'');muteBtn.setAttribute('aria-label',off?'Ajustes (som desligado)':'Ajustes');
   const vs=document.getElementById('vol');if(vs){vs.value=Math.round(VOL*100);document.getElementById('volV').textContent=off?'mudo':Math.round(VOL*100)+'%';document.getElementById('muteT').textContent=muted?'Ligar som':'Silenciar'}};
 const optsEl=document.getElementById('opts');
 muteBtn.addEventListener('click',e=>{e.stopPropagation();const r=muteBtn.getBoundingClientRect();optsEl.style.top=(r.bottom+8)+'px';optsEl.style.right=Math.max(8,innerWidth-r.right)+'px';optsEl.classList.toggle('named',LV()>=2);optsEl.classList.toggle('on')});

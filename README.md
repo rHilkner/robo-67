@@ -12,7 +12,7 @@ O jogo inteiro é um único arquivo: `index.html` (HTML + CSS + JavaScript em ca
 - **Bugs**: com 3+ produtos, bugs andam pelo cenário e cortam a receita. Toque para esmagar.
 - **Boosts**: compras temporárias com recarga, com preço proporcional à receita.
 - **Segredos**: easter eggs escondidos no cenário dão bônus de produção.
-- **Renomear empresa**: a partir do nível 2, o botão de som abre os ajustes com a opção de trocar o nome da empresa.
+- **Renomear empresa**: a partir do nível 2, a engrenagem no canto superior direito abre os ajustes com a opção de trocar o nome da empresa.
 
 ## Níveis
 
