@@ -19,7 +19,7 @@ O jogo inteiro é um único arquivo: `index.html` (HTML + CSS + JavaScript em ca
 | # | Nível | Status | Meta para concluir |
 |---|-------|--------|--------------------|
 | 1 | O Quarto | pronto | Juntar $5 milhões e abrir a startup |
-| 2 | A Startup | pronto | Valuation de $3 bilhões (IPO), passando por Seed, Série A e Série B |
+| 2 | A Startup | pronto | Virar unicórnio (valuation de $1 bilhão na Série B), passando por Seed e Série A |
 | 3 | A Sede | pronto | 1 bilhão de usuários (marcos de 10 mi e 100 mi no caminho) |
 | 4 | Big Tech | pronto | Valor de mercado de $1 trilhão (marcos de $250 bi e $500 bi) |
 | 5 | Cidade Inteligente | pronto | Conectar os 16 bairros com felicidade de 85% (marcos em 4, 8 e 12 bairros) |
@@ -37,7 +37,7 @@ Quarto isométrico com o programador, o gato, a cafeteira e o mural de apps. Pro
 Segredos do nível 1: carinho demais no gato, a caneca de café, o pôster SHIP IT, o relógio depois da meia-noite, a janela à noite e esmagar 20 bugs na mão.
 
 ### Nível 2 · A Startup
-Escritório com zonas em obra que se abrem (sala ao lado, área de convivência). Pessoas ocupam mesas (limite de 3 → 7 → +3 remotas), recebem salário e rendem conforme a **moral**, que sobe com mimos (café, plantas, sofá, geladeira, pingue-pongue, videogame, cachorro) e RH. O **servidor cai** de vez em quando (toque no rack ou contrate SRE). A meta é o **valuation** (receita anual × 5): rodadas Seed, Série A, Série B (unicórnio) e IPO. O nível de Estudar continua do nível 1.
+Escritório com zonas em obra que se abrem (área de convivência, sala ao lado e um terraço ao ar livre com varal de luzes). Pessoas ocupam mesas (limite de 3 → 7 → 11 → +3 remotas), recebem salário e rendem conforme a **moral**, que sobe com mimos (café, plantas, sofá, geladeira, pingue-pongue, videogame, cachorro) e RH. O **servidor cai** de vez em quando (toque no rack ou contrate SRE). A meta é o **valuation** (receita anual × 5): rodadas Seed ($10 mi) e Série A ($100 mi), e a fase termina quando a startup vira **unicórnio** ($1 bilhão). Ritmo calibrado com `sim/nivel2_real.py` para cerca de 40 minutos. O nível de Estudar continua do nível 1.
 
 Segredos do nível 2: patinho de borracha, o gato, a foto do quarto, café em excesso, estrela cadente, carinho no cachorro, interromper o pingue-pongue, programar de madrugada e ouvir as frases da equipe.
 

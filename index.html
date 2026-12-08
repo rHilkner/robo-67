@@ -418,8 +418,8 @@ function layoutLevel(){
   let mnx=1e9,mxx=-1e9,mny=1e9,mxy=-1e9;
   if(st.level===3){resize3();hull=null;dirty=true;return}
   if(st.level===4){resize4();hull=null;dirty=true;return}if(st.level===5){resize5();hull=null;dirty=true;return}if(st.level===6){resize6();hull=null;dirty=true;return}if(st.level===7){resize7();hull=null;dirty=true;return}if(st.level===8){resize8();hull=null;dirty=true;return}if(st.level===9){resize9();hull=null;dirty=true;return}if(st.level===10){resize10();hull=null;dirty=true;return}
-  const BD=st.level===2?[[-3,87],[-3,69],[-6,39]]:[[-3,57],[-3,53],[-6,43]];
-  for(const x of BD[0])for(const y of BD[1])for(const z of BD[2]){const sx=(x-y)*C,sy=(x+y)*.5-z;mnx=Math.min(mnx,sx);mxx=Math.max(mxx,sx);mny=Math.min(mny,sy);mxy=Math.max(mxy,sy)}
+  const BDS=st.level===2?[[[-3,87],[-3,69],[-6,39]],...(st.up&&st.up.sala?[[[87,TX1+1],[-3,TY1],[-6,24]]]:[])]:[[[-3,57],[-3,53],[-6,43]]];
+  for(const BD of BDS)for(const x of BD[0])for(const y of BD[1])for(const z of BD[2]){const sx=(x-y)*C,sy=(x+y)*.5-z;mnx=Math.min(mnx,sx);mxx=Math.max(mxx,sx);mny=Math.min(mny,sy);mxy=Math.max(mxy,sy)}
   S=Math.min((CW-12)/(mxx-mnx),(CH-40)/(mxy-mny));
   ox=CW/2-S*(mnx+mxx)/2;oy=(CH-28)/2-S*(mny+mxy)/2+4;
   hull=null;dirty=true;if(typeof hulls2!=='undefined')for(const k in hulls2)delete hulls2[k];
@@ -971,12 +971,12 @@ Object.assign(ICON,{
 const ITEMS2=[
   {id:'feature',tab:'prod',name:'Feature nova',ds:'Rende $120 por dia',cur:'L',base:1500,g:1.06,c:'#3FA9B0'},
   {id:'b2b',tab:'prod',name:'Produto B2B',ds:'Rende $1.500 por dia',cur:'L',base:20000,g:1.09,c:'#F7A12B',need:s=>s.n.feature>=5,lock:'Lance 5 features'},
-  {id:'api',tab:'prod',name:'API pública',ds:'Rende $16 mil por dia',cur:'L',base:250000,g:1.12,c:'#24323B',need:s=>s.n.b2b>=3,lock:'Lance 3 produtos B2B'},
-  {id:'ia',tab:'prod',name:'Plataforma de IA',ds:'Rende $180 mil por dia',cur:'L',base:3e6,g:1.15,c:'#8E6CD8',need:s=>s.n.api>=3,lock:'Lance 3 APIs'},
+  {id:'api',tab:'prod',name:'API pública',ds:'Rende $16 mil por dia',cur:'L',base:150000,g:1.12,c:'#24323B',need:s=>s.n.b2b>=3,lock:'Lance 3 produtos B2B'},
+  {id:'ia',tab:'prod',name:'Plataforma de IA',ds:'Rende $180 mil por dia',cur:'L',base:2.5e6,g:1.15,c:'#8E6CD8',need:s=>s.n.api>=3,lock:'Lance 3 APIs'},
   {id:'onboarding',tab:'prod',sec:'Melhorias de produto',once:1,name:'Onboarding caprichado',ds:'Features rendem 2x',cur:'M',base:50000,c:'#3FA9B0',need:s=>s.n.feature>=10,lock:'Tenha 10 features'},
   {id:'anual',tab:'prod',once:1,name:'Contratos anuais',ds:'Produtos B2B rendem 2x',cur:'M',base:500000,c:'#F7A12B',need:s=>s.n.b2b>=5,lock:'Tenha 5 produtos B2B'},
-  {id:'docs',tab:'prod',once:1,name:'Documentação impecável',ds:'APIs rendem 2x',cur:'M',base:5000000,c:'#24323B',need:s=>s.n.api>=5,lock:'Tenha 5 APIs'},
-  {id:'modelo',tab:'prod',once:1,name:'Modelo próprio',ds:'Plataformas de IA rendem 2x',cur:'M',base:25000000,c:'#8E6CD8',need:s=>s.n.ia>=3,lock:'Tenha 3 plataformas de IA'},
+  {id:'docs',tab:'prod',once:1,name:'Documentação impecável',ds:'APIs rendem 2x',cur:'M',base:2500000,c:'#24323B',need:s=>s.n.api>=5,lock:'Tenha 5 APIs'},
+  {id:'modelo',tab:'prod',once:1,name:'Modelo próprio',ds:'Plataformas de IA rendem 2x',cur:'M',base:6000000,c:'#8E6CD8',need:s=>s.n.ia>=3,lock:'Tenha 3 plataformas de IA'},
   {id:'estudo',tab:'team',off:'estBase',name:'Estudar',ds:'Sobe seu nível: +2 linhas por toque e na digitação, e IAs +3%',cur:'M',base:2000,g:1.3,c:'#3FA9B0'},
   {id:'jr',tab:'team',sec:'Pessoas (cada uma ocupa uma mesa)',hire:1,name:'Dev júnior',ds:'+15 linhas/s, vezes a moral',sub:'Salário $60 por dia',cur:'M',base:2500,g:1.15,c:'#3FA9B0'},
   {id:'pl',tab:'team',hire:1,name:'Dev pleno',ds:'+80 linhas/s, vezes a moral',sub:'Salário $250 por dia',cur:'M',base:15000,g:1.2,c:'#F7A12B',need:s=>everHad(s,'jr',2),lock:'Contrate 2 devs júnior'},
@@ -988,8 +988,9 @@ const ITEMS2=[
   {id:'claudao',tab:'team',name:'Claudão',ds:'+50 linhas/s',sub:'Aluguel $250 por dia',cur:'M',base:20000,g:1.2,c:'#E8463A',need:s=>s.n.claudinho>=5,lock:'Alugue 5 Claudinhos'},
   {id:'qa',tab:'team',name:'Claudinho QA',ds:'Caça bugs sozinho',sub:'Aluguel $30 por dia',cur:'M',base:3000,g:1.25,c:'#5BB85D',need:s=>!!s.seen.bug,lock:'Aparece quando surgir o primeiro bug'},
   {id:'convivencia',tab:'office',sec:'Espaço',once:1,name:'Área de convivência',ds:'Abre a área de lazer para os mimos da equipe',cur:'M',base:30000,c:'#F7A12B'},
-  {id:'sala',tab:'office',once:1,name:'Sala ao lado',ds:'+4 mesas para contratar',cur:'M',base:300000,c:'#3FA9B0',need:s=>s.staff.length>=2,lock:'Tenha 2 pessoas na equipe'},
-  {id:'remoto',tab:'office',once:1,name:'Home office',ds:'+3 vagas remotas (sem mesa)',cur:'M',base:3000000,c:'#24323B',need:s=>!!s.up.sala,lock:'Alugue a sala ao lado'},
+  {id:'sala',tab:'office',once:1,name:'Sala ao lado',ds:'+4 mesas para contratar',cur:'M',base:200000,c:'#3FA9B0',need:s=>s.staff.length>=2,lock:'Tenha 2 pessoas na equipe'},
+  {id:'terraco',tab:'office',once:1,name:'Terraço',ds:'+4 mesas ao ar livre e +6 de moral',cur:'M',base:300000,c:'#5BB85D',need:s=>!!s.up.sala,lock:'Alugue a sala ao lado'},
+  {id:'remoto',tab:'office',once:1,name:'Home office',ds:'+3 vagas remotas (sem mesa)',cur:'M',base:1500000,c:'#24323B',need:s=>!!s.up.sala,lock:'Alugue a sala ao lado'},
   {id:'plantas',tab:'office',sec:'Mimos (sobem a moral)',once:1,name:'Plantas',ds:'+4 de moral',cur:'M',base:3000,c:'#5BB85D'},
   {id:'cafe2',tab:'office',once:1,name:'Máquina de café',ds:'+8 de moral, e você fica focado 3x mais tempo',cur:'M',base:8000,c:'#E8463A'},
   {id:'sofa',tab:'office',once:1,name:'Sofá e puffs',ds:'+8 de moral',cur:'M',base:25000,c:'#F7A12B',need:s=>!!s.up.convivencia,lock:'Abra a área de convivência'},
@@ -1001,10 +1002,10 @@ const ITEMS2=[
   {id:'ultrawide',tab:'office',seq:'infra',once:1,name:'Monitores ultrawide',ds:'Devs produzem +50%',cur:'M',base:120000,c:'#3FA9B0'},
   {id:'licencas',tab:'office',seq:'infra',once:1,name:'Licenças de IA',ds:'IAs escrevem 2x mais rápido',cur:'M',base:500000,c:'#24323B'},
   {id:'ergo',tab:'office',seq:'infra',once:1,name:'Cadeiras ergonômicas',ds:'Devs +20% e moral +6',cur:'M',base:1000000,c:'#E8463A'},
-  {id:'cicd',tab:'office',seq:'infra',once:1,name:'CI/CD',ds:'Bugs aparecem 50% menos',cur:'M',base:2000000,c:'#5BB85D'},
-  {id:'nuvem',tab:'office',seq:'infra',once:1,name:'Servidores na nuvem',ds:'O servidor cai 50% menos',cur:'M',base:4000000,c:'#2F6FB5'},
-  {id:'lideranca',tab:'office',seq:'infra',once:1,name:'Sala de reunião',ds:'Com você na mesa, equipe e IAs rendem +25%',cur:'M',base:10000000,c:'#F7A12B'},
-  {id:'cluster',tab:'office',seq:'infra',once:1,name:'Cluster de GPUs',ds:'IAs escrevem 3x mais rápido',cur:'M',base:40000000,c:'#8E6CD8'},
+  {id:'cicd',tab:'office',seq:'infra',once:1,name:'CI/CD',ds:'Bugs aparecem 50% menos',cur:'M',base:1500000,c:'#5BB85D'},
+  {id:'nuvem',tab:'office',seq:'infra',once:1,name:'Servidores na nuvem',ds:'O servidor cai 50% menos',cur:'M',base:2500000,c:'#2F6FB5'},
+  {id:'lideranca',tab:'office',seq:'infra',once:1,name:'Sala de reunião',ds:'Com você na mesa, equipe e IAs rendem +25%',cur:'M',base:4000000,c:'#F7A12B'},
+  {id:'cluster',tab:'office',seq:'infra',once:1,name:'Cluster de GPUs',ds:'IAs escrevem 3x mais rápido',cur:'M',base:9000000,c:'#8E6CD8'},
   {id:'pizza',tab:'boost',boost:1,name:'Pizza de sexta',ds:'Moral +25 por 1 dia',cur:'M',dyn:p=>Math.max(500,p*.2)*(isFriday()?.5:1),dur:24,cd:72,c:'#E8463A'},
   {id:'marketing',tab:'boost',boost:1,name:'Campanha de marketing',ds:'Produtos rendem 2x por 1 dia',cur:'M',dyn:p=>Math.max(1000,p*.6),dur:24,cd:96,c:'#F7A12B',need:s=>s.n.feature>=1,lock:'Lance 1 feature'},
   {id:'hackathon2',tab:'boost',boost:1,name:'Hackathon',ds:'Devs e IAs rendem 2x por 1 dia',cur:'M',dyn:p=>Math.max(2000,p*.5),dur:24,cd:96,c:'#24323B',need:s=>s.staff.length+s.n.claudinho>=3,lock:'Tenha 3 entre pessoas e IAs'},
@@ -1012,8 +1013,7 @@ const ITEMS2=[
   {id:'mutirao2',tab:'boost',boost:1,name:'Mutirão de debug',ds:'Some com os bugs e bloqueia novos por 2 dias',cur:'M',dyn:p=>Math.max(500,p*.15),dur:48,cd:96,c:'#24323B',need:s=>!!s.seen.bug,lock:'Aparece quando surgir o primeiro bug'},
   {id:'seed',tab:'goal',once:1,round:{v:1e7,cash:5e5},name:'Rodada Seed',ds:'Com valuation de $10 mi, investidores aportam $500 mil',cur:'M',base:0,c:'#5BB85D'},
   {id:'seriea',tab:'goal',once:1,round:{v:1e8,cash:5e6},name:'Série A',ds:'Com valuation de $100 mi, aporte de $5 milhões',cur:'M',base:0,c:'#2F6FB5',need:s=>!!s.up.seed,lock:'Feche a rodada Seed'},
-  {id:'serieb',tab:'goal',once:1,round:{v:1e9,cash:3e7},name:'Série B: virar unicórnio',ds:'Com valuation de $1 bilhão, aporte de $30 milhões',cur:'M',base:0,c:'#FF5F9E',need:s=>!!s.up.seriea,lock:'Feche a Série A'},
-  {id:'ipo',tab:'goal',once:1,round:{v:3e9},name:'Abrir capital (IPO)',ds:'Valuation de $3 bilhões. Toca o sino da bolsa e conclui a fase.',cur:'M',base:0,c:'#E8463A',need:s=>!!s.up.serieb,lock:'Feche a Série B'}
+  {id:'serieb',tab:'goal',once:1,round:{v:1e9},name:'Série B: virar unicórnio',ds:'Com valuation de $1 bilhão, a startup vira unicórnio. Conclui a fase.',cur:'M',base:0,c:'#FF5F9E',need:s=>!!s.up.seriea,lock:'Feche a Série A'}
 ];
 const TABS1=[['prod','Produtos'],['team','Equipe'],['setup','Setup'],['boost','Boosts'],['goal','Meta']];
 const TABS2=[['prod','Produtos'],['team','Equipe'],['office','Escritório'],['boost','Boosts'],['goal','Rodadas']];
@@ -1021,12 +1021,13 @@ const TABS2=[['prod','Produtos'],['team','Equipe'],['office','Escritório'],['bo
 /* ---- fórmulas do escritório ---- */
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const isFriday=()=>Math.floor(st.h/24)%7===4;
-const DESKS2=[{x:3,y:3},{x:24,y:3},{x:3,y:20},{x:24,y:20},{x:46,y:3},{x:65,y:3},{x:46,y:20},{x:65,y:20}];
-const slotOrder=()=>[1,2,3,...(has('sala')?[4,5,6,7]:[]),...(has('remoto')?['r0','r1','r2']:[])];
+const DESKS2=[{x:3,y:3},{x:24,y:3},{x:3,y:20},{x:24,y:20},{x:46,y:3},{x:65,y:3},{x:46,y:20},{x:65,y:20},{x:91,y:0},{x:91,y:18},{x:91,y:36},{x:91,y:54}];
+const TX1=112,TY1=74;
+const slotOrder=()=>[1,2,3,...(has('sala')?[4,5,6,7]:[]),...(has('terraco')?[8,9,10,11]:[]),...(has('remoto')?['r0','r1','r2']:[])];
 const freeSlot=()=>{const used=new Set(st.staff.map(s=>String(s.slot)));return slotOrder().find(k=>!used.has(String(k)))};
 const cap2=()=>slotOrder().length;
 const perks2=()=>Object.keys(PERK).reduce((a,k)=>a+(has(k)?PERK[k]:0),0);
-const moraleTarget=()=>st.staff.length?clamp(50+perks2()+12*st.n.rh+(has('ergo')?6:0)-5*st.staff.length+(bActive('pizza')?25:0)-(bActive('horaextra')?25:0)-st.unpaid,5,100):85;
+const moraleTarget=()=>st.staff.length?clamp(50+perks2()+12*st.n.rh+(has('ergo')?6:0)+(has('terraco')?6:0)-5*st.staff.length+(bActive('pizza')?25:0)-(bActive('horaextra')?25:0)-st.unpaid,5,100):85;
 const mf=()=>.4+st.morale/100;
 let caffeine=0;
 const founderAt=()=>fd.st==='sit';
@@ -1168,11 +1169,47 @@ function starPos(s){return P(s.x0+(s.x1-s.x0)*s.k,0,33-s.k*9)}
 /* =================== CENÁRIO DO ESCRITÓRIO =================== */
 const OW=84,OD=66,OH=38;
 function nameFont(txt,maxW,base){g.font=`800 ${base}px Rubik,system-ui,sans-serif`;const w=g.measureText(txt).width;return w>maxW?base*maxW/w:base}
+function drawTerraceStatic(){
+  const T=has('terraco'),x0=87,x1=TX1,y0=-3,y1=TY1;
+  g.fillStyle='rgba(20,90,96,.22)';const s=[P(x0,y1+3,-6),P(x1+3,y1+3,-6),P(x1+3,y0,-6),P(x1,y0,-6)];g.beginPath();s.forEach((p,i)=>i?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y));g.closePath();g.fill();
+  box(x0,y0,-6,x1,y1,-.4,T?'#B98654':'#AEB7BC',{t:T?'#D8A570':'#C3CBCF',hl:false});
+  if(T){for(let y=y0+2.2;y<y1;y+=2.2)line(P(x0,y,-.4),P(x1,y,-.4),'#C4915D',Math.max(.6,S*.14));
+    for(let i=0;i<9;i++){const y=y0+hash(i*3.3)*(y1-y0),x=x0+hash(i*5.1)*(x1-x0);line(P(x,y,-.4),P(x,y+2.2,-.4),'#B8864F',Math.max(.6,S*.12))}
+    // guarda-corpo do fundo (atrás)
+    qY(x0,x1,-.4,7,y0+.4,'rgba(190,232,245,.45)');box(x0,y0,7,x1,y0+.8,7.8,'#E9EEF0',{hl:false});
+    for(const px of [x0+.5,(x0+x1)/2,x1-1])box(px,y0,-.4,px+.8,y0+.8,7,'#E9EEF0',{hl:false});
+    // postes do varal de luz (fundo)
+    box(x0+.5,y0+.2,-.4,x0+1.5,y0+1.2,22,K.dark,{hl:false});box(x1-1.5,y0+.2,-.4,x1-.5,y0+1.2,22,K.dark,{hl:false});
+  }else{
+    for(let i=0;i<6;i++){const x=x0+3+hash(i+40)*(x1-x0-8),y=y0+4+hash(i+44)*(y1-y0-10);g.globalAlpha=.22;ell(x,y,-.4,1.4+hash(i)*2,'#7E888D');g.globalAlpha=1}
+  }
+}
+function bulbsT(){const x0=87,x1=TX1,y0=-3,y1=TY1,pts=[];const seg=(a,b,n,sag)=>{for(let i=0;i<=n;i++){const k=i/n;pts.push([a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k-Math.sin(k*Math.PI)*sag])}};
+  seg([x0+1,y0+.7,21],[x1-1,y0+.7,21],8,2.5);seg([x1-1,y0+.7,21],[x1-1,y1-1,21],16,4);return pts}
+function drawTerraceFront(){
+  if(!has('sala'))return;const x0=87,x1=TX1,y0=-3,y1=TY1;
+  if(!has('terraco')){const B=[[92,8,8],[98,14,6],[94,30,9],[101,40,7],[93,52,6],[100,62,8]];drawBoxes(B);drawSign(104,24);
+    const tape=(a,b)=>{const n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/2);for(let i=0;i<n;i++){const k0=i/n,k1=(i+1)/n;line(P(a[0]+(b[0]-a[0])*k0,a[1]+(b[1]-a[1])*k0,.1),P(a[0]+(b[0]-a[0])*k1,a[1]+(b[1]-a[1])*k1,.1),i%2?K.ink:K.yellow,S*.8)}};
+    tape([88,-2],[88,TY1-1]);return}
+  // vasos nas pontas
+  const pot=(x,y)=>{box(x-2,y-2,-.4,x+2,y+2,3.6,'#E07A4A');ell(x,y,3.6,1.7,'#5A3A2A');[[0,0,9],[-1.2,.6,7],[1.1,-.5,7.5]].forEach(([dx,dy,hh])=>{cyl(x+dx,y+dy,3.6,hh,.9,'#4CAF50','#6CCB6F')})};
+  pot(109,-.5);pot(109,71.5);
+  // poste da frente
+  box(x1-1.5,y1-1.5,-.4,x1-.5,y1-.5,22,K.dark,{hl:false});
+  // guarda-corpo de vidro (frente e lateral)
+  qX(y0,y1,-.4,7,x1,'rgba(190,232,245,.42)');qY(x0,x1,-.4,7,y1,'rgba(175,222,238,.42)');
+  box(x1-.8,y0,7,x1,y1,7.8,'#E9EEF0',{hl:false});box(x0,y1-.8,7,x1,y1,7.8,'#E9EEF0',{hl:false});
+  for(let y=y0+.5;y<y1;y+=12.5)box(x1-.8,y,-.4,x1,y+.8,7,'#E9EEF0',{hl:false});for(const x of [x0+.5,(x0+x1)/2])box(x,y1-.8,-.4,x+.8,y1,7,'#E9EEF0',{hl:false});
+  // varal de luzes
+  const pts=bulbsT(),n=night();g.strokeStyle='rgba(36,50,59,.6)';g.lineWidth=S*.2;g.beginPath();pts.forEach((p,i)=>{const q=P(p[0],p[1],p[2]);i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y)});g.stroke();
+  pts.forEach((p,i)=>{const q=P(p[0],p[1],p[2]-.8),on=n>.3;g.fillStyle=on?(i%3?'#FFE08A':'#FFB86B'):'#F4EFD9';if(on){g.shadowColor='#FFD15C';g.shadowBlur=S*2*n}g.beginPath();g.arc(q.x,q.y,S*.55,0,7);g.fill();g.shadowBlur=0});
+}
 function drawStatic2(){
   g=stat.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,CW,CH);
   const sh=[P(-3,OD+3,-6),P(OW+3,OD+3,-6),P(OW+3,-3,-6)];g.fillStyle='rgba(20,90,96,.25)';g.beginPath();g.moveTo(sh[0].x,sh[0].y+S*3);g.lineTo(sh[1].x+S*2,sh[1].y+S*3);g.lineTo(sh[2].x+S*4,sh[2].y+S*2);g.lineTo(sh[2].x,sh[2].y);g.closePath();g.fill();
   box(-3,-3,-6,OW+3,OD+3,0,K.slab,{t:K.floor,hl:false});
   const B=has('sala'),Cz=has('convivencia');
+  if(B)drawTerraceStatic();
   // pisos por zona
   qZ(0,44,0,38,0,'#F6EBDC');
   qZ(44,OW+3,0,38,0,B?'#DDE6EC':'#C9CFD3');
@@ -1185,7 +1222,7 @@ function drawStatic2(){
   if(Cz){g.save();const rp=P(15,50,0);g.translate(rp.x,rp.y);g.transform(C*S,.5*S,-C*S,.5*S,0,0);g.fillStyle='#3FA9B0';rr(-11,-6,22,12,3);g.fill();g.fillStyle='#6ECACF';rr(-9,-4,18,8,2);g.fill();g.restore()}
   // vagas de mesa livres
   const used=new Set(st.staff.map(s=>String(s.slot)));
-  [1,2,3,4,5,6,7].forEach(i=>{if(i>=4&&!B)return;if(used.has(String(i)))return;const d=DESKS2[i];g.setLineDash([S*1.2,S*.8]);g.strokeStyle='rgba(36,50,59,.35)';g.lineWidth=S*.35;const q=[P(d.x,d.y,0),P(d.x+18,d.y,0),P(d.x+18,d.y+18,0),P(d.x,d.y+18,0)];g.beginPath();q.forEach((p,k)=>k?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y));g.closePath();g.stroke();g.setLineDash([]);
+  [1,2,3,4,5,6,7,8,9,10,11].forEach(i=>{if(i>=4&&!B)return;if(i>=8&&!has('terraco'))return;if(used.has(String(i)))return;const d=DESKS2[i];g.setLineDash([S*1.2,S*.8]);g.strokeStyle='rgba(36,50,59,.35)';g.lineWidth=S*.35;const q=[P(d.x,d.y,0),P(d.x+18,d.y,0),P(d.x+18,d.y+18,0),P(d.x,d.y+18,0)];g.beginPath();q.forEach((p,k)=>k?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y));g.closePath();g.stroke();g.setLineDash([]);
     const c=P(d.x+9,d.y+9,0);g.fillStyle='rgba(36,50,59,.35)';g.font=`800 ${3.4*S}px Rubik,system-ui,sans-serif`;g.textAlign='center';g.fillText('+',c.x,c.y+S);g.font=`700 ${1.6*S}px Rubik,system-ui,sans-serif`;g.fillText('VAGA',c.x,c.y+3.4*S);g.textAlign='start'});
   // fita de obra
   const tape=(a,b)=>{const n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/2);for(let i=0;i<n;i++){const k0=i/n,k1=(i+1)/n,x0=a[0]+(b[0]-a[0])*k0,y0=a[1]+(b[1]-a[1])*k0,x1=a[0]+(b[0]-a[0])*k1,y1=a[1]+(b[1]-a[1])*k1;line(P(x0,y0,.1),P(x1,y1,.1),i%2?K.ink:K.yellow,S*.8)}};
@@ -1345,6 +1382,7 @@ function drawables2(){
   const walk=(w,look,id)=>{if(w.st==='sit')return;add(w.x+w.y+.5,id,w.x,w.y,()=>{setLook(look);drawStanding(w.x,w.y,w.face,w.st==='walk'?'walk':w.act.pose,w.ph);setLook(FOUNDER_LOOK)})};
   walk(fd,FOUNDER_LOOK,'fd');for(const s of st.staff)if(typeof s.slot==='number')walk(crewWalker(s),s.look,'w'+s.id);
   for(const b of bugs)add(b.x+b.y,'bug',b.x,b.y,()=>drawBugOne(b));
+  add(9999,'terraco',100,36,drawTerraceFront);
   L.sort((a,b)=>a.k-b.k);return L;
 }
 const CL2=[[10,4,35],[32,4,35],[56,4,35],[75,4,35],[21,4,37.5]],CD2=[[44,6,37],[66,5,37.5]],QA2=[[30,42,13],[58,41,13]];
@@ -1357,7 +1395,7 @@ function lighting2(n){
   if(n<=.01)return;g.globalCompositeOperation='source-atop';g.fillStyle=`rgba(22,30,78,${.42*n})`;g.fillRect(0,0,CW,CH);
   const glow=(x,y,z,r,c,a)=>{const p=P(x,y,z),gr=g.createRadialGradient(p.x,p.y,0,p.x,p.y,r*S);gr.addColorStop(0,`rgba(${c},${a})`);gr.addColorStop(1,`rgba(${c},0)`);g.fillStyle=gr;g.fillRect(p.x-r*S,p.y-r*S,r*S*2,r*S*2)};
   glow(12,5,22,22,'120,240,210',.3*n);for(const s of st.staff)if(typeof s.slot==='number'){const d=DESKS2[s.slot];glow(d.x+9,d.y+5,22,18,'120,240,210',.22*n)}
-  if(has('convivencia'))glow(46,50,30,30,'255,205,110',.25*n);if(st.incident)glow(3,15,20,20,'255,80,80',.4);
+  if(has('convivencia'))glow(46,50,30,30,'255,205,110',.25*n);if(has('terraco'))for(const b of bulbsT().filter((_,i)=>i%3===0))glow(b[0],b[1],b[2]-3,9,'255,210,120',.35*n);if(st.incident)glow(3,15,20,20,'255,80,80',.4);
   g.globalCompositeOperation='source-over';
 }
 function drawHint2(){
@@ -1401,6 +1439,7 @@ function tap2(q){
   if(has('pingpong')&&inHull(H2('pp',36,44,0,56,54,14),q)){const p=P(46,49,16);if(ppBall){addF('PONTO!',p.x,p.y,'#2F6FB5',1.4,3);secret('pingue')}else addF('precisa de 2 jogadores',p.x,p.y,K.ink,1.4,1.8);return}
   // zonas fechadas
   if(!has('sala')&&inHull(H2('zB',44,0,0,OW,38,12),q)){switchTab('office');toast('Alugue a <b>sala ao lado</b> para abrir mais 4 mesas.');return}
+  if(has('sala')&&!has('terraco')&&inHull(H2('zT',87,-3,0,TX1,TY1,10),q)){switchTab('office');toast('Construa o <b>terraço</b> para abrir mais 4 mesas ao ar livre.');return}
   if(!has('convivencia')&&inHull(H2('zC',0,38,0,OW,OD,10),q)){switchTab('office');toast('Abra a <b>área de convivência</b> na aba Escritório.');return}
   // pessoas da equipe
   for(const s of st.staff){if(typeof s.slot!=='number')continue;const d=DESKS2[s.slot],w=crewWalker(s);if(w.st==='sit'&&inHull(H2('p'+s.slot,d.x+5,d.y+10,0,d.x+13,d.y+18,30),q)){const k=Math.floor(Math.random()*PHRASES.length),p=P(d.x+9,d.y+14,34);addF(`${s.name}: ${PHRASES[k]}`,p.x,p.y,K.ink,2.4,1.7);st.heard[k]=1;sfx.tap();if(Object.keys(st.heard).length>=5)secret('fofoca');return}}
@@ -1436,14 +1475,13 @@ function fireStaff(s,quit){
 }
 function blocked2(it){if(it.hire&&!unlocked(it))return null;if(it.hire&&freeSlot()===undefined)return'sem mesa livre';return null}
 function card2(it){
-  if(it.round){const v=valuation(),done=has(it.id);if(done&&it.id==='ipo')return{b:'Ir para a sede',small:'nível 3',can:1,act:win2};if(done)return{b:'Fechada',small:'',disabled:true,done:1};if(!unlocked(it))return{b:'Pitch',small:'bloqueado',disabled:true,meter:0};
+  if(it.round){const v=valuation(),done=has(it.id);if(done&&it.id==='serieb')return{b:'Ir para a sede',small:'nível 3',can:1,act:win2};if(done)return{b:'Fechada',small:'',disabled:true,done:1};if(!unlocked(it))return{b:'Pitch',small:'bloqueado',disabled:true,meter:0};
     return v>=it.round.v?{b:'Fazer pitch',small:'investidores',can:1,act:()=>pitch(it)}:{b:'Pitch',small:'faltam '+money(it.round.v-v),disabled:true,meter:v/it.round.v}}
   return null;
 }
 function pitch(it){
   st.up[it.id]=1;const r=cv.getBoundingClientRect();confetti(r);
-  if(it.id==='ipo'){win2();return}
-  if(it.id==='serieb')setTimeout(()=>toast(`<b>${st.name}</b> virou um unicórnio! Agora, rumo ao IPO.`),900);
+  if(it.id==='serieb'){win2();return}
   st.M+=it.round.cash;bump('pM');toast(`<b>${it.name} fechada!</b> Investidores aportaram ${money(it.round.cash)}.`);for(let i=0;i<4;i++)setTimeout(()=>beep(520+i*130,.18,'triangle',.07),i*110);
   save();buildCards();
 }
@@ -1456,6 +1494,8 @@ function onBuy2(it,i){
   if(k==='claudinho')toast(`Um Claudinho chegou! <b>+${fmt(4*aiMul2())} linhas/s</b>`);if(k==='claudao')toast(`O Claudão chegou! <b>+${fmt(50*aiMul2())} linhas/s</b>`);if(k==='qa')toast('Um <b>Claudinho QA</b> começou a caçar bugs!');
 }
 function afterOnce2(it){popMap[it.id]=t;if(it.id==='convivencia'){popMap.boxC=t;for(const id of ['sofa','videogame','pingpong','geladeira','cachorro'])popMap[id]=t;const p=P(40,52,4);for(let i=0;i<20;i++)parts.push({x:p.x+(Math.random()-.5)*60*S,y:p.y+(Math.random()-.5)*16*S,vx:(Math.random()-.5)*S*10,vy:-S*(3+Math.random()*6),life:.9,txt:'•',c:'#D9A86C'})}
+  if(it.id==='sala'||it.id==='terraco'){layoutLevel();}
+  if(it.id==='terraco'){const p=P(100,36,4);for(let i=0;i<20;i++)parts.push({x:p.x+(Math.random()-.5)*30*S,y:p.y+(Math.random()-.5)*30*S,vx:(Math.random()-.5)*S*10,vy:-S*(3+Math.random()*6),life:.9,txt:'•',c:'#D9A86C'});toast('Terraço aberto! <b>+4 mesas</b> ao ar livre e moral +6.')}
   if(it.id==='sala'){const p=P(64,18,4);for(let i=0;i<16;i++)parts.push({x:p.x+(Math.random()-.5)*40*S,y:p.y+(Math.random()-.5)*12*S,vx:(Math.random()-.5)*S*10,vy:-S*(3+Math.random()*6),life:.9,txt:'•',c:'#D9A86C'})}
   if(it.id==='cachorro')toast('Um cachorro novo chegou! Faça carinho nele.');}
 function status2(){if(fd.st==='sit'){if(caffeine>0)return'Cafeinado ao extremo!';if(typing>0)return'Programando a todo vapor';return has('lideranca')?'Programando e liderando a equipe':'Programando como CEO'}if(fd.ret)return fd.speed>20?'Correndo de volta pro PC!':'Voltando pro PC';if(fd.st==='walk')return'Levantou da mesa';return fd.act.label}
@@ -1463,7 +1503,7 @@ function chips2(){let c='';if(st.incident)c+='<span class="chip bug">Servidor fo
   if(st.staff.length){const m=Math.round(st.morale),col=m>=70?'#5BB85D':m>=40?'#F7A12B':'#E8463A',face=m>=70?'M8 14c1.2 1.6 2.6 2.4 4 2.4s2.8-.8 4-2.4':m>=40?'M8 15h8':'M8 16c1.2-1.6 2.6-2.4 4-2.4s2.8.8 4 2.4';
     c+=`<span class="chip"><span class="ci" style="--c:${col}"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#fff"/><circle cx="9" cy="10" r="1.3" fill="#24323B"/><circle cx="15" cy="10" r="1.3" fill="#24323B"/><path d="${face}" stroke="#24323B" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></span>Moral ${m}%</span>`}
   return c}
-function goal2(){const r=ITEMS2.filter(i=>i.round).find(i=>!has(i.id))||ITEMS2.find(i=>i.id==='ipo'),v=valuation();return{title:r.id==='ipo'?'Meta: abrir capital (IPO)':'Próxima rodada: '+r.name,txt:`Valuation ${money(v)} / ${money(r.round.v)}`,pct:v/r.round.v}}
+function goal2(){const r=ITEMS2.filter(i=>i.round).find(i=>!has(i.id))||ITEMS2.find(i=>i.id==='serieb'),v=valuation();return{title:r.id==='serieb'?'Meta: virar unicórnio':'Próxima rodada: '+r.name,txt:`Valuation ${money(v)} / ${money(r.round.v)}`,pct:v/r.round.v}}
 function fx2(){if(lps2()>0&&st.n.claudinho+st.n.claudao){const sl=st.n.claudao&&Math.random()<.5?CD2[Math.floor(Math.random()*Math.min(st.n.claudao,CD2.length))]:CL2[Math.floor(Math.random()*Math.min(Math.max(1,st.n.claudinho),CL2.length))],p=P(sl[0],sl[1],sl[2]+6);addF('+'+fmt((st.n.claudinho*4+st.n.claudao*50)*aiMul2()),p.x,p.y,K.teal,1,2)}
   if(st.staff.length){const s=st.staff[Math.floor(Math.random()*st.staff.length)];if(typeof s.slot==='number'&&ROLE[s.role].lps){const d=DESKS2[s.slot],p=P(d.x+9,d.y+2,30);addF('+'+fmt(ROLE[s.role].lps*devMul2()*mf()),p.x,p.y,'#2E8C93',.9,1.8)}}
   if(devRate2()>0){const p=P(12,4,31);addF('+'+fmt(devRate2()),p.x+S*4,p.y,'#2E8C93',.9,1.8)}}
@@ -1473,7 +1513,7 @@ function extra2(tabId,box){
   el.innerHTML=`<div class="sec">Segredos ${L10()?'do multiverso':L9()?'do laboratório':L8()?'do Sol':L7()?'da colônia':L6()?'da estação':L5()?'da cidade':L4()?'do campus':L3()?'da sede':L2()?'do escritório':'do quarto'} · ${n}/${SL.length} (cada um dá +2% de produção)</div>`+SL.map(s=>st.secrets&&st.secrets[s.id]?`<div class="srow on"><b>${s.name}</b></div>`:`<div class="srow"><b>???</b><small>${s.hint}</small></div>`).join('');box.appendChild(el);
 }
 function win2(){st.won2=true;save();const s=st.start||{real:0};const sec=Math.floor(st.real-s.real);
-  showEnd({icon:ICON.ipo,title:`${st.name} abriu capital!`,p:'IPO com valuation de $3 bilhões. Fase 2 concluída.',stats:[[Math.floor(st.h/24)+1,'dias de escritório'],[Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0'),'tempo real'],[st.staff.length,'pessoas na equipe'],[Object.keys(st.secrets||{}).length+'/'+SECRETS.length,'segredos achados']],
+  showEnd({icon:ICON.serieb,title:`${st.name} virou unicórnio!`,p:'Valuation de $1 bilhão. Fase 2 concluída.',stats:[[Math.floor(st.h/24)+1,'dias de escritório'],[Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0'),'tempo real'],[st.staff.length,'pessoas na equipe'],[Object.keys(st.secrets||{}).length+'/'+SECRETS.length,'segredos achados']],
     next:{name:'Nível 3 · A Sede',desc:'Um prédio que cresce andar por andar, com usuários, servidores lotados e visitantes VIP.'},
     go:{label:'Mudar para a sede',fn:()=>{$('modal2').classList.remove('on');$('curT').textContent=`Construindo a sede da ${st.name}...`;$('curtain').classList.add('on');sfx.buy();setTimeout(()=>{enterLevel3();$('curtain').classList.remove('on')},1600)}},stay:'Continuar no escritório'})}
 
@@ -2990,7 +3030,7 @@ const ERA_BASE={
 const up_=(...ks)=>s=>{ks.forEach(k=>s.up[k]=1)},add_=(o)=>s=>{for(const k in o)s.n[k]=(s.n[k]||0)+o[k]};
 const ERA_COMMITS={
  1:[['Comprar o teclado mecânico','O primeiro upgrade: o barulhinho que acompanha cada linha.',up_('teclado')],['Comprar a cafeteira expresso','Foco triplicado, e a caneca que viaja no tempo.',up_('cafe')],['Instalar o segundo monitor','Código de um lado, documentação do outro.',up_('monitor')],['Comprar a cadeira gamer','Conforto para as madrugadas de código.',up_('cadeira')],['Alugar o Claudão','Uma IA turbinada ao lado da mesa.',add_({claudao:2})],['Montar o data center caseiro','Servidores piscando no canto do quarto.',up_('datacenter')]],
- 2:[['Trazer o sofá e os puffs','A área de convivência ganha vida.',up_('sofa')],['Montar o pingue-pongue','A disputa mais séria do escritório.',up_('pingpong')],['Comprar o videogame','Para os intervalos (e as reuniões).',up_('videogame')],['Adotar o cachorro do escritório','Ele adora carinho.',up_('cachorro')],['Trocar para monitores ultrawide','Devs produzem mais com mais tela.',up_('ultrawide','wifi')],['Alugar a sala ao lado','Mais mesas para a startup crescer.',up_('sala')]],
+ 2:[['Trazer o sofá e os puffs','A área de convivência ganha vida.',up_('sofa')],['Montar o pingue-pongue','A disputa mais séria do escritório.',up_('pingpong')],['Comprar o videogame','Para os intervalos (e as reuniões).',up_('videogame')],['Adotar o cachorro do escritório','Ele adora carinho.',up_('cachorro')],['Trocar para monitores ultrawide','Devs produzem mais com mais tela.',up_('ultrawide','wifi')],['Alugar a sala e abrir o terraço','Mais mesas para a startup crescer, até ao ar livre.',up_('sala','terraco')]],
  3:[['Abrir o andar de marketing','Mais um andar na sede.',s=>{s.up.f_mkt=1;s.floors.push('f_mkt')}],['Abrir o refeitório','Almoço sem sair do prédio.',s=>{s.up.refeitorio=1;s.floors.push('refeitorio')}],['Abrir o andar de suporte','Gente para atender um bilhão de usuários.',s=>{s.up.f_sup=1;s.floors.push('f_sup')}],['Montar a academia','Esteiras com vista para a cidade.',s=>{s.up.academia=1;s.floors.push('academia')}],['Construir o heliponto','Chegar de helicóptero na sede.',up_('heliponto')],['Comprar mais racks','O subsolo cheio de servidores.',add_({rack:4})]],
  4:[['Comprar a Arara Labs','A primeira grande aquisição.',up_('acq3')],['Ampliar o laboratório de IA','Mais andares para pesquisa.',add_({b_ia:1})],['Comprar a Sabiá Software','Outra startup para o campus.',up_('acq4')],['Ampliar o parque e restaurante','Mais verde no campus.',add_({b_parque:1})],['Comprar a Nuvem Doce','Servidores com sabor de vitória.',up_('acq5')],['Ampliar o centro de engenharia','O prédio mais alto do campus.',add_({b_eng:1,b_mkt:1})]],
  5:[['Conectar dois bairros novos','A cidade acende mais um pedaço.',add_({bairro:2})],['Colocar mais carros autônomos','Ruas cheias, sem motorista.',add_({car:8})],['Mandar drones de entrega','O céu cheio de pacotes.',add_({drone:8})],['Abrir parques','Mais verde entre os prédios.',add_({park:3})],['Erguer turbinas eólicas','Energia que não para à noite.',add_({wind:3})],['Ligar a usina de fusão','O anel roxo que nunca apaga.',add_({fus:2,bairro:2})]],
