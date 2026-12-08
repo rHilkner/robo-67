@@ -339,7 +339,7 @@ const ITEMS1=[
   {id:'anuncio',tab:'boost',boost:1,name:'Anúncio patrocinado',ds:'Produtos rendem 2x por 1 dia',cur:'M',dyn:p=>Math.max(50,p*.6),dur:24,cd:96,c:'#F7A12B',need:s=>s.n.app>=1,lock:'Publique 1 app'},
   {id:'hackathon',tab:'boost',boost:1,name:'Hackathon de IAs',ds:'IAs escrevem 2x por 1 dia',cur:'M',dyn:p=>Math.max(150,p*.4),dur:24,cd:96,c:'#E8463A',need:s=>s.n.claudinho>=3,lock:'Alugue 3 Claudinhos'},
   {id:'mutirao',tab:'boost',boost:1,name:'Mutirão de debug',ds:'Some com todos os bugs e bloqueia novos por 2 dias',cur:'M',dyn:p=>Math.max(40,p*.15),dur:48,cd:96,c:'#24323B',need:s=>!!s.seen.bug,lock:'Aparece quando surgir o primeiro bug'},
-  {id:'startup',tab:'goal',once:1,name:'Abrir sua startup',ds:'Juntar $5 milhões, sair do quarto e virar empresa. Zera o jogo.',cur:'M',base:GOAL,c:'#E8463A'}
+  {id:'startup',tab:'goal',once:1,name:'Abrir sua startup',ds:'Juntar $5 milhões, sair do quarto e virar empresa.',cur:'M',base:GOAL,c:'#E8463A'}
 ];
 ITEMS1.forEach(i=>{if(i.tab==='setup')i.seq='setup'});
 let ITEMS=ITEMS1,byId=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
