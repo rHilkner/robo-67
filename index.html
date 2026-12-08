@@ -2909,7 +2909,7 @@ Object.assign(ICON,{
   janela:'<svg viewBox="0 0 32 32"><ellipse cx="16" cy="16" rx="12" ry="14" fill="none" stroke="#fff" stroke-width="3"/><path d="M16 9v7l5 3" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>',hack9:ICON.hackathon,
   sobrecarga:'<svg viewBox="0 0 32 32"><path d="M18 3L7 18h8l-2 11 12-16h-8z" fill="#fff"/></svg>',calmaria:'<svg viewBox="0 0 32 32"><path d="M4 12c4-4 8 4 12 0s8 4 12 0M4 20c4-4 8 4 12 0s8 4 12 0" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>',
   quarto9:ICON.cafe||ICON.app});
-Object.assign(ICON,{k12:ICON.janela,k24:ICON.janela});
+Object.assign(ICON,{k12:ICON.janela,k24:ICON.janela,ancora:'<svg viewBox="0 0 32 32"><circle cx="16" cy="6.5" r="3" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M16 9.5V27M10 14h12M5 19c1 5 6 8 11 8s10-3 11-8" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>'});
 ERAS.forEach(([nm,ic,c],i)=>{ICON['era'+(i+1)]=ICON[ic]});
 const ITEMS9=[
   ...ERAS.map(([nm,ic,c],i)=>{const e=i+1;return{id:'era'+e,tab:'eras',sec:e===1?'Commits no passado (custam linhas e cronitons)':undefined,name:`Commit em "${nm}"`,ds:`Tudo rende +${Math.round(EMULT(e)*100)}% a mais (efeito borboleta). Paradoxo: ${['muito alto','muito alto','alto','alto','médio','médio','baixo','baixo'][i]}.`,sub:()=>`Custa também ${fmt(ECRONO(e,st.n['era'+e]))} cronitons`,cur:'L',base:2.5e16*EW(e),g:1.55,c}}),
@@ -2917,6 +2917,7 @@ const ITEMS9=[
   {id:'reactor9',tab:'lab',name:'Reator de táquions',ds:'+25 cronitons por dia',cur:'M',base:6e17,g:1.2,c:'#6EE7DF'},
   {id:'lab9',tab:'lab',name:'Núcleo quântico',ds:'+200 trilhões de linhas/s',cur:'M',base:8e17,g:1.22,c:'#8E6CD8'},
   {id:'stab',tab:'lab',max:5,name:'Estabilizador temporal',ds:'Destrói paradoxos sozinho',cur:'M',base:3e18,g:1.45,c:'#F7A12B'},
+  {id:'ancora',tab:'lab',name:'Âncora temporal',ds:'Segura um colapso temporal: em vez de perder commits, a âncora é gasta e a instabilidade cai para 30%. Guarda até 3.',cur:'M',base:0,c:'#6EE7DF'},
   {id:'estudo',tab:'lab',sec:'Você',off:'estBase',name:'Estudar',ds:'Sobe seu nível: +500 bilhões de linhas por toque e por segundo',cur:'M',base:2e17,g:1.3,c:'#3FA9B0'},
   {id:'janela',tab:'boost',boost:1,name:'Janela temporal',ds:'Receita 2x por 1 dia',cur:'M',dyn:p=>Math.max(1e17,p*.6),dur:24,cd:120,c:'#3FA9B0'},
   {id:'hack9',tab:'boost',boost:1,name:'Hackathon atemporal',ds:'Linhas 2x por 1 dia',cur:'M',dyn:p=>Math.max(1e17,p*.3),dur:24,cd:96,c:'#24323B'},
@@ -2948,7 +2949,7 @@ function resize9(){S=Math.min(CW,CH)/100;ox=CW/2;oy=CH/2;const m=Math.min(CW,CH)
   L9g.node=e=>({x:CW*(.08+.84*(e-1)/7),y:L9g.ty});}
 
 /* ---- dinâmica ---- */
-let glitches=[],pulses9=[],ripples9=[],zaps9=[],stabCD=[],glT9=10,portalTaps=[],clockTaps=[],visitor9=null,visT9=70,rewindFx=0,collapseFx=0;
+let ancFx=0,glitches=[],pulses9=[],ripples9=[],zaps9=[],stabCD=[],glT9=10,portalTaps=[],clockTaps=[],visitor9=null,visT9=70,rewindFx=0,collapseFx=0;
 function spawnGlitch(kind){const a=Math.random()*Math.PI*2,e=1+Math.floor(Math.random()*8);glitches.push({x:L9g.px+Math.cos(a)*L9g.pr*.3,y:L9g.py+Math.sin(a)*L9g.pr*.3,e,k:0,ph:Math.random()*6,kind:kind||'g'})}
 const glPos=g9=>{const n=L9g.node(g9.e),k=g9.k,ease=k*k*(3-2*k);return[g9.x+(n.x-g9.x)*ease+Math.sin(t*7+g9.ph)*S*1.2,g9.y+(n.y-g9.y)*ease-Math.sin(k*Math.PI)*L9g.pr*.5]};
 function killGlitch(gl,by){glitches.splice(glitches.indexOf(gl),1);const[x,y]=glPos(gl);for(let j=0;j<10;j++)parts.push({x,y,vx:(Math.random()-.5)*90,vy:(Math.random()-.5)*90,life:.5,txt:'▪',c:['#FF5F9E','#6EE7DF','#FFD15C'][j%3]});
@@ -2962,12 +2963,13 @@ function update9(dt){
   // estabilizadores
   for(let i=0;i<st.n.stab;i++){stabCD[i]=(stabCD[i]||0)-dt;if(stabCD[i]>0)continue;const tgt=glitches.filter(g9=>g9.kind!=='bug').sort((a,b)=>b.k-a.k)[0];if(!tgt)break;stabCD[i]=2.5;const[x,y]=glPos(tgt),sx=L9g.px+(i%2?1:-1)*L9g.pr*(1.35+Math.floor(i/2)*.25),sy=L9g.py+L9g.pr*.6;zaps9.push({x0:sx,y0:sy,x1:x,y1:y,life:.25});killGlitch(tgt,'stab')}
   zaps9.forEach(z=>z.life-=dt);zaps9=zaps9.filter(z=>z.life>0);
+  if(st.I>=100&&(st.anc||0)>0){st.anc--;st.I=30;ancFx=1.5;beep(500,.3,'triangle',.06,1200);toast(`<b>A âncora temporal segurou o colapso!</b> Nenhum commit perdido. Restam ${st.anc}.`);updateCards()}
   if(st.I>=100){st.I=30;collapseFx=1.2;shake=.6;sfx.alarm();const done=ERAS.map((_,i)=>i+1).filter(e=>st.n['era'+e]>0);const lost=[];for(let j=0;j<2&&done.length;j++){const e=done[Math.floor(Math.random()*done.length)];if(st.n['era'+e]>0){st.n['era'+e]--;lost.push(ERAS[e-1][0])}}
     toast(`<b>Colapso temporal!</b> A linha do tempo se desfez e voltou: perdeu commits em ${lost.join(' e ')||'nada'}.`);updateCards()}
   st.I=Math.max(0,st.I-.5*dt);
   pulses9.forEach(p=>p.k+=dt*1.4);for(const p of pulses9.filter(p=>p.k>=1)){const n=L9g.node(p.e);ripples9.push({x:n.x,y:n.y,k:0,c:ERAS[p.e-1][2],run:p.e})}pulses9=pulses9.filter(p=>p.k<1);
   ripples9.forEach(r=>r.k+=dt*.9);ripples9=ripples9.filter(r=>r.k<1);
-  collapseFx=Math.max(0,collapseFx-dt);rewindFx=Math.max(0,rewindFx-dt);
+  collapseFx=Math.max(0,collapseFx-dt);ancFx=Math.max(0,ancFx-dt);rewindFx=Math.max(0,rewindFx-dt);
   visT9-=dt;if(!visitor9&&visT9<=0){visitor9={k:0,kind:['pato','robo','dino'][Math.floor(Math.random()*3)]};visT9=55+Math.random()*40}if(visitor9){visitor9.k+=dt*.12;if(visitor9.k>1)visitor9=null}
   for(const it of ITEMS9)if(it.kc&&!has(it.id)&&!st.seen['ml'+it.id]&&commits9()>=it.kc.v&&unlocked(it)){st.seen['ml'+it.id]=1;toast(`<b>${it.name}!</b> Resgate o marco na aba Marcos.`)}
 }
@@ -3012,6 +3014,8 @@ function render9(dt){const{px,py,pr}=L9g;
   drawPortal9();
   // estabilizadores
   for(let i=0;i<st.n.stab;i++){const sx=px+(i%2?1:-1)*pr*(1.35+Math.floor(i/2)*.25),sy=py+pr*.6;g.fillStyle='#8D98A0';g.fillRect(sx-S*1.2,sy,S*2.4,S*5);g.fillStyle=`rgba(247,161,43,${.7+.3*Math.sin(t*5+i)})`;g.beginPath();g.arc(sx,sy,S*1.6,0,7);g.fill()}
+  for(let i=0;i<(st.anc||0);i++){const x=px-pr*1.25+i*S*5.5,y=py+pr*1.05,u=S;g.fillStyle='#3B447A';rr(x-2*u,y-5*u,4*u,5*u,1*u);g.fill();g.fillStyle=`rgba(110,231,223,${.6+.4*Math.sin(t*3+i)})`;g.beginPath();g.arc(x,y-6.4*u,1.5*u,0,7);g.fill();g.strokeStyle='#6EE7DF';g.lineWidth=1.2;g.beginPath();g.moveTo(x,y-5*u);g.lineTo(x,y-4.9*u-1);g.stroke()}
+  if(ancFx>0){g.strokeStyle=`rgba(110,231,223,${ancFx/1.5})`;g.lineWidth=5;g.beginPath();g.ellipse(px,py,pr*(1.2+(1.5-ancFx)*.4),pr*(1.35+(1.5-ancFx)*.4),0,0,7);g.stroke()}
   drawTimeline9();
   for(const p of pulses9){const n=L9g.node(p.e),x=px+(n.x-px)*p.k,y=py+(n.y-py)*p.k;g.fillStyle=ERAS[p.e-1][2];g.beginPath();g.arc(x,y,S*1.8,0,7);g.fill();g.fillStyle='rgba(255,255,255,.7)';g.beginPath();g.arc(x,y,S*.8,0,7);g.fill()}
   for(const r of ripples9){g.strokeStyle=r.c;g.globalAlpha=1-r.k;g.lineWidth=3;g.beginPath();g.arc(r.x,r.y,S*4+r.k*S*14,0,7);g.stroke();if(r.run){const x0=r.x,x1=CW*.96;g.lineWidth=4;g.beginPath();g.moveTo(x0,L9g.ty);g.lineTo(x0+(x1-x0)*r.k,L9g.ty);g.stroke()}g.globalAlpha=1}
@@ -3041,7 +3045,10 @@ function tap9(q){const near=(x,y,r)=>Math.hypot(q.x-x,q.y-y)<r;const{px,py,pr}=L
 function blocked9(it){if(it.max&&st.n[it.id]>=it.max)return'limite';
   if(it.id.startsWith('era')){const e=+it.id.slice(3),need=ECRONO(e,st.n[it.id]);if(st.C<need)return`faltam ${fmt(need-st.C)} cronitons`}
   if(it.id==='quarto9'&&!has('quarto9')&&unlocked(it)&&commits9()<36)return`${commits9()}/36 commits`;return null}
-function card9(it){if(it.id==='quarto9'&&has('quarto9'))return{b:'Ver conquista',small:'nível 9',can:1,act:win9,meter:1};if(!it.kc)return null;const done=has(it.id);
+const ancCost=()=>Math.round(150*Math.pow(1.5,st.ancB||0));
+function buyAnchor(){const c=ancCost();if((st.anc||0)>=3||st.C<c)return;st.C-=c;st.anc=(st.anc||0)+1;st.ancB=(st.ancB||0)+1;sfx.buy();toast(`Âncora temporal construída! Agora são <b>${st.anc}</b>.`);save();updateCards()}
+function card9(it){if(it.id==='ancora'){const c=ancCost(),n=st.anc||0;if(n>=3)return{b:'3/3 prontas',small:'máximo',disabled:true,meter:1};return{b:fmt(c)+' cron.',small:`${n}/3 · construir`,can:st.C>=c,disabled:st.C<c,act:buyAnchor,meter:Math.min(1,st.C/c)}}
+if(it.id==='quarto9'&&has('quarto9'))return{b:'Ver conquista',small:'nível 9',can:1,act:win9,meter:1};if(!it.kc)return null;const done=has(it.id);
   if(done)return{b:'Resgatado',small:'',disabled:true,done:1,meter:1};if(!unlocked(it))return{b:'Marco',small:'bloqueado',disabled:true,meter:0};
   if(commits9()>=it.kc.v)return{b:'Resgatar',small:money(it.kc.cash),can:1,act:()=>{st.up[it.id]=1;st.M+=it.kc.cash;bump('pM');confetti(cv.getBoundingClientRect());toast(`<b>${it.name}!</b> Bônus de ${money(it.kc.cash)}.`);save();buildCards()},meter:1};
   return{b:'Marco',small:`${commits9()}/${it.kc.v} commits`,disabled:true,meter:commits9()/it.kc.v}}
@@ -3056,7 +3063,7 @@ function afterOnce9(it){if(it.id==='quarto9')win9()}
 function status9(){if(st.I>=70)return'Linha do tempo instável!';if(glitches.length)return'Paradoxos à solta';if(typing>0)return'Programando no tempo';return'Observando a linha do tempo'}
 function chips9(){let c='';const I=Math.round(st.I);
   if(I>=50)c+=`<span class="chip bug">Instabilidade ${I}%${I>=70?' · risco de colapso':''}</span>`;
-  c+=`<span class="chip"><span class="ci" style="--c:#6EE7DF">${ICON.reactor9}</span>${fmt(st.C)} cronitons</span>`;
+  c+=`<span class="chip"><span class="ci" style="--c:#6EE7DF">${ICON.reactor9}</span>${fmt(st.C)} cronitons${st.anc?` · ${st.anc} âncora${st.anc>1?'s':''}`:''}</span>`;
   c+=`<span class="chip"><span class="ci" style="--c:#8E6CD8">${ICON.janela}</span>${commits9()} commits · x${mult9().toFixed(2).replace('.',',')}</span>`;
   if(I<50)c+=`<span class="chip"><span class="ci" style="--c:${I>25?'#F7A12B':'#5BB85D'}">${ICON.stab}</span>Instabilidade ${I}%</span>`;return c}
 function goal9(){const it=ITEMS9.filter(i=>i.kc).find(i=>!has(i.id));if(it)return{title:'Próximo marco: '+it.name,txt:`${commits9()} / ${it.kc.v} commits no passado`,pct:commits9()/it.kc.v};
