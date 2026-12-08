@@ -109,7 +109,7 @@ Segredos do nível 8: gato de chapéu, pato em órbita, o pálido ponto azul, a 
 Um laboratório com um portal temporal girando, você de jaleco no console e a linha do tempo com as 8 eras já vividas (do Quarto ao Sol).
 
 - **Commits no passado**: cada commit numa era multiplica toda a receita (efeito borboleta). Eras antigas rendem mais (+48% no Quarto, +6% no Sol) e custam mais. Custam linhas e **cronitons** (dos reatores de táquions).
-- **Paradoxos**: commits aumentam a pressão temporal, e paradoxos saem do portal em direção à linha do tempo. Toque neles; os que caem sobem a **instabilidade**. Em 100%, um **colapso temporal** desfaz 2 commits. Estabilizadores destroem paradoxos sozinhos. A **âncora temporal** (custa cronitons, até 3 guardadas, cada uma mais cara) segura um colapso: é gasta no lugar dos commits e a instabilidade cai para 30%.
+- **Paradoxos**: commits aumentam a pressão temporal, e paradoxos saem do portal em direção à linha do tempo. Toque neles; os que caem sobem a **instabilidade**. Em 100%, um **colapso temporal** desfaz 2 commits. Estabilizadores destroem paradoxos sozinhos.
 - **Meta**: 36 commits e $5.000 qui para voltar ao quarto e encontrar você mesmo.
 
 Segredos do nível 9: gato de Schrödinger, relógio ao contrário, pato de todas as eras, loop temporal, Robô 67, o primeiro bug, um dinossauro na era errada e a caneca de café.
