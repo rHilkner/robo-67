@@ -86,7 +86,8 @@ button{font:inherit;color:inherit}
 .card.active{box-shadow:0 0 0 3px var(--green),0 4px 0 rgba(36,50,59,.12)}
 .card.active .buy{background:#E5F5E5;color:#2F8A35;box-shadow:none}
 .chips{position:absolute;left:4px;top:4px;display:flex;flex-wrap:wrap;gap:5px;max-width:calc(100% - 8px);pointer-events:none;z-index:3}
-.chip.tip{pointer-events:auto;cursor:help}.chip.tip::after{content:'?';display:inline-grid;place-items:center;width:14px;height:14px;border-radius:50%;background:rgba(36,50,59,.12);color:var(--muted);font:800 10px Rubik,system-ui,sans-serif;margin-left:2px}
+.chip{color:var(--ink);box-shadow:0 2px 0 rgba(36,50,59,.18),0 2px 8px rgba(0,0,0,.18)}
+.chip.hastip{pointer-events:auto;cursor:help}.chip.hastip::after{content:'?';display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;background:#E3EAED;color:var(--ink);font:800 10px Rubik,system-ui,sans-serif;margin-left:2px}.chip.bug.hastip::after{background:rgba(255,255,255,.3);color:#fff}
 .tipBox{position:absolute;z-index:4;max-width:260px;background:#24323B;color:#fff;border-radius:12px;padding:8px 11px;font:500 13px/1.35 Rubik,system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;transform:translateY(-4px);transition:.15s;pointer-events:none}.tipBox.on{opacity:1;transform:none}
 .chip{display:flex;align-items:center;gap:5px;background:#fff;border-radius:999px;padding:4px 10px 4px 4px;font:700 12px/1.2 Rubik,system-ui,sans-serif;box-shadow:0 2px 0 rgba(36,50,59,.12);white-space:nowrap}
 .chip .ci{width:22px;height:22px;border-radius:50%;background:var(--c);display:grid;place-items:center}
@@ -3464,7 +3465,7 @@ const CHIP_TIPS=[
  [/^Maior: v/,'Versão do seu maior universo. Junte dois universos da mesma versão para subir. A meta é v10.'],
  [/universos$/,'Universos no multiverso / espaços disponíveis. Expanda o multiverso para ter mais espaço.'],
  [/conflito/,'Universos com conflito de merge não rendem nada. Toque neles para resolver.']];
-function decorateChips(){for(const el of $('chips').children){let tip=el.dataset.tip;if(!tip){const tx=el.textContent.trim().replace(/^O₂\s*/,'O₂ ');const f=CHIP_TIPS.find(([re,,lv])=>(!lv||lv===LV())&&re.test(tx));if(f)tip=f[1]}if(tip){el.dataset.tip=tip;el.title=tip;el.classList.add('tip')}}}
+function decorateChips(){for(const el of $('chips').children){let tip=el.dataset.tip;if(!tip){const tx=el.textContent.trim().replace(/^O₂\s*/,'O₂ ');const f=CHIP_TIPS.find(([re,,lv])=>(!lv||lv===LV())&&re.test(tx));if(f)tip=f[1]}if(tip){el.dataset.tip=tip;el.title=tip;el.classList.add('hastip')}}}
 let tipT=0;function showTip(el){const box=$('tipBox'),sc=$('chips').parentElement.getBoundingClientRect(),r=el.getBoundingClientRect();box.textContent=el.dataset.tip;box.style.left=Math.max(6,Math.min(r.left-sc.left,sc.width-266))+'px';box.style.top=(r.bottom-sc.top+6)+'px';box.classList.add('on');clearTimeout(tipT);tipT=setTimeout(()=>box.classList.remove('on'),6000)}
 function hud(){
   shownL+=(st.L-shownL)*.35;shownM+=(st.M-shownM)*.35;if(Math.abs(st.L-shownL)<1)shownL=st.L;if(Math.abs(st.M-shownM)<1)shownM=st.M;
@@ -3535,7 +3536,7 @@ function openFeedback(){optsEl.classList.remove('on');$('fbInfo').textContent=fb
 $('fbBtn').addEventListener('click',()=>openFeedback());$('fbOpt').addEventListener('click',()=>openFeedback());
 $('fbchips').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>b.classList.toggle('on')));
 $('fbClose').addEventListener('click',()=>$('fbm').classList.remove('on'));
-$('chips').addEventListener('click',e=>{const el=e.target.closest('.chip.tip');if(el){e.stopPropagation();showTip(el)}});document.addEventListener('pointerdown',e=>{if(!e.target.closest('.chip.tip'))$('tipBox').classList.remove('on')});
+$('chips').addEventListener('click',e=>{const el=e.target.closest('.chip.hastip');if(el){e.stopPropagation();showTip(el)}});document.addEventListener('pointerdown',e=>{if(!e.target.closest('.chip.hastip'))$('tipBox').classList.remove('on')});
 $('ngp').addEventListener('click',()=>newGamePlus());$('finStay').addEventListener('click',()=>$('finale').classList.remove('on'));
 $('mclose').addEventListener('click',()=>$('mfm').classList.remove('on'));
 $('mcopy').addEventListener('click',async()=>{const ta=$('mtext');let ok=false;try{await navigator.clipboard.writeText(ta.value);ok=true}catch(e){}if(!ok){ta.focus();ta.select();try{ok=document.execCommand('copy')}catch(e){}}$('mcopy').textContent=ok?'Copiado!':'Selecione e copie o texto';setTimeout(()=>$('mcopy').textContent='Copiar texto',2000)});

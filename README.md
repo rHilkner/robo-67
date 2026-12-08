@@ -126,7 +126,7 @@ Universos em bolhas sobre um fundo com o código-fonte real do jogo rolando. Cad
 Segredos do nível 10: gato de todos os universos, pato multiversal, ler o código, fusão em cadeia, você no cantinho, Robô 67, buraco negro e o quarto dentro do menor universo.
 
 ### Ajustes e feedback
-- **Indicadores da cena** (bolinhas no topo) têm um "?": tocar (ou passar o mouse) mostra o que cada um significa (`CHIP_TIPS`, `decorateChips`).
+- **Indicadores da cena** (bolinhas no topo) têm um "?": tocar (ou passar o mouse) mostra o que cada um significa (`CHIP_TIPS`, `decorateChips`, classe `.hastip`).
 - O botão de som abre **Ajustes**: volume de 0 a 100%, silenciar e enviar feedback.
 - **Feedback** (botão abaixo da loja) e **avaliação de 1 a 5 estrelas** no fim de cada fase vão para o Google Forms (campos Fase, Nota e Comentário).
 - Hospedado num site comum, o envio é direto. Dentro do artifact do claude.ai a política de segurança bloqueia envios para outros sites, então o jogo mostra o texto pronto para copiar e o link do formulário.
