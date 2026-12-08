@@ -199,6 +199,7 @@ button{font:inherit;color:inherit}
 .ecb{flex:none;border:0;border-radius:12px;padding:7px 10px;background:#3B447A;color:#AAB3D9;cursor:pointer;text-align:center;min-width:108px}.ecb b{display:block;font:800 13px Rubik,system-ui,sans-serif}.ecb small{display:block;font:600 10px Rubik,system-ui,sans-serif;opacity:.9}
 .ecb.can{background:var(--red);color:#fff;box-shadow:0 3px 0 #B8322A}.ecb:disabled{cursor:default}
 .erafoot{margin:10px 2px 2px;color:#7F88B8;font:500 12px Rubik,system-ui,sans-serif;text-align:center}
+.card.opens{cursor:pointer}.card.opens:hover{box-shadow:0 0 0 2px rgba(63,169,176,.5)}
 .fbinfo{display:block;color:var(--muted);font-size:12px;margin:6px 0 4px;text-align:left}
 .endic{width:64px;height:64px;margin:0 auto;border-radius:20px;background:var(--red);display:grid;place-items:center}.endic svg{width:42px;height:42px}
 #again{display:block;margin:12px auto 0}
@@ -244,7 +245,7 @@ button{font:inherit;color:inherit}
 <div class="opts" id="opts" role="dialog" aria-label="Ajustes"><label class="vrow"><span>Volume</span><b id="volV">70%</b></label><input type="range" id="vol" min="0" max="100" step="5" value="70" aria-label="Volume"><div class="orow"><button type="button" id="muteT" class="obtn">Silenciar</button><button type="button" id="fbOpt" class="obtn">Feedback</button></div></div>
 <div class="finale" id="finale"><pre id="finCode"></pre><div class="finEnd" id="finEnd"><div class="mbox"><h2>Fim da jornada</h2><p>Do quarto ao multiverso, e de volta ao começo. Obrigado por jogar Robô 67.</p><div class="mstats" id="finStats"></div><div class="rate" id="rate3"></div><button class="mbtn" id="ngp" type="button">Nova jornada+ (recomeçar com tudo 2x)</button><button class="mbtn alt" id="finStay" type="button">Continuar no multiverso</button></div></div></div>
 <div class="modal eram" id="eram" role="dialog" aria-label="Era"><div class="erabox">
-<div class="erahd"><span class="erach" id="eraCh">CANAL 01</span><div class="eratt"><b id="eraT">O Quarto</b><small id="eraS"></small></div><button class="erax" id="eraX" type="button" aria-label="Fechar">✕</button></div>
+<div class="erahd"><div class="eratt"><b id="eraT">O Quarto</b><small id="eraS"></small></div><button class="erax" id="eraX" type="button" aria-label="Fechar">✕</button></div>
 <div class="eraview"><canvas id="eraCv"></canvas><button class="eranav prev" id="eraPrev" type="button" aria-label="Era anterior">‹</button><button class="eranav next" id="eraNext" type="button" aria-label="Próxima era">›</button></div>
 <div class="eralist" id="eraList"></div><p class="erafoot">Os commits mudam o passado: o que você enviar aparece aqui, na cena da época.</p></div></div>
 <div class="modal" id="mfm"><div class="mbox"><h2 style="margin:0 0 6px">Quase lá!</h2><p>Por segurança, esta página não pode enviar sozinha. Copie o texto e cole no formulário:</p>
@@ -3024,7 +3025,7 @@ function drawTelao9(dt){const{tx,tw,th}=L9g,ty=L9g.ty0,I=st.I/100,e=st.ch||1;
   if(tvStamp>0){g.globalAlpha=Math.min(1,tvStamp);g.fillStyle='rgba(110,231,223,.25)';g.fillRect(tx,ty,tw,th);g.fillStyle='#fff';g.font=`800 ${Math.max(12,th*.1)}px ui-monospace,Menlo,monospace`;g.textAlign='center';g.fillText('COMMIT APLICADO',tx+tw/2,ty+th/2);g.textAlign='start';g.globalAlpha=1;tvStamp=Math.max(0,tvStamp-dt*.7)}
   g.restore();
   // rótulos do canal
-  const fs=Math.max(10,th*.075);g.font=`700 ${fs}px ui-monospace,Menlo,Consolas,monospace`;g.fillStyle='rgba(0,0,0,.55)';const lab=`CH ${String(e).padStart(2,'0')} · ${ERAS[e-1][0].toUpperCase()}`;const lw=g.measureText(lab).width;rr(tx+8,ty+8,lw+14,fs*1.6,6);g.fill();g.fillStyle='#fff';g.fillText(lab,tx+15,ty+8+fs*1.15);
+  const fs=Math.max(10,th*.075);g.font=`700 ${fs}px ui-monospace,Menlo,Consolas,monospace`;g.fillStyle='rgba(0,0,0,.55)';const lab=ERAS[e-1][0].toUpperCase();const lw=g.measureText(lab).width;rr(tx+8,ty+8,lw+14,fs*1.6,6);g.fill();g.fillStyle='#fff';g.fillText(lab,tx+15,ty+8+fs*1.15);
   if(Math.floor(t*2)%2){g.fillStyle='#E8463A';g.beginPath();g.arc(tx+tw-16,ty+16,4,0,7);g.fill()}
   const cc=st.n['era'+e];if(st.seen.tvhint||st.clicks===0){g.fillStyle='rgba(0,0,0,.55)';const ct=`${cc}/6 commits`;const cw2=g.measureText(ct).width;rr(tx+tw-cw2-22,ty+th-8-fs*1.6,cw2+14,fs*1.6,6);g.fill();g.fillStyle=cc>=6?'#6EE7DF':'#fff';g.fillText(ct,tx+tw-cw2-15,ty+th-8-fs*.45)}
   if(st.clicks>0&&!st.seen.tvhint){const bb=Math.sin(t*4)*2;g.fillStyle='rgba(232,70,58,.95)';rr(tx+tw/2-74,ty+th-30+bb,148,20,10);g.fill();g.fillStyle='#fff';g.font='800 11px Rubik,system-ui,sans-serif';g.textAlign='center';g.fillText('TOQUE PARA ABRIR A ERA',tx+tw/2,ty+th-16+bb);g.textAlign='start'}}
@@ -3032,7 +3033,7 @@ function drawTelao9(dt){const{tx,tw,th}=L9g,ty=L9g.ty0,I=st.I/100,e=st.ch||1;
 /* ---- janela da era ---- */
 function openEraModal(e){st.seen.tvhint=1;if(e)st.ch=e;eraModalOpen=true;$('eram').classList.add('on');fillEraModal();beep(500,.08,'sine',.04)}
 function closeEraModal(){eraModalOpen=false;$('eram').classList.remove('on')}
-function fillEraModal(){const e=st.ch||1,c=st.n['era'+e],it=byId['era'+e];$('eraCh').textContent='CANAL '+String(e).padStart(2,'0');$('eraT').textContent=ERAS[e-1][0];$('eraS').textContent=ERA_SUB[e-1]+` · cada commit aqui: tudo rende +${Math.round(EMULT(e)*100)}%`;
+function fillEraModal(){const e=st.ch||1,c=st.n['era'+e],it=byId['era'+e];$('eraT').textContent=ERAS[e-1][0];$('eraS').textContent=ERA_SUB[e-1]+` · cada commit aqui: tudo rende +${Math.round(EMULT(e)*100)}%`;
   const list=$('eraList');list.innerHTML='';ERA_COMMITS[e].forEach(([nm,ds],i)=>{const row=document.createElement('div');row.className='ecm'+(i<c?' done':i===c?' nx':' later');
     const ic=document.createElement('span');ic.className='eci';ic.textContent=i<c?'✓':String(i+1);const tx=document.createElement('div');tx.className='ect';const b=document.createElement('b');b.textContent=nm;const sm=document.createElement('small');sm.textContent=i<c?'feito':ds;tx.append(b,sm);row.append(ic,tx);
     if(i===c){const btn=document.createElement('button');btn.type='button';btn.className='ecb';btn.id='eraBuy';row.append(btn)}list.append(row)});updEraBuy()}
@@ -3151,7 +3152,7 @@ function tap9(q){const near=(x,y,r)=>Math.hypot(q.x-x,q.y-y)<r;const{px,py,pr}=L
   const b=L9g.box;if(Math.abs(q.x-b.x)<7*u&&Math.abs(q.y-b.y)<5*u){secret('schrodinger');addF(Math.random()<.5?'o gato está... dormindo':'o gato está... acordado e com fome',b.x,b.y-7*u,K.orange,1.6,2.2);sfx.meow();return}
   const cl=L9g.clock;if(near(cl.x,cl.y,Math.max(14,S*5))){clockTaps=clockTaps.filter(v=>t-v<3);clockTaps.push(t);beep(900-clockTaps.length*80,.05,'sine',.04);if(clockTaps.length>=6){clockTaps=[];rewindFx=3;secret('relogio');addF('o tempo voltou um pouquinho',cl.x+40,cl.y+20,'#6EE7DF',1.6,2.4)}return}
   if(q.x>L9g.tx-10&&q.x<L9g.tx+L9g.tw+10&&q.y>L9g.ty0-10&&q.y<L9g.ty0+L9g.th+10){openEraModal(st.ch||1);return}
-  for(let e=1;e<=8;e++){const n=L9g.node(e);if(near(n.x,n.y,Math.max(16,S*5))){if(st.ch===e)openEraModal(e);else{setChannel(e);addF(`canal ${e}: ${ERAS[e-1][0]}`,n.x,n.y-S*8,'#fff',1.2,2)}return}}
+  for(let e=1;e<=8;e++){const n=L9g.node(e);if(near(n.x,n.y,Math.max(16,S*5))){if(st.ch===e)openEraModal(e);else{setChannel(e);addF(ERAS[e-1][0],n.x,n.y-S*8,'#fff',1.2,2)}return}}
 }
 function blocked9(it){if(it.max&&st.n[it.id]>=it.max)return'limite';
   if(it.id.startsWith('era')){const e=+it.id.slice(3),need=ECRONO(e,st.n[it.id]);if(st.C<need)return`faltam ${fmt(need-st.C)} cronitons`}
@@ -3470,6 +3471,7 @@ function buildCards(){if(inEra)return;
     if(it.hire){const fb=el.querySelector('.fire');fb.addEventListener('click',()=>{if(!fb.classList.contains('warn')){fb.classList.add('warn');fb.textContent='Toque de novo para confirmar';setTimeout(()=>{fb.classList.remove('warn');fb.textContent='Desligar 1'},2500);return}const p=[...st.staff].reverse().find(x=>x.role===it.id);if(p)fireStaff(p,false)})}
     if(it.tog){const fb=el.querySelector('.tog');fb.addEventListener('click',()=>{st.off=st.off||{};st.off[it.id]=!st.off[it.id];beep(st.off[it.id]?300:600,.06,'sine',.04);toast(st.off[it.id]?`<b>${it.name}</b> pausado.`:`<b>${it.name}</b> ligado de novo.`);save();updateCards()})}
     if(it.mod){const fb=el.querySelector('.fire'),lbl='Desmontar 1 (devolve 30%)';fb.addEventListener('click',()=>{if(!fb.classList.contains('warn')){fb.classList.add('warn');fb.textContent='Toque de novo para desmontar';setTimeout(()=>{fb.classList.remove('warn');fb.textContent=lbl},2500);return}fb.classList.remove('warn');fb.textContent=lbl;demolish6(it)})}
+    if(L9()&&/^era\d$/.test(it.id)){el.classList.add('opens');el.addEventListener('click',ev=>{if(ev.target.closest('.buy')||ev.target.closest('.fire'))return;openEraModal(+it.id.slice(3))})}
     box.appendChild(el);cardEls[it.id]=el;
   }
   if(hiddenLeft(tab)>0){const m=document.createElement('div');m.className='card locked';m.innerHTML=`<div class="ic">${ICON.gpu}</div><div class="tx"><div class="nm">???</div><div class="ds">${tab==='acq'?'Compre mais startups':'Compre mais melhorias'} para revelar (${hiddenLeft(tab)})</div></div><span></span>`;box.appendChild(m)}
