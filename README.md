@@ -119,9 +119,9 @@ Universos em bolhas sobre um fundo com o código-fonte real do jogo rolando. Cad
 
 - **Fork** cria um universo v1. **Toque num universo e depois em outro da mesma versão** para juntá-los (estilo 2048): cada versão rende 3x a anterior.
 - **Conflitos de merge** (20% das fusões): o universo para de render até ser resolvido; toque nele ou espere o resolvedor.
-- Expandir o multiverso (9 → 25 espaços), forkador automático e merge automático.
+- Expandir o multiverso (9 → 25 espaços), forkador automático e merge automático (os dois podem ser pausados no card, assim como o montador autônomo do nível 8).
 - **Final**: ao reescrever o nível 1, a tela vira um editor que mostra o próprio código do jogo, seguido dos créditos e da avaliação.
-- **Nova jornada+**: recomeça do quarto com tudo rendendo 2x (acumula a cada jornada; guardado em `dq-ngp`).
+- **Nova jornada+**: recomeça do quarto com tudo rendendo 2x, inclusive os toques (acumula a cada jornada; guardado em `dq-ngp`). O selo do nível mostra o multiplicador, ex.: "Nível 1 · O Quarto · 2x".
 
 Segredos do nível 10: gato de todos os universos, pato multiversal, ler o código, fusão em cadeia, você no cantinho, Robô 67, buraco negro e o quarto dentro do menor universo.
 

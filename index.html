@@ -178,6 +178,7 @@ button{font:inherit;color:inherit}
 .finale{position:fixed;inset:0;z-index:80;background:#0B0A1C;display:none;color:#6EE7DF}.finale.on{display:block;animation:pop .4s}
 #finCode{margin:0;padding:24px;height:100%;box-sizing:border-box;overflow:hidden;white-space:pre-wrap;word-break:break-all;font:500 13px/1.5 ui-monospace,Menlo,Consolas,monospace}
 .finEnd{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(11,10,28,.7);padding:16px}.finEnd.on{display:flex;animation:pop .4s}.finEnd .mbox{background:#fff;color:var(--ink);border-radius:24px;padding:22px;max-width:420px;width:100%;text-align:center}
+.fire.tog{text-decoration:none;color:var(--teal-dd);border:1.5px solid rgba(63,169,176,.45);border-radius:999px;padding:3px 12px;margin-top:6px;min-height:28px}.fire.tog.paused{color:#fff;background:var(--teal-d);border-color:var(--teal-d)}
 .fbinfo{display:block;color:var(--muted);font-size:12px;margin:6px 0 4px;text-align:left}
 .endic{width:64px;height:64px;margin:0 auto;border-radius:20px;background:var(--red);display:grid;place-items:center}.endic svg{width:42px;height:42px}
 #again{display:block;margin:12px auto 0}
@@ -319,6 +320,7 @@ ITEMS1.forEach(i=>{if(i.tab==='setup')i.seq='setup'});
 let ITEMS=ITEMS1,byId=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
 
 let NGP=0;try{NGP=+(localStorage.getItem('dq-ngp')||0)||0}catch(e){}
+const NGM=()=>Math.pow(2,NGP);
 const fresh=()=>({L:0,M:0,h:8,n:{app:0,jogo:0,saas:0,rede:0,estudo:0,claudinho:0,claudao:0,qa:0,mkt:0},up:{},b:{},bugImm:0,clicks:0,seen:{},totL:0,real:0,won:false,dayRev:0});
 let st=fresh(),bugs=[];
 try{const s=JSON.parse(localStorage.getItem(SAVE));if(s&&s.n){if(s.level===2){if(s.up&&s.up.unicornio){s.up.serieb=1;delete s.up.unicornio}}if(s.level===3){s.elevStuck=0}if(s.level===3)st=Object.assign({floors:['f_eng'],secrets:{},b:{},up:{},seen:{},U:1e6,elevStuck:0,estBase:0,start:{real:0,totL:0}},s);else if(s.level===2)st=Object.assign({staff:[],secrets:{},heard:{},revHist:[],morale:70,unpaid:0,incident:0,b:{},up:{},seen:{},nextId:1,estBase:0,start:{real:0,totL:0}},s);else{const f=fresh();st=Object.assign(f,s);st.n=Object.assign(fresh().n,s.n);st.b=s.b||{}}if(s.level===4)st=Object.assign({secrets:{},b:{},up:{},seen:{},rep:70,crisisT:40,estBase:0,start:{real:0,totL:0}},s);if(s.level===5)st=Object.assign({secrets:{},b:{},up:{},seen:{},hap:62,bat:0,black:0,estBase:0,start:{real:0,totL:0}},s);if(s.level===10)st=Object.assign({secrets:{},b:{},up:{},seen:{},U:new Array(25).fill(null),sel:-1,forkAcc:0,mergeAcc:0,estBase:0,start:{real:0,totL:0}},s);if(s.level===9)st=Object.assign({secrets:{},b:{},up:{},seen:{},C:0,I:0,press:0,estBase:0,start:{real:0,totL:0}},s);if(s.level===8)st=Object.assign({secrets:{},b:{},up:{},seen:{},mat:0,flareT:40,shield:0,botAcc:0,estBase:0,start:{real:0,totL:0}},s);if(s.level===7)st=Object.assign({secrets:{},b:{},up:{},seen:{},P:50,T:1000,dirty:0,storm:0,stormT:60,estBase:0,start:{real:0,totL:0}},s);if(s.level===6)st=Object.assign({secrets:{},b:{},up:{},seen:{},mods:['dc'],dmg:{},estBase:0,start:{real:0,totL:0}},s)}}catch(e){}
@@ -337,7 +339,7 @@ const devPow=()=>(1+st.n.estudo+(has('teclado')?1:0))*(has('monitor')?2:1)*(bAct
 const atDesk=()=>dev.st==='sit';
 const mentor=()=>has('cadeira')&&atDesk()?1.25:1;
 const devRate=()=>has('teclado')&&atDesk()?devPow():0;
-const clickPow=()=>devPow()+lps()*.05;
+const clickPow=()=>(devPow()+lps()*.05)*NGM();
 const aiMul=()=>(1+.03*st.n.estudo)*(has('gpu')?2:1)*(has('datacenter')?3:1)*(has('super')?3:1)*(bActive('hackathon')?2:1);
 const lps=()=>(st.n.claudinho*TEAM.claudinho.lps+st.n.claudao*TEAM.claudao.lps)*aiMul()*mentor();
 const totalRate=()=>lps()+devRate();
@@ -980,7 +982,7 @@ const lps2=()=>(humLps()+(st.n.claudinho*4+st.n.claudao*50)*aiMul2())*secretMul(
 const devPow2=()=>(1+st.n.estudo)*2*(caffeine>0?2:1);
 const devRate2=()=>founderAt()?devPow2():0;
 const rate2=()=>lps2()+devRate2();
-const tapVal2=()=>devPow2()+lps2()*.05;
+const tapVal2=()=>(devPow2()+lps2()*.05)*NGM();
 const prodMul2=raw=>(has('wifi')?1.5:1)*(1+.1*st.n.design)*(!raw&&bActive('marketing')?2:1);
 const perDay2=raw=>Object.keys(PROD2).reduce((a,k)=>a+st.n[k]*PROD2[k].d*(has(TYPEUP2[k])?2:1),0)*prodMul2(raw)*(raw?1:bugFactor()*(st.incident?.6:1));
 const prodVal2=k=>PROD2[k].d*(has(TYPEUP2[k])?2:1)*prodMul2(true);
@@ -1509,7 +1511,7 @@ const lps3=()=>(st.n.eng*400*engMul()+st.n.agente*150*(1+.03*st.n.estudo)*(bActi
 const devPow3=()=>(1+st.n.estudo)*3;
 const devRate3=()=>founderAt3()?devPow3():0;
 const rate3=()=>lps3()+devRate3();
-const tapVal3=()=>devPow3()+lps3()*.05;
+const tapVal3=()=>(devPow3()+lps3()*.05)*NGM();
 const cap3=()=>Math.max(1,st.n.rack)*1e7*(has('cdn')?2:1)*(has('dcproprio')?3:1);
 const over3=()=>st.U>=cap3()*.999;
 const acq3=()=>(st.n.mkt*5e4*squadMul()+st.n.ind*GRO3.ind+st.n.intl*GRO3.intl+st.n.superapp*GRO3.superapp+st.n.camp*GRO3.camp)*(has('satelites')?2:1)*(bActive('tv')?3:1)*secretMul3();
@@ -1820,7 +1822,7 @@ const repf=()=>.5+st.rep/100;
 const lps4=()=>(st.n.b_eng*2e4*park4()*acqEff('lines')*Math.pow(1.5,st.n.b_ia)+st.n.agente4*5e3*(1+.03*st.n.estudo))*(bActive('hack4')?2:1)*secretMul4();
 const devPow4=()=>(1+st.n.estudo)*4;
 const rate4=()=>lps4()+devPow4();
-const tapVal4=()=>devPow4()*3+lps4()*.05;
+const tapVal4=()=>(devPow4()*3+lps4()*.05)*NGM();
 const cap4=()=>(1.2e9+st.n.b_dc*1.5e9)*acqEff('cap');
 const over4=()=>st.U>=cap4()*.999;
 const acq4=()=>(st.n.b_mkt*2e7*park4()+st.n.msg*GRO4.msg+st.n.so*GRO4.so+st.n.pag*GRO4.pag+st.n.camp4*GRO4.camp4)*acqEff('acq')*repf()*Math.max(0,1-st.U/WORLD)*(bActive('keynote')?3:1)*secretMul4();
@@ -2079,7 +2081,7 @@ const perDay5=raw=>(st.n.car*8e8*(bActive('promo')?2:1)+st.n.drone*3e8+dist5()*4
 const lps5=()=>st.n.hub*1e6*(bActive('hack5')?2:1)*secretMul5();
 const devPow5=()=>(1+st.n.estudo-(st.estBase||0))*2e5;
 const rate5=()=>lps5()+devPow5();
-const tapVal5=()=>devPow5()*3+lps5()*.05;
+const tapVal5=()=>(devPow5()*3+lps5()*.05)*NGM();
 function fresh5(){const c=st,est=c.n.estudo||0;
   return{level:5,name:c.name,L:0,M:3e10,h:8,bat:0,hap:62,black:0,n:{ia5:0,app:0,grid:0,pay5:0,hub:1,estudo:est,bairro:0,car:0,drone:0,park:0,solar:2,wind:1,fus:0,batt:1},up:{},b:{},bugImm:0,clicks:0,seen:{},totL:c.totL,real:c.real,won:false,dayRev:0,estBase:est,secrets:{},
     room:c.room,office:c.office,hq:c.hq,campus:{days:Math.floor(c.h/24)+1,acqs:Object.keys(c.up||{}).filter(k=>k.startsWith('acq')).length},start:{real:c.real,totL:c.totL}}}
@@ -2289,7 +2291,7 @@ const perDay6=raw=>pf6()*2e9*Math.pow(1.15,st.n.laser6)*(raw?1:(bActive('contrat
 const lps6=()=>working6('lab')*1.2e9*(bActive('hack6')?2:1)*secretMul6();
 const devPow6=()=>(1+st.n.estudo-(st.estBase||0))*5e6;
 const rate6=()=>lps6()+devPow6();
-const tapVal6=()=>devPow6()*3+lps6()*.05;
+const tapVal6=()=>(devPow6()*3+lps6()*.05)*NGM();
 function fresh6(){const c=st,est=c.n.estudo||0;
   return{level:6,name:c.name,L:0,M:2e11,h:8,n:{comp:0,laser6:0,nav:0,shield6:0,estudo:est,dc6:1,lab6:0,hab:0,tur:0,truss:0,wing6:1},mods:['dc'],dmg:{},up:{},b:{},bugImm:0,clicks:0,seen:{},totL:c.totL,real:c.real,won:false,dayRev:0,estBase:est,secrets:{},
     room:c.room,office:c.office,hq:c.hq,campus:c.campus,city:{days:Math.floor(c.h/24)+1},start:{real:c.real,totL:c.totL}}}
@@ -2525,7 +2527,7 @@ const perDay7=raw=>(st.P*5e9+st.n.rover*3e11*ef7())*Math.pow(1.15,st.n.mercado)*
 const lps7=()=>st.n.bunker*5e10*Math.min(1,ef7()+.3)*(bActive('hack7')?2:1)*secretMul7();
 const devPow7=()=>(1+st.n.estudo-(st.estBase||0))*2e7;
 const rate7=()=>lps7()+devPow7();
-const tapVal7=()=>devPow7()*3+lps7()*.05;
+const tapVal7=()=>(devPow7()*3+lps7()*.05)*NGM();
 function fresh7(){const c=st,est=c.n.estudo||0;
   return{level:7,name:c.name,L:0,M:5e13,h:8,P:50,T:1000,dirty:0,storm:0,stormT:60,n:{ials:0,logi:0,mercado:0,limpa:0,estudo:est,domo:1,pad:1,mina:0,rover:0,bunker:0,o2:1,estufa:0,solar7:2,reator:0},up:{},b:{},bugImm:0,clicks:0,seen:{},totL:c.totL,real:c.real,won:false,dayRev:0,estBase:est,secrets:{},
     room:c.room,office:c.office,hq:c.hq,campus:c.campus,city:c.city,orbit:{mods:(c.mods||[]).length},start:{real:c.real,totL:c.totL}}}
@@ -2714,7 +2716,7 @@ const ITEMS8=[
   {id:'prev',tab:'prod',max:4,name:'Previsão de erupções',ds:'+1 s de aviso e 20% de chance de escudo automático',cur:'L',base:2e15,g:1.7,c:'#FFD15C'},
   {id:'estudo',tab:'prod',sec:'Você',off:'estBase',name:'Estudar',ds:'Sobe seu nível: +1 bilhão de linhas por toque e por segundo',cur:'M',base:5e14,g:1.3,c:'#3FA9B0'},
   {id:'col',tab:'swarm',sec:'Enxame de coletores',name:'Coletor solar',ds:'+10 EW de energia. Custa também 250 t de material.',cur:'M',base:4e14,g:1.03,c:'#FFD15C'},
-  {id:'bot',tab:'swarm',name:'Montador autônomo',ds:'Monta 1 coletor por dia sozinho, se houver material, dinheiro e vaga',cur:'M',base:8e15,g:1.5,c:'#3FA9B0'},
+  {id:'bot',tab:'swarm',tog:1,name:'Montador autônomo',ds:'Monta 1 coletor por dia sozinho, se houver material, dinheiro e vaga',cur:'M',base:8e15,g:1.5,c:'#3FA9B0'},
   {id:'ring',tab:'swarm',max:7,name:'Novo anel orbital',ds:'Abre vagas para mais coletores, cada anel maior que o anterior',cur:'M',base:5.7e16,g:2.85,c:'#8E6CD8'},
   {id:'mine8',tab:'base',sec:'Mercúrio',name:'Mina em Mercúrio',ds:'+120 t de material por dia',cur:'M',base:1e15,g:1.18,c:'#9AA5AD'},
   {id:'node',tab:'base',sec:'Cérebro estelar',name:'Núcleo do cérebro estelar',ds:'Processa +60 EW de energia (energia sem processar não rende)',cur:'M',base:3e15,g:1.2,c:'#B79CFF'},
@@ -2741,7 +2743,7 @@ const matDay8=()=>st.n.mine8*120*(bActive('turno')?3:1);
 const lps8=()=>st.n.lab8*5e12*(bActive('hack8')?2:1)*secretMul8();
 const devPow8=()=>(1+st.n.estudo-(st.estBase||0))*1e9;
 const rate8=()=>lps8()+devPow8();
-const tapVal8=()=>devPow8()*3+lps8()*.05;
+const tapVal8=()=>(devPow8()*3+lps8()*.05)*NGM();
 const warn8=()=>4+st.n.prev;
 function fresh8(){const c=st,est=c.n.estudo||0;
   return{level:8,name:c.name,L:0,M:2e16,h:8,mat:300,flareT:40,shield:0,botAcc:0,n:{term:0,mkt8:0,prev:0,estudo:est,col:4,bot:0,ring:0,mine8:1,node:1,lab8:0},up:{},b:{},bugImm:0,clicks:0,seen:{},totL:c.totL,real:c.real,won:false,dayRev:0,estBase:est,secrets:{},
@@ -2762,7 +2764,7 @@ let caps8=[],bots8=[],flare8=null,blast8=null,comet8=null,cometT8=60,sunTaps=[],
 function update8(dt){
   st.mat+=matDay8()/24*dt;
   // montadores
-  st.botAcc+=st.n.bot*dt/24;while(st.botAcc>=1){st.botAcc-=1;const it=ITEMS8.find(i=>i.id==='col'),c=cost(it);if(st.n.col<cap8()&&st.mat>=250&&st.M>=c){st.M-=c;st.mat-=250;st.n.col++;bots8.push({k:0,to:st.n.col-1});if(!st.seen.bot1){st.seen.bot1=1;toast('Um montador autônomo instalou um coletor sozinho!')}}}
+  st.botAcc+=(st.off&&st.off.bot?0:st.n.bot)*dt/24;while(st.botAcc>=1){st.botAcc-=1;const it=ITEMS8.find(i=>i.id==='col'),c=cost(it);if(st.n.col<cap8()&&st.mat>=250&&st.M>=c){st.M-=c;st.mat-=250;st.n.col++;bots8.push({k:0,to:st.n.col-1});if(!st.seen.bot1){st.seen.bot1=1;toast('Um montador autônomo instalou um coletor sozinho!')}}}
   bots8.forEach(b=>b.k+=dt*.6);bots8=bots8.filter(b=>b.k<1);
   // cápsulas de material de Mercúrio
   if(st.n.mine8&&Math.random()<dt*Math.min(4,st.n.mine8*.5))caps8.push({k:0,a:Math.random()*Math.PI*2,r:.5+Math.random()*.5});caps8.forEach(c=>c.k+=dt*.5);caps8=caps8.filter(c=>c.k<1);
@@ -2924,7 +2926,7 @@ const perDay9=raw=>st.n.office9*1e17*mult9()*secretMul9()*(raw?1:(bActive('janel
 const lps9=()=>st.n.lab9*2e14*(bActive('hack9')?2:1)*secretMul9();
 const devPow9=()=>(1+st.n.estudo-(st.estBase||0))*5e11;
 const rate9=()=>lps9()+devPow9();
-const tapVal9=()=>devPow9()*3+lps9()*.05;
+const tapVal9=()=>(devPow9()*3+lps9()*.05)*NGM();
 function fresh9(){const c=st,est=c.n.estudo||0;const n={office9:1,reactor9:1,lab9:0,stab:0,estudo:est};ERAS.forEach((_,i)=>n['era'+(i+1)]=0);
   return{level:9,name:c.name,L:0,M:2e18,h:8,C:50,I:0,press:0,n,up:{},b:{},bugImm:0,clicks:0,seen:{},totL:c.totL,real:c.real,won:false,dayRev:0,estBase:est,secrets:{},
     room:c.room,office:c.office,hq:c.hq,campus:c.campus,city:c.city,orbit:c.orbit,mars:c.mars,sun:{col:c.n&&c.n.col},start:{real:c.real,totL:c.totL}}}
@@ -3088,11 +3090,11 @@ Object.assign(ICON,{v5:ICON.infinito,v8:ICON.infinito});
 const ITEMS10=[
   {id:'fork',tab:'multi',sec:'Universos',name:'Fork de universo',ds:'Cria um universo v1. Junte dois universos da mesma versão tocando em um e depois no outro.',cur:'M',base:1e21,g:1.017,c:'#FF5F9E'},
   {id:'expand',tab:'multi',max:4,name:'Expandir o multiverso',ds:'Mais espaço para universos (9 → 12 → 16 → 20 → 25)',cur:'M',base:3e22,g:6,c:'#8E6CD8'},
-  {id:'forker',tab:'multi',max:4,name:'Forkador automático',ds:'Faz um fork sozinho a cada poucos segundos, se houver espaço e dinheiro',cur:'M',base:2e22,g:1.5,c:'#3FA9B0'},
+  {id:'forker',tab:'multi',max:4,tog:1,name:'Forkador automático',ds:'Faz um fork sozinho a cada poucos segundos, se houver espaço e dinheiro',cur:'M',base:2e22,g:1.5,c:'#3FA9B0'},
   {id:'lab10',tab:'multi',sec:'Código',name:'Núcleo de compilação',ds:'+40 quatrilhões de linhas/s',cur:'M',base:1e22,g:1.25,c:'#5BB85D'},
   {id:'estudo',tab:'multi',sec:'Você',off:'estBase',name:'Estudar',ds:'Sobe seu nível: +200 trilhões de linhas por toque e por segundo',cur:'M',base:5e20,g:1.3,c:'#3FA9B0'},
   {id:'comp10',tab:'prod',sec:'Software (custa linhas)',name:'Compilador universal',ds:'Todos os universos rendem +25%',cur:'L',base:5e19,g:1.5,c:'#8E6CD8'},
-  {id:'automerge',tab:'prod',max:5,name:'Merge automático',ds:'Junta pares de universos sozinho',cur:'L',base:8e19,g:1.8,c:'#FF5F9E'},
+  {id:'automerge',tab:'prod',max:5,tog:1,name:'Merge automático',ds:'Junta pares de universos sozinho',cur:'L',base:8e19,g:1.8,c:'#FF5F9E'},
   {id:'resolver',tab:'prod',max:5,name:'Resolvedor de conflitos',ds:'Conflitos de merge se resolvem mais rápido',cur:'L',base:1e20,g:1.9,c:'#5BB85D'},
   {id:'bigbang',tab:'boost',boost:1,name:'Big Bang',ds:'Produção 2x por 1 dia',cur:'M',dyn:p=>Math.max(1e21,p*.6),dur:24,cd:120,c:'#FF5F9E'},
   {id:'massa',tab:'boost',boost:1,name:'Forks em massa',ds:'Enche o multiverso de universos v1 de graça',cur:'M',dyn:p=>Math.max(1e21,p*.3),dur:1,cd:96,c:'#3FA9B0'},
@@ -3113,7 +3115,7 @@ const perDay10=raw=>st.U.reduce((a,u)=>a+(u&&!(u.c>0)?VPROD(u.v):0),0)*Math.pow(
 const lps10=()=>st.n.lab10*4e16*(bActive('hack10')?2:1)*secretMul10();
 const devPow10=()=>(1+st.n.estudo-(st.estBase||0))*2e14;
 const rate10=()=>lps10()+devPow10();
-const tapVal10=()=>devPow10()*3+lps10()*.05;
+const tapVal10=()=>(devPow10()*3+lps10()*.05)*NGM();
 function fresh10(){const c=st,est=c.n.estudo||0;const U=new Array(25).fill(null);U[3]={v:1,c:0};U[5]={v:1,c:0};
   return{level:10,name:c.name,L:0,M:5e21,h:8,U,sel:-1,forkAcc:0,mergeAcc:0,n:{fork:2,expand:0,forker:0,lab10:0,estudo:est,comp10:0,automerge:0,resolver:0},up:{},b:{},bugImm:0,clicks:0,seen:{},totL:c.totL,real:c.real,won:false,dayRev:0,estBase:est,secrets:{},
     journey:{room:c.room,office:c.office,hq:c.hq,campus:c.campus,city:c.city,orbit:c.orbit,mars:c.mars,sun:c.sun,commits:ERAS?ERAS.reduce((a,_,i)=>a+(c.n['era'+(i+1)]||0),0):0},start:{real:c.real,totL:c.totL}}}
@@ -3141,9 +3143,9 @@ function update10(dt){
   // conflitos
   const rs=1+st.n.resolver;st.U.forEach(u=>{if(u&&u.c>0){u.c=Math.max(0,u.c-dt*rs);if(u.c===0)beep(880,.08,'sine',.04)}if(u&&u.pop)u.pop=Math.max(0,u.pop-dt*3)});
   // forkador
-  st.forkAcc+=st.n.forker*dt/6;while(st.forkAcc>=1){st.forkAcc-=1;const it=byId.fork,c=cost(it);if(freeSlot10()>=0&&st.M>=c){st.M-=c;st.n.fork++;addUniverse(1)}}st.forkAcc=Math.min(st.forkAcc,2);
+  st.forkAcc+=(st.off&&st.off.forker?0:st.n.forker)*dt/6;while(st.forkAcc>=1){st.forkAcc-=1;const it=byId.fork,c=cost(it);if(freeSlot10()>=0&&st.M>=c){st.M-=c;st.n.fork++;addUniverse(1)}}st.forkAcc=Math.min(st.forkAcc,2);
   // merge automático
-  st.mergeAcc+=st.n.automerge*dt/4;while(st.mergeAcc>=1){st.mergeAcc-=1;const seen={};let done=false;const order=[...st.U.keys()].filter(i=>st.U[i]&&!(st.U[i].c>0)).sort((a,b)=>st.U[a].v-st.U[b].v);for(const i of order){const v=st.U[i].v;if(v>=10)continue;if(seen[v]!=null&&i!==st.sel&&seen[v]!==st.sel){mergeAt(seen[v],i,true);done=true;break}seen[v]=i}if(!done)st.mergeAcc=0}
+  st.mergeAcc+=(st.off&&st.off.automerge?0:st.n.automerge)*dt/4;while(st.mergeAcc>=1){st.mergeAcc-=1;const seen={};let done=false;const order=[...st.U.keys()].filter(i=>st.U[i]&&!(st.U[i].c>0)).sort((a,b)=>st.U[a].v-st.U[b].v);for(const i of order){const v=st.U[i].v;if(v>=10)continue;if(seen[v]!=null&&i!==st.sel&&seen[v]!==st.sel){mergeAt(seen[v],i,true);done=true;break}seen[v]=i}if(!done)st.mergeAcc=0}
   merges10.forEach(m=>m.k+=dt*3);merges10=merges10.filter(m=>m.k<1);
   catT10-=dt;if(catIn<0&&catT10<=0){const occ=[...st.U.keys()].filter(i=>st.U[i]&&i<slots10());if(occ.length){catIn=occ[Math.floor(Math.random()*occ.length)];catT10=4}}else if(catIn>=0&&catT10<=0){catIn=-1;catT10=30+Math.random()*30}
   duckT10-=dt;if(!duck10&&duckT10<=0){duck10={k:0};duckT10=50+Math.random()*30}if(duck10){duck10.k+=dt*.06;if(duck10.k>1)duck10=null}
@@ -3267,8 +3269,8 @@ const pick=(a,b,c,d,e,f,h7,h8,h9,h10)=>{const l=LV();return l===10?h10:l===9?h9:
 const G={
   tabs:()=>pick(TABS1,TABS2,TABS3,TABS4,TABS5,TABS6,TABS7,TABS8,TABS9,TABS10),
   tips:()=>pick(()=>TIPS1,tips2,tips3,tips4,tips5,tips6,tips7,tips8,tips9,tips10)(),
-  perDay:raw=>pick(perDay,perDay2,perDay3,perDay4,perDay5,perDay6,perDay7,perDay8,perDay9,perDay10)(raw)*Math.pow(2,NGP),
-  rate:()=>pick(totalRate,rate2,rate3,rate4,rate5,rate6,rate7,rate8,rate9,rate10)()*Math.pow(2,NGP),
+  perDay:raw=>pick(perDay,perDay2,perDay3,perDay4,perDay5,perDay6,perDay7,perDay8,perDay9,perDay10)(raw)*NGM(),
+  rate:()=>pick(totalRate,rate2,rate3,rate4,rate5,rate6,rate7,rate8,rate9,rate10)()*NGM(),
   squash:()=>pick(()=>devPow()*10+lps()*.5,()=>tapVal2()*8,()=>tapVal3()*8,()=>tapVal4()*8,()=>tapVal5()*8,()=>tapVal6()*8,()=>tapVal7()*8,()=>tapVal8()*8,()=>tapVal9()*8,()=>tapVal10()*8)(),
   away:()=>pick(()=>dev.st!=='sit',()=>fd.st!=='sit',()=>fd3.st!=='sit',()=>!!crisis,()=>false,()=>false,()=>false,()=>false,()=>false,()=>false)(),
   status:()=>pick(statusTxt,status2,status3,status4,status5,status6,status7,status8,status9,status10)(),
@@ -3308,7 +3310,7 @@ function enterLevel2(name){
 }
 function applyLevel(){
   ITEMS=pick(ITEMS1,ITEMS2,ITEMS3,ITEMS4,ITEMS5,ITEMS6,ITEMS7,ITEMS8,ITEMS9,ITEMS10);byId=Object.fromEntries(ITEMS.map(i=>[i.id,i]));tab=G.tabs()[0][0];buildTabs();
-  $('lvl').textContent=pick('Nível 1 · O Quarto',`Nível 2 · ${st.name}`,'Nível 3 · A Sede','Nível 4 · Big Tech','Nível 5 · Cidade','Nível 6 · Órbita','Nível 7 · Marte','Nível 8 · Sol','Nível 9 · Tempo','Nível 10 · Multiverso')+(NGP?' · +'+NGP:'');if(!L4()&&typeof crisis!=='undefined'&&crisis)closeCrisis();cv.style.touchAction=L3()?'none':'manipulation';
+  $('lvl').textContent=pick('Nível 1 · O Quarto',`Nível 2 · ${st.name}`,'Nível 3 · A Sede','Nível 4 · Big Tech','Nível 5 · Cidade','Nível 6 · Órbita','Nível 7 · Marte','Nível 8 · Sol','Nível 9 · Tempo','Nível 10 · Multiverso')+(NGP?` · ${NGM()}x`:'');if(!L4()&&typeof crisis!=='undefined'&&crisis)closeCrisis();cv.style.touchAction=L3()?'none':'manipulation';
   shownL=st.L;shownM=st.M;resize();dirty=true;buildCards();hud();
 }
 
@@ -3337,9 +3339,10 @@ function buildCards(){
   for(const it of visibleFor(tab)){
     if(it.sec){const h=document.createElement('div');h.className='sec';h.textContent=it.sec;box.appendChild(h)}
     const el=document.createElement('div');el.className='card';el.dataset.id=it.id;
-    el.innerHTML=`<div class="ic" style="--c:${it.c}">${ICON[it.id]||''}<span class="own"></span></div><div class="tx"><div class="nm"></div><div class="ds"></div><div class="sub"></div>${it.id==='startup'||it.round?'<div class="meter"><i></i></div>':''}${it.tab==='team'?'<div class="tot"></div>':''}${it.hire?'<button class="fire" type="button">Desligar 1</button>':''}${it.mod?'<button class="fire" type="button">Desmontar 1 (devolve 30%)</button>':''}</div><button class="buy ${it.cur}"><b></b><small></small></button>`;
+    el.innerHTML=`<div class="ic" style="--c:${it.c}">${ICON[it.id]||''}<span class="own"></span></div><div class="tx"><div class="nm"></div><div class="ds"></div><div class="sub"></div>${it.id==='startup'||it.round?'<div class="meter"><i></i></div>':''}${it.tab==='team'?'<div class="tot"></div>':''}${it.hire?'<button class="fire" type="button">Desligar 1</button>':''}${it.mod?'<button class="fire" type="button">Desmontar 1 (devolve 30%)</button>':''}${it.tog?'<button class="fire tog" type="button"></button>':''}</div><button class="buy ${it.cur}"><b></b><small></small></button>`;
     el.querySelector('.buy').addEventListener('click',ev=>buy(it,el,ev.currentTarget));
     if(it.hire){const fb=el.querySelector('.fire');fb.addEventListener('click',()=>{if(!fb.classList.contains('warn')){fb.classList.add('warn');fb.textContent='Toque de novo para confirmar';setTimeout(()=>{fb.classList.remove('warn');fb.textContent='Desligar 1'},2500);return}const p=[...st.staff].reverse().find(x=>x.role===it.id);if(p)fireStaff(p,false)})}
+    if(it.tog){const fb=el.querySelector('.tog');fb.addEventListener('click',()=>{st.off=st.off||{};st.off[it.id]=!st.off[it.id];beep(st.off[it.id]?300:600,.06,'sine',.04);toast(st.off[it.id]?`<b>${it.name}</b> pausado.`:`<b>${it.name}</b> ligado de novo.`);save();updateCards()})}
     if(it.mod){const fb=el.querySelector('.fire'),lbl='Desmontar 1 (devolve 30%)';fb.addEventListener('click',()=>{if(!fb.classList.contains('warn')){fb.classList.add('warn');fb.textContent='Toque de novo para desmontar';setTimeout(()=>{fb.classList.remove('warn');fb.textContent=lbl},2500);return}fb.classList.remove('warn');fb.textContent=lbl;demolish6(it)})}
     box.appendChild(el);cardEls[it.id]=el;
   }
@@ -3355,6 +3358,7 @@ function updateCards(){
     el.querySelector('.sub').textContent=ok&&it.sub?(typeof it.sub==='function'?it.sub():it.sub):'';
     const own=el.querySelector('.own'),cnt=st.n[id]-(it.off?st[it.off]||0:0);own.style.display=st.n[id]?'block':'none';if(st.n[id])own.textContent=id==='estudo'||(it.max&&id!=='bairro')?'Nv '+st.n[id]:'×'+cnt;
     const fb=el.querySelector('.fire');if(fb)fb.style.display=st.n[id]>0?'inline':'none';
+    if(it.tog){const tb=el.querySelector('.tog'),off=st.off&&st.off[id];tb.textContent=off?'Pausado · tocar para ligar':'Pausar';tb.classList.toggle('paused',!!off)}
     const tt=el.querySelector('.tot');if(tt){const tx=teamInfo(it);tt.textContent=tx;tt.style.display=tx?'inline-block':'none'}
     const b=el.querySelector('.buy'),mt=el.querySelector('.meter i');
     if(ov){el.classList.toggle('locked',false);el.classList.toggle('done',!!ov.done);el.classList.toggle('active',false);el.classList.toggle('can',!!ov.can);b.disabled=!!ov.disabled;b.querySelector('b').textContent=ov.b;b.querySelector('small').textContent=ov.small;if(mt)mt.style.width=Math.min(100,(ov.meter!=null?ov.meter:1)*100)+'%';continue}
