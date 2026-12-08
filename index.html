@@ -353,7 +353,7 @@ function ngText(s){if(!NGP||!s)return s;const m=NGM();let ch=false;
   s=s.replace(/(\+?)(\b[\d.,]+)( (?:mil|milhão|milhões|bilhão|bilhões|trilhão|trilhões|quatrilhões))?( de)?( linhas?)\b/g,(_,p,n,u,de,l)=>{ch=true;const v=ngNum(n,m);u=u||'';if(u&&PLURAL[u.trim()])u=' '+PLURAL[u.trim()];return p+v+u+(de||'')+(u?l:' '+PLURAL.linha)});
   s=s.replace(/\+([\d.,]+) por toque/g,(_,n)=>{ch=true;return '+'+ngNum(n,m)+' por toque'});
   s=s.replace(/\$([\d.,]+)( (?:mil|mi|bi|tri|qua|qui|sex|sep))?( por (?:usuário por )?dia)/g,(_,n,u,pd)=>{ch=true;const L=['','mil','mi','bi','tri','qua','qui','sex','sep'];let k=L.indexOf((u||'').trim()),v=parseFloat(n.replace(/\./g,'').replace(',','.'))*m;const d=(n.split(',')[1]||'').length;if(k<0)k=0;while(v>=1000&&k<L.length-1&&k>0){v/=1000;k++}const txt=v.toLocaleString('pt-BR',{minimumFractionDigits:0,maximumFractionDigits:Math.max(d,v<10?1:0)});return '$'+txt+(k?' '+L[k]:'')+pd});
-  return ch?s+` (já com o ${m}x)`:s}
+  return s}
 const fresh=()=>({L:0,M:0,h:8,n:{app:0,jogo:0,saas:0,rede:0,estudo:0,claudinho:0,claudao:0,qa:0,mkt:0},up:{},b:{},bugImm:0,clicks:0,seen:{},totL:0,real:0,won:false,dayRev:0});
 let st=fresh(),bugs=[];
 let inEra=false;
