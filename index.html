@@ -321,6 +321,14 @@ let ITEMS=ITEMS1,byId=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
 
 let NGP=0;try{NGP=+(localStorage.getItem('dq-ngp')||0)||0}catch(e){}
 const NGM=()=>Math.pow(2,NGP);
+// Nova jornada+: dobra nas descrições só o que o multiplicador dobra (linhas e dinheiro por dia)
+const PLURAL={'milhão':'milhões','bilhão':'bilhões','trilhão':'trilhões','linha':'linhas'};
+function ngNum(s,m){const d=(s.split(',')[1]||'').length,v=parseFloat(s.replace(/\./g,'').replace(',','.'))*m;return v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function ngText(s){if(!NGP||!s)return s;const m=NGM();let ch=false;
+  s=s.replace(/(\+?)(\b[\d.,]+)( (?:mil|milhão|milhões|bilhão|bilhões|trilhão|trilhões|quatrilhões))?( de)?( linhas?)\b/g,(_,p,n,u,de,l)=>{ch=true;const v=ngNum(n,m);u=u||'';if(u&&PLURAL[u.trim()])u=' '+PLURAL[u.trim()];return p+v+u+(de||'')+(u?l:' '+PLURAL.linha)});
+  s=s.replace(/\+([\d.,]+) por toque/g,(_,n)=>{ch=true;return '+'+ngNum(n,m)+' por toque'});
+  s=s.replace(/\$([\d.,]+)( (?:mil|mi|bi|tri|qua|qui|sex|sep))?( por (?:usuário por )?dia)/g,(_,n,u,pd)=>{ch=true;const L=['','mil','mi','bi','tri','qua','qui','sex','sep'];let k=L.indexOf((u||'').trim()),v=parseFloat(n.replace(/\./g,'').replace(',','.'))*m;const d=(n.split(',')[1]||'').length;if(k<0)k=0;while(v>=1000&&k<L.length-1&&k>0){v/=1000;k++}const txt=v.toLocaleString('pt-BR',{minimumFractionDigits:0,maximumFractionDigits:Math.max(d,v<10?1:0)});return '$'+txt+(k?' '+L[k]:'')+pd});
+  return ch?s+` (já com o ${m}x)`:s}
 const fresh=()=>({L:0,M:0,h:8,n:{app:0,jogo:0,saas:0,rede:0,estudo:0,claudinho:0,claudao:0,qa:0,mkt:0},up:{},b:{},bugImm:0,clicks:0,seen:{},totL:0,real:0,won:false,dayRev:0});
 let st=fresh(),bugs=[];
 try{const s=JSON.parse(localStorage.getItem(SAVE));if(s&&s.n){if(s.level===2){if(s.up&&s.up.unicornio){s.up.serieb=1;delete s.up.unicornio}}if(s.level===3){s.elevStuck=0}if(s.level===3)st=Object.assign({floors:['f_eng'],secrets:{},b:{},up:{},seen:{},U:1e6,elevStuck:0,estBase:0,start:{real:0,totL:0}},s);else if(s.level===2)st=Object.assign({staff:[],secrets:{},heard:{},revHist:[],morale:70,unpaid:0,incident:0,b:{},up:{},seen:{},nextId:1,estBase:0,start:{real:0,totL:0}},s);else{const f=fresh();st=Object.assign(f,s);st.n=Object.assign(fresh().n,s.n);st.b=s.b||{}}if(s.level===4)st=Object.assign({secrets:{},b:{},up:{},seen:{},rep:70,crisisT:40,estBase:0,start:{real:0,totL:0}},s);if(s.level===5)st=Object.assign({secrets:{},b:{},up:{},seen:{},hap:62,bat:0,black:0,estBase:0,start:{real:0,totL:0}},s);if(s.level===10)st=Object.assign({secrets:{},b:{},up:{},seen:{},U:new Array(25).fill(null),sel:-1,forkAcc:0,mergeAcc:0,estBase:0,start:{real:0,totL:0}},s);if(s.level===9)st=Object.assign({secrets:{},b:{},up:{},seen:{},C:0,I:0,press:0,estBase:0,start:{real:0,totL:0}},s);if(s.level===8)st=Object.assign({secrets:{},b:{},up:{},seen:{},mat:0,flareT:40,shield:0,botAcc:0,estBase:0,start:{real:0,totL:0}},s);if(s.level===7)st=Object.assign({secrets:{},b:{},up:{},seen:{},P:50,T:1000,dirty:0,storm:0,stormT:60,estBase:0,start:{real:0,totL:0}},s);if(s.level===6)st=Object.assign({secrets:{},b:{},up:{},seen:{},mods:['dc'],dmg:{},estBase:0,start:{real:0,totL:0}},s)}}catch(e){}
@@ -3354,7 +3362,7 @@ function updateCards(){
   for(const[id,el]of Object.entries(cardEls)){
     const it=byId[id];if(!it)continue;const c=cost(it),bal=it.cur==='L'?st.L:st.M,ok=unlocked(it),done=it.once&&has(id),bs=bState(it),ov=G.card(it),why=G.blocked(it);
     el.querySelector('.nm').textContent=ok?it.name:'???';
-    el.querySelector('.ds').textContent=ok?it.ds:'Bloqueado: '+it.lock;
+    el.querySelector('.ds').textContent=ok?ngText(it.ds):'Bloqueado: '+it.lock;
     el.querySelector('.sub').textContent=ok&&it.sub?(typeof it.sub==='function'?it.sub():it.sub):'';
     const own=el.querySelector('.own'),cnt=st.n[id]-(it.off?st[it.off]||0:0);own.style.display=st.n[id]?'block':'none';if(st.n[id])own.textContent=id==='estudo'||(it.max&&id!=='bairro')?'Nv '+st.n[id]:'×'+cnt;
     const fb=el.querySelector('.fire');if(fb)fb.style.display=st.n[id]>0?'inline':'none';
