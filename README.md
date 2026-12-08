@@ -100,7 +100,7 @@ O Sol no centro, com até 8 anéis de coletores dourados girando em volta (os da
 
 - **Coletores** custam dinheiro e 250 t de material, minerado em **Mercúrio**. Cada anel novo abre mais vagas.
 - **Montadores autônomos** instalam coletores sozinhos, um por dia.
-- **Cérebro estelar**: a energia só vira dinheiro se houver núcleos suficientes para processá-la. O software "Otimização do cérebro" (+15% de processamento por nível) e o boost "Cérebro turbinado" ajudam aqui.
+- **Cérebro estelar**: a energia só vira dinheiro se houver núcleos suficientes para processá-la.
 - **Erupções solares**: o Sol avisa e começa uma contagem; toque no Sol para erguer os escudos, senão parte dos coletores queima. A previsão de erupções dá mais tempo e escudo automático.
 
 Segredos do nível 8: gato de chapéu, pato em órbita, o pálido ponto azul, a sonda Ícaro, o cometa, a mancha solar 67, as IAs que sonham e o trânsito de Mercúrio.

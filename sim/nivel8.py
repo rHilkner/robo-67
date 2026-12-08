@@ -17,8 +17,8 @@ def run():
     rings = 1; col = 4; t = 0; log = []; mil = 0; est = 40; lost = 0; flareT = 40
     while t < 6 * 3600:
         cap = sum(RINGCAP[:rings]); tot = sum(RINGCAP)
-        E = col * 10
-        C = n['node'] * 60 * 1.15 ** n['term']
+        E = col * 10 * 1.15 ** n['term']
+        C = n['node'] * 60
         rev = min(E, C) * 2e14 * 1.15 ** n['mkt']
         lps = n['lab'] * 5e12 + (1 + est) * 1e9 * (1 + CPS * .6)
         s['L'] += lps; s['M'] += rev / 24; s['mat'] += n['mine'] * 120 / 24; t += 1
