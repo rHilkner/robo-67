@@ -12,6 +12,7 @@ O jogo inteiro é um único arquivo: `index.html` (HTML + CSS + JavaScript em ca
 - **Bugs**: com 3+ produtos, bugs andam pelo cenário e cortam a receita. Toque para esmagar.
 - **Boosts**: compras temporárias com recarga, com preço proporcional à receita.
 - **Segredos**: easter eggs escondidos no cenário dão bônus de produção.
+- **Renomear empresa**: a partir do nível 2, o botão de som abre os ajustes com a opção de trocar o nome da empresa.
 
 ## Níveis
 
@@ -32,6 +33,8 @@ O roteiro completo está em [`ROADMAP.md`](ROADMAP.md).
 
 ### Nível 1 · O Quarto
 Quarto isométrico com o programador, o gato, a cafeteira e o mural de apps. Produtos: App, Jogo mobile, Plataforma SaaS, Rede social. Equipe: Estudar (nível do programador), Claudinho, Claudão, Claudinho QA, Claudinho Marketing. Setup com 10 melhorias reveladas em sequência. O programador levanta quando você para de tocar (café, livro, cochilo, alongamento) e só produz e orienta as IAs enquanto está na mesa.
+
+Segredos do nível 1: carinho demais no gato, a caneca de café, o pôster SHIP IT, o relógio depois da meia-noite, a janela à noite e esmagar 20 bugs na mão.
 
 ### Nível 2 · A Startup
 Escritório com zonas em obra que se abrem (sala ao lado, área de convivência). Pessoas ocupam mesas (limite de 3 → 7 → +3 remotas), recebem salário e rendem conforme a **moral**, que sobe com mimos (café, plantas, sofá, geladeira, pingue-pongue, videogame, cachorro) e RH. O **servidor cai** de vez em quando (toque no rack ou contrate SRE). A meta é o **valuation** (receita anual × 5): rodadas Seed, Série A, Série B (unicórnio) e IPO. O nível de Estudar continua do nível 1.

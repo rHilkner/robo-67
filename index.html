@@ -167,7 +167,7 @@ button{font:inherit;color:inherit}
 .opts.on{display:block;animation:pop .25s}
 .vrow{display:flex;justify-content:space-between;font:700 14px Rubik,system-ui,sans-serif}
 .opts input[type=range]{width:100%;margin:10px 0 12px;accent-color:var(--teal-d);height:28px}
-.orow{display:flex;gap:8px}.obtn{flex:1;border:0;border-radius:12px;min-height:40px;background:#E7EDF0;color:var(--ink);font:700 14px Rubik,system-ui,sans-serif;cursor:pointer}
+.orow{display:flex;gap:8px}.obtn.ren{width:100%;margin-top:8px;display:none}.opts.named .obtn.ren{display:block}.obtn{flex:1;border:0;border-radius:12px;min-height:40px;background:#E7EDF0;color:var(--ink);font:700 14px Rubik,system-ui,sans-serif;cursor:pointer}
 .fbchips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:10px}.fbchips button{border:0;border-radius:999px;padding:7px 12px;background:#E3F5F6;color:var(--teal-dd);font:700 13px Rubik,system-ui,sans-serif;cursor:pointer}.fbchips button.on{background:var(--teal-d);color:#fff}
 #fbT{width:100%;box-sizing:border-box;border:2px solid var(--line);border-radius:14px;padding:10px;font:500 15px Rubik,system-ui,sans-serif;resize:vertical}
 .rate{background:#F3F7F8;border-radius:16px;padding:12px;margin:12px 0 4px;text-align:left}
@@ -204,8 +204,8 @@ button{font:inherit;color:inherit}
 .endic{width:64px;height:64px;margin:0 auto;border-radius:20px;background:var(--red);display:grid;place-items:center}.endic svg{width:42px;height:42px}
 #again{display:block;margin:12px auto 0}
 .nl{display:block;text-align:left;font:700 15px Rubik,system-ui,sans-serif;margin:4px 2px 6px}
-#sName{width:100%;font:700 18px Rubik,system-ui,sans-serif;padding:12px 14px;border-radius:14px;border:3px solid var(--line);color:var(--ink);background:#F7FAFB}
-#sName:focus{outline:none;border-color:var(--teal-d)}
+#sName,#rName{width:100%;font:700 18px Rubik,system-ui,sans-serif;padding:12px 14px;border-radius:14px;border:3px solid var(--line);color:var(--ink);background:#F7FAFB}
+#sName:focus,#rName:focus{outline:none;border-color:var(--teal-d)}
 .sugs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 6px}
 .sugs button{border:0;border-radius:999px;background:#E3F5F6;color:#17565B;font:600 13px Rubik,system-ui,sans-serif;padding:8px 12px;min-height:36px;cursor:pointer}
 .next{background:#24323B;color:#fff;border-radius:16px;padding:12px;margin-bottom:10px;display:grid;gap:2px}
@@ -242,7 +242,7 @@ button{font:inherit;color:inherit}
 .rrow small{margin-left:auto;color:var(--muted);font:600 12px Rubik,system-ui,sans-serif}
 </style>
 <div class="toasts" id="toasts" aria-live="polite"></div>
-<div class="opts" id="opts" role="dialog" aria-label="Ajustes"><label class="vrow"><span>Volume</span><b id="volV">70%</b></label><input type="range" id="vol" min="0" max="100" step="5" value="70" aria-label="Volume"><div class="orow"><button type="button" id="muteT" class="obtn">Silenciar</button><button type="button" id="fbOpt" class="obtn">Feedback</button></div></div>
+<div class="opts" id="opts" role="dialog" aria-label="Ajustes"><label class="vrow"><span>Volume</span><b id="volV">70%</b></label><input type="range" id="vol" min="0" max="100" step="5" value="70" aria-label="Volume"><div class="orow"><button type="button" id="muteT" class="obtn">Silenciar</button><button type="button" id="fbOpt" class="obtn">Feedback</button></div><button type="button" id="renOpt" class="obtn ren">Renomear empresa</button></div>
 <div class="finale" id="finale"><pre id="finCode"></pre><div class="finEnd" id="finEnd"><div class="mbox"><h2>Fim da jornada</h2><p>Do quarto ao multiverso, e de volta ao começo. Obrigado por jogar Robô 67.</p><div class="mstats" id="finStats"></div><div class="rate" id="rate3"></div><button class="mbtn" id="ngp" type="button">Nova jornada+ (recomeçar com tudo 2x)</button><button class="mbtn alt" id="finStay" type="button">Continuar no multiverso</button></div></div></div>
 <div class="modal eram" id="eram" role="dialog" aria-label="Era"><div class="erabox">
 <div class="erahd"><div class="eratt"><b id="eraT">O Quarto</b><small id="eraS"></small></div><button class="erax" id="eraX" type="button" aria-label="Fechar">✕</button></div>
@@ -265,6 +265,9 @@ button{font:inherit;color:inherit}
   <div class="rate" id="rate1"></div>
   <button class="mbtn" id="build">Construir o escritório</button><button class="mbtn alt" id="stay">Ficar mais um pouco no quarto</button>
 </div></div>
+<div class="modal" id="renm"><div class="mbox"><h2>Renomear empresa</h2><p>O novo nome aparece nas placas, letreiros e mensagens do jogo.</p>
+  <label class="nl" for="rName">Nome da empresa</label><input id="rName" class="nmIn" maxlength="18" autocomplete="off" spellcheck="false">
+  <button class="mbtn" id="renSave" type="button">Salvar nome</button><button class="mbtn alt" id="renX" type="button">Cancelar</button></div></div>
 <div class="modal" id="modal2"><div class="mbox">
   <div id="endIc" class="endic"></div>
   <h2 id="endT">Fase concluída!</h2><p id="endP"></p>
@@ -377,7 +380,7 @@ const devRate=()=>has('teclado')&&atDesk()?devPow():0;
 const clickPow=()=>(devPow()+lps()*.05)*NGM();
 const aiMul=()=>(1+.03*st.n.estudo)*(has('gpu')?2:1)*(has('datacenter')?3:1)*(has('super')?3:1)*(bActive('hackathon')?2:1);
 const lps=()=>(st.n.claudinho*TEAM.claudinho.lps+st.n.claudao*TEAM.claudao.lps)*aiMul()*mentor();
-const totalRate=()=>lps()+devRate();
+const totalRate=()=>(lps()+devRate())*(1+.02*Object.keys(st.secrets||{}).length);
 const rent=()=>Object.keys(TEAM).reduce((a,k)=>a+st.n[k]*TEAM[k].rent,0);
 const prodCount=()=>st.n.app+st.n.jogo+st.n.saas+st.n.rede;
 const idleLimit=()=>bActive('energetico')?1e9:has('cafe')?21:7;
@@ -394,7 +397,7 @@ const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="#24323B" stroke-width="2
 const drawMute=()=>{const off=muted||VOL<=0;muteBtn.innerHTML=SPK+(off?'<path d="M17 9l5 6M22 9l-5 6"/>':(VOL>.05?'<path d="M17 8.5a5 5 0 010 7"/>':'')+(VOL>.5?'<path d="M19.5 6a8.5 8.5 0 010 12"/>':''))+'</svg>';muteBtn.setAttribute('aria-label',off?'Som desligado · ajustes':'Volume '+Math.round(VOL*100)+'% · ajustes');
   const vs=document.getElementById('vol');if(vs){vs.value=Math.round(VOL*100);document.getElementById('volV').textContent=off?'mudo':Math.round(VOL*100)+'%';document.getElementById('muteT').textContent=muted?'Ligar som':'Silenciar'}};
 const optsEl=document.getElementById('opts');
-muteBtn.addEventListener('click',e=>{e.stopPropagation();const r=muteBtn.getBoundingClientRect();optsEl.style.top=(r.bottom+8)+'px';optsEl.style.right=Math.max(8,innerWidth-r.right)+'px';optsEl.classList.toggle('on')});
+muteBtn.addEventListener('click',e=>{e.stopPropagation();const r=muteBtn.getBoundingClientRect();optsEl.style.top=(r.bottom+8)+'px';optsEl.style.right=Math.max(8,innerWidth-r.right)+'px';optsEl.classList.toggle('named',LV()>=2);optsEl.classList.toggle('on')});
 document.addEventListener('pointerdown',e=>{if(optsEl.classList.contains('on')&&!optsEl.contains(e.target)&&e.target!==muteBtn&&!muteBtn.contains(e.target))optsEl.classList.remove('on')});
 document.getElementById('vol').addEventListener('input',e=>{VOL=+e.target.value/100;if(VOL>0)muted=false;try{localStorage.setItem('dq-vol',VOL);localStorage.setItem('dq-mute',muted?'1':'0')}catch(_){}drawMute()});
 document.getElementById('vol').addEventListener('change',()=>beep(660,.1,'triangle',.07));
@@ -881,11 +884,18 @@ cv.addEventListener('pointermove',e=>{if(dragY===null)return;const dy=e.clientY-
 cv.addEventListener('pointerup',e=>{if(dragY===null)return;dragY=null;if(!dragged)G.tap(qOf(e))});
 cv.addEventListener('pointercancel',()=>{dragY=null});
 cv.addEventListener('wheel',e=>{if(!L3())return;e.preventDefault();camGoal=clamp(camGoal-e.deltaY*.8,0,camMax());st.seen.drag=1},{passive:false});
+const tapC1={};
 function tap1(q){
   if(!hull)hull=boxHull(23,-1,0,58,26,34);
   let hitB=null,bd=6*S;for(const b of bugs){const p=P(b.x,b.y,0),d=Math.hypot(q.x-p.x,q.y-(p.y-S));if(d<bd){bd=d;hitB=b}}
-  if(hitB){squash(hitB,true);return}
-  const cat=P(14,38,10);if(Math.hypot(q.x-cat.x,q.y-cat.y)<8*S){catWake=1.6;sfx.meow();addF('miau',cat.x,cat.y-6*S,K.red,1.4,2.4);for(let i=0;i<3;i++)parts.push({x:cat.x,y:cat.y-4*S,vx:(Math.random()-.5)*S*8,vy:-S*(6+Math.random()*6),life:.9,txt:'♥',c:'#FF7F98'});return}
+  if(hitB){squash(hitB,true);st.bk1=(st.bk1||0)+1;if(st.bk1>=20)secret('bugs1');return}
+  const near=(x,y,z,r)=>{const p=P(x,y,z);return Math.hypot(q.x-p.x,q.y-p.y)<r*S},hr=st.h%24;
+  const cnt=(k,n)=>{const c=tapC1[k]=(tapC1[k]||0)+1;return c>=n};
+  if(near(49,8.8,17,3)&&cnt('caneca',6)){const p=P(49,8.8,20);addF('glup!',p.x,p.y,'#6b3a22',1.2,2.4);secret('caneca1')}
+  if(near(0,24.5,27,6)&&cnt('poster',5)){const p=P(0,24.5,36);addF('SHIP IT!',p.x,p.y,K.red,1.4,2.4);secret('shipit')}
+  if(near(26,0,34,3.4)&&hr<5){const p=P(26,0,39);addF('vai dormir!',p.x,p.y,K.dark,1.2,2.4);secret('relogio1')}
+  if(near(13,0,27,8)&&night()>.6){const p=P(13,0,33);addF('★',p.x,p.y,'#FFD15C',2,2.4);secret('estrela1')}
+  const cat=P(14,38,10);if(Math.hypot(q.x-cat.x,q.y-cat.y)<8*S){if(cnt('gato',10))secret('gato1');catWake=1.6;sfx.meow();addF('miau',cat.x,cat.y-6*S,K.red,1.4,2.4);for(let i=0;i<3;i++)parts.push({x:cat.x,y:cat.y-4*S,vx:(Math.random()-.5)*S*8,vy:-S*(6+Math.random()*6),life:.9,txt:'♥',c:'#FF7F98'});return}
   if(!inHull(hull,q))return;
   if(dev.st!=='sit'){const p=dev.st==='act'&&dev.act.pose==='lie'?P(8,43,22):P(dev.x,dev.y,36);if(!dev.ret||dev.speed<30){addF('!',p.x,p.y,K.red,1,4);sfx.no()}callBack(true);return}
   const n=clickPow();st.L+=n;st.totL+=n;st.clicks++;typing=.35;flash=1;shake=.08;dev.idle=0;
@@ -903,6 +913,14 @@ const ROLE={jr:{lps:15,sal:60,shirt:'#3FA9B0',label:'Dev júnior',hp:1},pl:{lps:
 const PERK={cafe2:8,plantas:4,sofa:8,geladeira:8,pingpong:12,videogame:12,cachorro:15};
 const NAMES=['Ana','Bruno','Carla','Diego','Elisa','Felipe','Gabi','Heitor','Iara','João','Karen','Lucas','Marina','Nina','Otávio','Paula','Rafa','Sofia','Thiago','Vitória','Yuri','Zeca','Bia','Caio','Duda','Léo','Malu','Pedro','Tati','Vini'];
 const PHRASES=['Funciona na minha máquina!','Só mais um commit...','Quem mexeu no meu café?','Deploy na sexta? Nunca.','Isso não é bug, é feature.','Essa reunião podia ser um e-mail.','Já tentou desligar e ligar?','Vou refatorar tudo. De novo.','O cachorro comeu meu código.','Tabs ou espaços? Briga!','Confia, tá testado.','Caiu em produção, mas foi rapidinho.'];
+const SECRETS1=[
+  {id:'gato1',name:'Gato mimado',hint:'Alguém no quarto adora carinho... muito carinho'},
+  {id:'caneca1',name:'Movido a café',hint:'A caneca na mesa nunca fica vazia'},
+  {id:'shipit',name:'Ship it!',hint:'O pôster na parede tem um recado'},
+  {id:'relogio1',name:'Hora de dormir?',hint:'O relógio sabe quando já passou da meia-noite'},
+  {id:'estrela1',name:'Desejo na janela',hint:'À noite, a janela mostra o céu'},
+  {id:'bugs1',name:'Exterminador',hint:'Esmague bugs com as próprias mãos'}
+];
 const SECRETS=[
   {id:'pato',name:'Debug com patinho',hint:'Converse com o patinho na mesa do fundador'},
   {id:'gato',name:'O gato veio junto',hint:'Um velho amigo tira um cochilo quentinho'},
@@ -1451,7 +1469,7 @@ function fx2(){if(lps2()>0&&st.n.claudinho+st.n.claudao){const sl=st.n.claudao&&
 function tips2(){const fr=cap2()-st.staff.length;return{prod:'Produtos custam linhas e rendem dinheiro todo dia. O valuation da empresa é a receita anual vezes 5.',team:`Mesas livres: ${fr} de ${cap2()}. Pessoas rendem mais com moral alta e cobram salário no fim do dia. IAs não ocupam mesa.`,office:'Expanda o escritório e mime a equipe para subir a moral. Toque nas áreas em obra para ver o que falta.',boost:'Boosts duram um tempo e depois recarregam. O preço acompanha sua receita diária.',goal:'Quando o valuation bater a meta, faça o pitch para os investidores.'}}
 function extra2(tabId,box){
   if(tabId!=='goal')return;const SL=secretList(),n=Object.keys(st.secrets||{}).length,el=document.createElement('div');el.className='secrets';
-  el.innerHTML=`<div class="sec">Segredos ${L10()?'do multiverso':L9()?'do laboratório':L8()?'do Sol':L7()?'da colônia':L6()?'da estação':L5()?'da cidade':L4()?'do campus':L3()?'da sede':'do escritório'} · ${n}/${SL.length} (cada um dá +2% de produção)</div>`+SL.map(s=>st.secrets&&st.secrets[s.id]?`<div class="srow on"><b>${s.name}</b></div>`:`<div class="srow"><b>???</b><small>${s.hint}</small></div>`).join('');box.appendChild(el);
+  el.innerHTML=`<div class="sec">Segredos ${L10()?'do multiverso':L9()?'do laboratório':L8()?'do Sol':L7()?'da colônia':L6()?'da estação':L5()?'da cidade':L4()?'do campus':L3()?'da sede':L2()?'do escritório':'do quarto'} · ${n}/${SL.length} (cada um dá +2% de produção)</div>`+SL.map(s=>st.secrets&&st.secrets[s.id]?`<div class="srow on"><b>${s.name}</b></div>`:`<div class="srow"><b>???</b><small>${s.hint}</small></div>`).join('');box.appendChild(el);
 }
 function win2(){st.won2=true;save();const s=st.start||{real:0};const sec=Math.floor(st.real-s.real);
   showEnd({icon:ICON.ipo,title:`${st.name} abriu capital!`,p:'IPO com valuation de $3 bilhões. Fase 2 concluída.',stats:[[Math.floor(st.h/24)+1,'dias de escritório'],[Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0'),'tempo real'],[st.staff.length,'pessoas na equipe'],[Object.keys(st.secrets||{}).length+'/'+SECRETS.length,'segredos achados']],
@@ -2045,7 +2063,7 @@ function dayEnd3(day){
   if(fired){toast(`Sem caixa para pagar a equipe: ${fired} ${fired>1?'squads e agentes saíram':'squad ou agente saiu'}.`);dirty=true}
   st.uHist=(st.uHist||[]).concat(Math.round(st.U)).slice(-14);
 }
-const secretList=()=>L10()?SECRETS10:L9()?SECRETS9:L8()?SECRETS8:L7()?SECRETS7:L6()?SECRETS6:L5()?SECRETS5:L4()?SECRETS4:L3()?SECRETS3:SECRETS;
+const secretList=()=>LV()===1?SECRETS1:L10()?SECRETS10:L9()?SECRETS9:L8()?SECRETS8:L7()?SECRETS7:L6()?SECRETS6:L5()?SECRETS5:L4()?SECRETS4:L3()?SECRETS3:SECRETS;
 function showEnd(o){
   $('endIc').innerHTML=o.icon||'';$('endT').textContent=o.title;$('endP').textContent=o.p;
   $('endS').innerHTML=o.stats.map(([v,l])=>`<div><b>${v}</b><small>${l}</small></div>`).join('');
@@ -3418,7 +3436,7 @@ const G={
   tickFx:()=>pick(fx1,fx2,fx3,fx4,fx5,fx6,fx7,fx8,fx9,fx10)(),
   dayEnd:day=>pick(dayEnd1,dayEnd2,dayEnd3,dayEnd4,dayEnd5,dayEnd6,dayEnd7,dayEnd8,dayEnd9,dayEnd10)(day),
   dayCost:()=>pick(rent,costs2,costs3,costs4,()=>0,()=>0,()=>0,()=>0,()=>0,()=>0)(),
-  extra:(tb,box)=>{if(tb!=='goal')return;if(LV()>1)extra2(tb,box);road(box)}
+  extra:(tb,box)=>{if(tb!=='goal')return;extra2(tb,box);road(box)}
 };
 function road(box){const cur=LV()-1,el=document.createElement('div');el.className='road';
   el.innerHTML='<div class="sec">Jornada · 10 níveis</div>'+LEVELS.map((n,i)=>{const cls=i<cur||(i===cur&&(LV()===10?st.won10:LV()===9?st.won9:LV()===8?st.won8:LV()===7?st.won7:LV()===6?st.won6:LV()===5?st.won5:LV()===4?st.won4:LV()===3?st.won3:LV()===2?st.won2:has('startup')))?'done':i===cur?'cur':'lock';const show=i<=cur+1;return`<div class="rrow ${cls}"><i>${i+1}</i><b>${show?n:'???'}</b><small>${cls==='done'?'concluído':cls==='cur'?'agora':i===cur+1?'próximo':''}</small></div>`}).join('');box.appendChild(el)}
@@ -3538,6 +3556,11 @@ $('build').addEventListener('click',()=>{
   $('modal').classList.remove('on');$('curT').textContent=`Construindo o escritório da ${nm}...`;$('curtain').classList.add('on');sfx.buy();
   setTimeout(()=>{enterLevel2(nm);$('curtain').classList.remove('on')},1600);
 });
+$('renOpt').addEventListener('click',()=>{optsEl.classList.remove('on');$('rName').value=st.name||'';$('renm').classList.add('on');setTimeout(()=>{$('rName').focus();$('rName').select()},50)});
+$('renX').addEventListener('click',()=>$('renm').classList.remove('on'));
+$('renSave').addEventListener('click',()=>{const nm=$('rName').value.trim().replace(/[<>&"']/g,'');if(nm.length<2){$('rName').focus();return}
+  const old=st.name;$('renm').classList.remove('on');if(nm===old)return;st.name=nm;dirty=true;save();buildCards();sfx.buy();toast(`A <b>${old}</b> agora se chama <b>${nm}</b>!`)});
+$('rName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('renSave').click()}});
 $('sName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('build').click()}});
 $('again').addEventListener('click',()=>{st=fresh();bugs.length=0;busy={};camY=0;camGoal=0;save();$('modal2').classList.remove('on');$('modal').classList.remove('on');dirty=true;Object.assign(dev,{st:'sit',ret:false,idle:0});applyLevel()});
 $('stay').addEventListener('click',()=>$('modal').classList.remove('on'));
