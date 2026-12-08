@@ -64,7 +64,7 @@ button{font:inherit;color:inherit}
   <div class="left">
     <div class="scene" id="scene">
       <canvas id="cv" aria-label="Quarto do programador em visão isométrica. Toque no computador para escrever código."></canvas>
-      <div class="chips" id="chips"></div>
+      <div class="chips" id="chips"></div><div class="tipBox" id="tipBox"></div>
       <div class="lvl" id="lvl">Nível 1 · O Quarto</div>
       <div class="crisis" id="crisis" role="alertdialog" aria-live="assertive"><b id="crT">Crise</b><p id="crP"></p><div class="crb"><button id="crA" type="button">A</button><button id="crB" type="button">B</button></div><span class="crt"><i id="crT2"></i></span></div>
       <div class="curtain" id="curtain"><div><b id="curT">Construindo o escritório...</b><span class="cbar"><i></i></span></div></div>
@@ -85,7 +85,9 @@ button{font:inherit;color:inherit}
 .sec{font:800 14px/1.2 Rubik,system-ui,sans-serif;color:#17565B;margin:8px 4px 0}
 .card.active{box-shadow:0 0 0 3px var(--green),0 4px 0 rgba(36,50,59,.12)}
 .card.active .buy{background:#E5F5E5;color:#2F8A35;box-shadow:none}
-.chips{position:absolute;left:4px;top:4px;display:flex;flex-wrap:wrap;gap:5px;max-width:calc(100% - 8px);pointer-events:none}
+.chips{position:absolute;left:4px;top:4px;display:flex;flex-wrap:wrap;gap:5px;max-width:calc(100% - 8px);pointer-events:none;z-index:3}
+.chip.tip{pointer-events:auto;cursor:help}.chip.tip::after{content:'?';display:inline-grid;place-items:center;width:14px;height:14px;border-radius:50%;background:rgba(36,50,59,.12);color:var(--muted);font:800 10px Rubik,system-ui,sans-serif;margin-left:2px}
+.tipBox{position:absolute;z-index:4;max-width:260px;background:#24323B;color:#fff;border-radius:12px;padding:8px 11px;font:500 13px/1.35 Rubik,system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;transform:translateY(-4px);transition:.15s;pointer-events:none}.tipBox.on{opacity:1;transform:none}
 .chip{display:flex;align-items:center;gap:5px;background:#fff;border-radius:999px;padding:4px 10px 4px 4px;font:700 12px/1.2 Rubik,system-ui,sans-serif;box-shadow:0 2px 0 rgba(36,50,59,.12);white-space:nowrap}
 .chip .ci{width:22px;height:22px;border-radius:50%;background:var(--c);display:grid;place-items:center}
 .chip .ci svg{width:15px;height:15px}
@@ -3433,6 +3435,44 @@ $('stay2').addEventListener('click',()=>$('modal2').classList.remove('on'));
 const sunSvg='<svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="5" fill="#F7A12B"/><g stroke="#F7A12B" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>';
 const moonSvg='<svg viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8 8 0 119.5 4a6.5 6.5 0 0010.5 10.5z" fill="#5A6FD6"/></svg>';
 let lastChips='',moneyAcc=0,lastIcon='',hudT=0,shownL=st.L,shownM=st.M,moneyFx=0,last=performance.now(),aiFx=0;
+const CHIP_TIPS=[
+ [/bugs? · −/,'Bugs comem parte da receita. Toque neles na cena para esmagar; testes e QA fazem aparecer menos.'],
+ [/^Moral/,'Humor da equipe. Quanto maior, mais linhas os funcionários escrevem. Regalias do escritório sobem a moral.'],
+ [/Servidor (fora do ar|caiu)/,'Um servidor caiu e a receita está 40% menor. Toque no servidor indicado para religar.'],
+ [/Lotado|Servidores lotados/,'Os servidores encheram: ninguém novo consegue se cadastrar e a receita cai 30%. Compre mais racks ou suba o data center.'],
+ [/^Servidores \d+%/,'Quanto da capacidade dos servidores os usuários já ocupam. Em 100%, novos cadastros param e a receita cai 30%.'],
+ [/usuários\/dia/,'Usuários ganhos (ou perdidos) por dia: chegam por marketing e produtos e saem por cancelamento.'],
+ [/usuários$/,'Total de usuários. Cada usuário rende um pouco por dia.'],
+ [/^Reputação/,'Imagem da empresa. Multiplica o valor de mercado. Cai quando você ignora ou responde mal às crises.'],
+ [/MW · bateria/,'Energia gerada / consumida agora. A bateria guarda o que sobra para a noite; se acabar, vem o apagão.'],
+ [/^Apagão/,'Falta energia: receita pela metade e felicidade caindo. Construa baterias, turbinas ou usinas.'],
+ [/^Felicidade/,'Felicidade dos cidadãos: multiplica a receita. Sobe com o app do cidadão, parques e festivais; cai com engarrafamento e apagões.'],
+ [/^Engarrafamento/,'Há mais carros do que as ruas aguentam. Derruba a felicidade. Compre IA de trânsito ou conecte mais bairros.'],
+ [/ PF$/,'Processamento da estação (PFLOPS). É o que gera a receita. Depende de data centers funcionando, energia e astronautas.'],
+ [/^\d+\/\d+ MW$/,'Energia gasta pelos data centers / energia das asas solares. Cada data center gasta 2 MW; sem energia ele não processa.',6],
+ [/astronautas$/,'Tripulação. Cada 2 data centers precisam de 1 astronauta; com gente de menos o processamento cai. Eles também consertam módulos.'],
+ [/vagas$/,'Módulos instalados / vagas na treliça. Compre segmentos de treliça para abrir mais vagas, ou desmonte um módulo.'],
+ [/destroço/,'Destroços indo em direção à estação. Toque neles antes que acertem; torres laser destroem sozinhas.'],
+ [/quebrado/,'Módulos atingidos param até o conserto. Toque neles para consertar mais rápido.'],
+ [/^O₂/,'Oxigênio produzido / colonos. Se a produção ficar abaixo, o tanque esvazia; com o tanque vazio, colonos vão embora.'],
+ [/^Tempestade/,'Tempestade de areia: os painéis solares rendem bem menos até ela passar. Reatores não são afetados.'],
+ [/^Chegadas paradas/,'Novos colonos só chegam se houver oxigênio sobrando. Compre geradores de oxigênio ou estufas, e energia para eles.'],
+ [/^Domos lotados/,'Não há vaga para novos colonos. Construa mais domos.'],
+ [/^Sem oxigênio/,'O tanque de oxigênio esvaziou e colonos estão voltando para a Terra. Aumente a produção de oxigênio rápido.'],
+ [/colonos$/,'Colonos / vagas nos domos. Os colonos geram a receita.'],
+ [/^\d+\/\d+ MW/,'Energia gerada / consumida. Geradores de O₂, estufas, domos, robôs e data centers gastam energia. Painéis sujos ou tempestades reduzem o solar.',7],
+ [/% do Sol/,'Quanto do Sol já está coberto por coletores, e coletores / vagas nos anéis abertos.'],
+ [/EW · cérebro/,'Energia captada / energia que o cérebro estelar consegue processar. Só a energia processada vira dinheiro.'],
+ [/^[\d.,]+( [a-z]+)? t$/,'Material minerado em Mercúrio. Cada coletor precisa de 250 t.'],
+ [/^Erupção/,'Uma erupção solar está chegando. Toque no Sol antes do tempo acabar para erguer os escudos.'],
+ [/cronitons/,'Cronitons: energia temporal dos reatores de táquions. Pagam os commits no passado e as âncoras temporais.'],
+ [/commits · x/,'Total de commits no passado e quanto eles multiplicam a sua receita (efeito borboleta).'],
+ [/^Instabilidade/,'Instabilidade da linha do tempo. Sobe 15% cada vez que um paradoxo chega à linha do tempo (toque neles antes!) e desce sozinha aos poucos. Em 100% acontece um colapso temporal que desfaz 2 commits, a não ser que você tenha uma âncora temporal.'],
+ [/^Maior: v/,'Versão do seu maior universo. Junte dois universos da mesma versão para subir. A meta é v10.'],
+ [/universos$/,'Universos no multiverso / espaços disponíveis. Expanda o multiverso para ter mais espaço.'],
+ [/conflito/,'Universos com conflito de merge não rendem nada. Toque neles para resolver.']];
+function decorateChips(){for(const el of $('chips').children){let tip=el.dataset.tip;if(!tip){const tx=el.textContent.trim().replace(/^O₂\s*/,'O₂ ');const f=CHIP_TIPS.find(([re,,lv])=>(!lv||lv===LV())&&re.test(tx));if(f)tip=f[1]}if(tip){el.dataset.tip=tip;el.title=tip;el.classList.add('tip')}}}
+let tipT=0;function showTip(el){const box=$('tipBox'),sc=$('chips').parentElement.getBoundingClientRect(),r=el.getBoundingClientRect();box.textContent=el.dataset.tip;box.style.left=Math.max(6,Math.min(r.left-sc.left,sc.width-266))+'px';box.style.top=(r.bottom-sc.top+6)+'px';box.classList.add('on');clearTimeout(tipT);tipT=setTimeout(()=>box.classList.remove('on'),6000)}
 function hud(){
   shownL+=(st.L-shownL)*.35;shownM+=(st.M-shownM)*.35;if(Math.abs(st.L-shownL)<1)shownL=st.L;if(Math.abs(st.M-shownM)<1)shownM=st.M;
   $('vL').textContent=fmt(shownL);$('sL').textContent='+'+fmt(G.rate())+' /s';
@@ -3440,10 +3480,10 @@ function hud(){
   const day=Math.floor(st.h/24)+1,hr=Math.floor(st.h%24);$('vD').textContent='Dia '+day;$('sD').textContent=String(hr).padStart(2,'0')+':00';$('dBar').style.width=(st.h%24)/24*100+'%';
   const ic=night()>.5?'m':'s';if(ic!==lastIcon){lastIcon=ic;$('dIc').innerHTML=ic==='m'?moonSvg:sunSvg;$('dIc').style.background=ic==='m'?'#E6E9FA':'#FFF4D1'}
   const gl=G.goal();$('gT').textContent=gl.title;$('gV').textContent=gl.txt;$('gB').style.width=Math.min(100,gl.pct*100)+'%';
-  let ch='';for(const it of ITEMS)if(it.boost&&st.b[it.id]){const b=st.b[it.id];if(st.h<b.until)ch+=`<span class="chip"><span class="ci" style="--c:${it.c}">${ICON[it.id]}</span>${it.name} · ${Math.ceil(b.until-st.h)}s</span>`;else if(!b.ended){b.ended=1;toast(`<b>${it.name}</b> acabou.`)}}
+  let ch='';for(const it of ITEMS)if(it.boost&&st.b[it.id]){const b=st.b[it.id];if(st.h<b.until)ch+=`<span class="chip" data-tip="Boost ativo: ${it.ds.replace(/"/g,'')}. Termina em ${Math.ceil(b.until-st.h)} s."><span class="ci" style="--c:${it.c}">${ICON[it.id]}</span>${it.name} · ${Math.ceil(b.until-st.h)}s</span>`;else if(!b.ended){b.ended=1;toast(`<b>${it.name}</b> acabou.`)}}
   ch=G.chips()+ch;
   if(bugs.length)ch=`<span class="chip bug">${bugs.length} bug${bugs.length>1?'s':''} · −${Math.round((1-bugFactor())*100)}% receita</span>`+ch;
-  if(ch!==lastChips){lastChips=ch;$('chips').innerHTML=ch}
+  if(ch!==lastChips){lastChips=ch;$('chips').innerHTML=ch;decorateChips()}
   $('stTxt').textContent=G.status();$('status').classList.toggle('away',G.away());
 }
 function endOfDay(day){
@@ -3502,6 +3542,7 @@ function openFeedback(){optsEl.classList.remove('on');$('fbInfo').textContent=fb
 $('fbBtn').addEventListener('click',()=>openFeedback());$('fbOpt').addEventListener('click',()=>openFeedback());
 $('fbchips').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>b.classList.toggle('on')));
 $('fbClose').addEventListener('click',()=>$('fbm').classList.remove('on'));
+$('chips').addEventListener('click',e=>{const el=e.target.closest('.chip.tip');if(el){e.stopPropagation();showTip(el)}});document.addEventListener('pointerdown',e=>{if(!e.target.closest('.chip.tip'))$('tipBox').classList.remove('on')});
 $('ngp').addEventListener('click',()=>newGamePlus());$('finStay').addEventListener('click',()=>$('finale').classList.remove('on'));
 $('mclose').addEventListener('click',()=>$('mfm').classList.remove('on'));
 $('mcopy').addEventListener('click',async()=>{const ta=$('mtext');let ok=false;try{await navigator.clipboard.writeText(ta.value);ok=true}catch(e){}if(!ok){ta.focus();ta.select();try{ok=document.execCommand('copy')}catch(e){}}$('mcopy').textContent=ok?'Copiado!':'Selecione e copie o texto';setTimeout(()=>$('mcopy').textContent='Copiar texto',2000)});
