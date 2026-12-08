@@ -106,13 +106,16 @@ O Sol no centro, com até 8 anéis de coletores dourados girando em volta (os da
 Segredos do nível 8: gato de chapéu, pato em órbita, o pálido ponto azul, a sonda Ícaro, o cometa, a mancha solar 67, as IAs que sonham e o trânsito de Mercúrio.
 
 ### Nível 9 · Laboratório do Tempo
-Um laboratório com um portal temporal girando, você de jaleco no console e a linha do tempo com as 8 eras já vividas (do Quarto ao Sol).
+Um laboratório escuro com um **telão** na parede. Cada era da jornada é um canal: o telão mostra, ao vivo e animada, a cena de verdade daquele nível (o quarto, a startup, a sede, o campus, a cidade, a estação, Marte e o Sol). A linha do tempo embaixo troca de canal.
 
-- **Commits no passado**: cada commit numa era multiplica toda a receita (efeito borboleta). Eras antigas rendem mais (+48% no Quarto, +6% no Sol) e custam mais. Custam linhas e **cronitons** (dos reatores de táquions).
-- **Paradoxos**: commits aumentam a pressão temporal, e paradoxos saem do portal em direção à linha do tempo. Toque neles; os que caem sobem a **instabilidade**. Em 100%, um **colapso temporal** desfaz 2 commits. Estabilizadores destroem paradoxos sozinhos.
+- **Commits no passado**: cada era tem 6 commits com nome, como "Comprar a cadeira gamer" no Quarto ou "Ligar a usina de fusão" na Cidade. Ao enviar um commit, aquela mudança **aparece na cena da era** e o telão mostra "COMMIT APLICADO".
+- **Janela da era**: tocar no telão (ou duas vezes num nó da linha do tempo) abre a era em tela grande, com a lista dos 6 commits (feitos, próximo e futuros), o botão de enviar e setas para trocar de era.
+- Cada commit multiplica toda a receita (efeito borboleta). Eras antigas rendem mais (+48% no Quarto, +6% no Sol) e custam mais. Custam linhas e **cronitons** (dos reatores de táquions).
+- **Paradoxos** saem do telão em direção à linha do tempo. Toque neles; os que caem sobem a **instabilidade**. Em 100%, um **colapso temporal** desfaz 2 commits. Estabilizadores destroem paradoxos sozinhos.
 - **Meta**: 36 commits e $5.000 qui para voltar ao quarto e encontrar você mesmo.
+- Técnica: `renderEra` desenha um nível antigo num canvas emprestando o contexto global (estado, câmera, camada estática, partículas) e devolvendo tudo depois; enquanto isso `inEra` bloqueia salvar, sons, avisos e crises. Bases e commits das eras em `ERA_BASE` e `ERA_COMMITS`.
 
-Segredos do nível 9: gato de Schrödinger, relógio ao contrário, pato de todas as eras, loop temporal, Robô 67, o primeiro bug, um dinossauro na era errada e a caneca de café.
+Segredos do nível 9: gato de Schrödinger, relógio ao contrário, pato de todas as eras, loop temporal (toque várias vezes na cena de uma era), Robô 67, o primeiro bug, um dinossauro na era errada e a caneca de café.
 
 ### Nível 10 · O Multiverso (final)
 Universos em bolhas sobre um fundo com o código-fonte real do jogo rolando. Cada versão de universo repete uma era da jornada: v1 é o Quarto, v2 a Startup... até v10, o Multiverso.

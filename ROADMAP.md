@@ -12,7 +12,7 @@ Cada nível tem cenário próprio, compráveis próprios, um desafio novo e uma 
 | 6 | **Estação Orbital** | Estação modular sobre a Terra, foguetes e asas solares | Vagas na treliça, energia, astronautas, destroços e chuva de meteoros | 800 PFLOPS e laser para Marte |
 | 7 | **Colônia em Marte** | Domos, estufas, foguetes pousando e robôs mineradores | Energia → oxigênio → colonos, tempestades de areia e redemoinhos | 5.000 colonos e sonda ao Sol |
 | 8 | **Esfera de Dyson** | Enxame de coletores em anéis ao redor do Sol, Mercúrio e o cérebro estelar | Material de Mercúrio, energia → processamento, erupções solares | 100% do Sol coberto |
-| 9 | **Laboratório do Tempo** | Portal temporal e linha do tempo com as 8 eras | Commits no passado (efeito borboleta), cronitons, paradoxos e colapsos | 36 commits e voltar ao quarto |
+| 9 | **Laboratório do Tempo** | Telão com as 8 eras ao vivo, cada uma um canal | Commits nomeados que mudam a cena de cada era (efeito borboleta), cronitons, paradoxos e colapsos | 36 commits e voltar ao quarto |
 | 10 | **O Multiverso** | Bolhas de universos sobre o código-fonte do próprio jogo | Forks e fusões estilo 2048 (v1 = Quarto ... v10 = Multiverso), conflitos de merge; final revela o código e abre a Nova jornada+ | Universo v10 e reescrever o nível 1 |
 
 ## Ideias soltas
