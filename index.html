@@ -905,6 +905,7 @@ function tap1(q){
 
 /* =================== NÍVEL 2: ESCRITÓRIO DA STARTUP =================== */
 const L2=()=>st.level===2;
+function everHad(s,k,n){s.seen=s.seen||{};if((s.n[k]||0)>=n||(k==='jr'&&(s.n.pl||s.n.sr))||(k==='pl'&&s.n.sr))s.seen['had_'+k]=1;return!!s.seen['had_'+k]}
 const GOAL2=1e9;
 const PROD2={feature:{d:120},b2b:{d:1500},api:{d:16000},ia:{d:180000}};
 const TYPEUP2={feature:'onboarding',b2b:'anual',api:'docs',ia:'modelo'};
@@ -978,8 +979,8 @@ const ITEMS2=[
   {id:'modelo',tab:'prod',once:1,name:'Modelo próprio',ds:'Plataformas de IA rendem 2x',cur:'M',base:25000000,c:'#8E6CD8',need:s=>s.n.ia>=3,lock:'Tenha 3 plataformas de IA'},
   {id:'estudo',tab:'team',off:'estBase',name:'Estudar',ds:'Sobe seu nível: +2 linhas por toque e na digitação, e IAs +3%',cur:'M',base:2000,g:1.3,c:'#3FA9B0'},
   {id:'jr',tab:'team',sec:'Pessoas (cada uma ocupa uma mesa)',hire:1,name:'Dev júnior',ds:'+15 linhas/s, vezes a moral',sub:'Salário $60 por dia',cur:'M',base:2500,g:1.15,c:'#3FA9B0'},
-  {id:'pl',tab:'team',hire:1,name:'Dev pleno',ds:'+80 linhas/s, vezes a moral',sub:'Salário $250 por dia',cur:'M',base:15000,g:1.2,c:'#F7A12B',need:s=>s.n.jr>=2,lock:'Contrate 2 devs júnior'},
-  {id:'sr',tab:'team',hire:1,name:'Dev sênior',ds:'+300 linhas/s, vezes a moral',sub:'Salário $1.200 por dia',cur:'M',base:80000,g:1.25,c:'#3A4750',need:s=>s.n.pl>=2,lock:'Contrate 2 devs pleno'},
+  {id:'pl',tab:'team',hire:1,name:'Dev pleno',ds:'+80 linhas/s, vezes a moral',sub:'Salário $250 por dia',cur:'M',base:15000,g:1.2,c:'#F7A12B',need:s=>everHad(s,'jr',2),lock:'Contrate 2 devs júnior'},
+  {id:'sr',tab:'team',hire:1,name:'Dev sênior',ds:'+300 linhas/s, vezes a moral',sub:'Salário $1.200 por dia',cur:'M',base:80000,g:1.25,c:'#3A4750',need:s=>everHad(s,'pl',2),lock:'Contrate 2 devs pleno'},
   {id:'design',tab:'team',hire:1,name:'Designer',ds:'Produtos rendem +10%',sub:'Salário $400 por dia',cur:'M',base:20000,g:1.3,c:'#8E6CD8',need:s=>s.n.feature>=3,lock:'Lance 3 features'},
   {id:'rh',tab:'team',hire:1,name:'RH (People)',ds:'+12 de moral para todo mundo',sub:'Salário $300 por dia',cur:'M',base:12000,g:1.3,c:'#5BB85D',need:s=>s.staff.length>=3,lock:'Tenha 3 pessoas na equipe'},
   {id:'sre',tab:'team',hire:1,name:'SRE',ds:'Reinicia o servidor e caça bugs sozinho',sub:'Salário $500 por dia',cur:'M',base:30000,g:1.3,c:'#2F6FB5',need:s=>!!s.seen.incident,lock:'Aparece quando o servidor cair pela 1ª vez'},
